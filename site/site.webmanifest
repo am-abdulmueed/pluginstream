@@ -1,0 +1,24 @@
+{
+  "name": "PluginStream App",
+  "short_name": "PluginStream",
+  "description": "Extension-based streaming app for Android \u2013 a modern CloudStream-style alternative.",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#14112e",
+  "theme_color": "#14112e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
