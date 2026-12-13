@@ -11,6 +11,10 @@
             android:icon="@drawable/ic_baseline_color_lens_24"
             android:key="@string/app_theme_key"
             android:title="@string/app_theme_settings" />
+        <Preference
+            android:icon="@drawable/ic_outline_settings_24"
+            android:key="@string/app_icon_key"
+            android:title="@string/app_icon_settings" />
 <!--        <Preference
             android:icon="@drawable/ic_baseline_tv_24"
             android:key="@string/app_layout_key"

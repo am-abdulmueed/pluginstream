@@ -44,6 +44,27 @@ class SettingsUI : BasePreferenceFragmentCompat() {
         setPreferencesFromResource(R.xml.settings_ui, rootKey)
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(requireContext())
 
+        getPref(R.string.app_icon_key)?.apply {
+            summary = getString(AppIcons.optionFor(AppIcons.selected(requireContext())).label)
+            setOnPreferenceClickListener {
+                val context = requireContext()
+                val options = AppIcons.options
+                val currentIcon = AppIcons.selected(context)
+                activity?.showBottomDialog(
+                    items = options.map { getString(it.label) },
+                    selectedIndex = options.indexOfFirst { it.id == currentIcon },
+                    name = getString(R.string.app_icon_settings),
+                    showApply = true,
+                    dismissCallback = {},
+                ) { selectedIndex ->
+                    val selectedOption = options[selectedIndex]
+                    AppIcons.apply(context, selectedOption.id)
+                    summary = getString(selectedOption.label)
+                }
+                true
+            }
+        }
+
         (getPref(R.string.overscan_key)?.hideOn(PHONE or EMULATOR) as? SeekBarPreference)?.setOnPreferenceChangeListener { pref, newValue ->
             val padding = (newValue as? Int)?.toPx ?: return@setOnPreferenceChangeListener true
             (pref.context.getActivity() as? MainActivity)?.binding?.homeRoot?.setPadding(padding, padding, padding, padding)
