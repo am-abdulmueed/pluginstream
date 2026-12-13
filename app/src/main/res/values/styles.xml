@@ -82,6 +82,12 @@
         <item name="focusBackground">@drawable/outline_drawable_less</item>
     </style>
 
+    <!-- Tints the toolbar overflow (3-dots) icon with textColor, matching Cloudstream's
+         extensions screen, where the menu icons use onBackground. -->
+    <style name="ToolbarOverflowTheme">
+        <item name="colorControlNormal">?attr/textColor</item>
+    </style>
+
     <style name="ListViewStyle" parent="Widget.AppCompat.ListView">
         <item name="android:divider">@null</item>
         <item name="android:listSelector">@drawable/outline_drawable_forced</item>

@@ -123,7 +123,8 @@
             android:textColor="?attr/textColor"
             android:textSize="14sp" />
 
-        <!-- Indeterminate loading bar shown while the update is prepared/downloaded -->
+        <!-- Indeterminate loading bar shown while the update is prepared/downloaded.
+             Cloudstream tints this with onBackground (?attr/textColor), not the primary colour. -->
         <ProgressBar
             android:id="@+id/update_loading_bar"
             style="?android:attr/progressBarStyleHorizontal"
@@ -131,6 +132,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:indeterminate="true"
+            android:indeterminateTint="?attr/textColor"
             android:visibility="gone"
             tools:visibility="visible" />
 

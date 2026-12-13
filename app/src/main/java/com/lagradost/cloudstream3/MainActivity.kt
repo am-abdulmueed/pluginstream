@@ -260,6 +260,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         /** Once per cold start: a recreation or a return from the background must not replay the intro. */
         private var splashConsumed = false
 
+        /** True while the launch overlay is on screen, so startup dialogs wait until it is gone. */
+        private var splashVisible = false
+
         /** Update lastError variable based on error file, to check if app crashed.
          * Can be called multiple times without changing the lastError variable changing.
          **/
@@ -1708,7 +1711,13 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || ValueAnimator.areAnimatorsEnabled())
         ) {
             splashConsumed = true
-            SplashOverlay.show(this)
+            splashVisible = true
+            // Startup dialogs (Instagram/Telegram follow) must not appear on top of
+            // the intro, so they are (re)triggered once the overlay finishes.
+            SplashOverlay.show(this) {
+                splashVisible = false
+                showInstagramFollowDialog()
+            }
         }
 
         binding?.apply {
@@ -2685,6 +2694,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
     }
 
     private fun showInstagramFollowDialog() {
+        // Never show on top of the launch overlay; it is re-triggered when the overlay ends.
+        if (splashVisible) return
+
         val alreadyFollowed = getKey(INSTAGRAM_ALREADY_FOLLOWED, false) ?: false
         val lastShowTime = getKey<Long>(LAST_INSTAGRAM_DIALOG_SHOW_TIME) ?: 0L
         val hasDoneSetup = getKey(HAS_DONE_SETUP_KEY, false) ?: false

@@ -101,6 +101,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="10dp"
         android:indeterminate="true"
+        android:indeterminateTint="?attr/textColor"
         android:visibility="gone"
         tools:visibility="visible" />
 

@@ -20,6 +20,7 @@
             android:layout_height="wrap_content"
             android:background="?attr/primaryGrayBackground"
             android:paddingTop="@dimen/navbar_height"
+            android:theme="@style/ToolbarOverflowTheme"
             app:layout_scrollFlags="scroll|enterAlways"
             app:menu="@menu/repository_search"
             app:navigationIconTint="?attr/iconColor"
