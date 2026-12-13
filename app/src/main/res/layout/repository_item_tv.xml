@@ -135,7 +135,7 @@
         android:focusable="true"
         android:nextFocusLeft="@id/item_main_content"
         android:nextFocusRight="@id/action_button"
-        app:tint="?attr/iconColor"
+        app:tint="?attr/textColor"
         app:srcCompat="@drawable/ic_baseline_tune_24"
         tools:visibility="visible" />
 
@@ -156,15 +156,18 @@
             android:nextFocusLeft="@id/action_settings"
             android:nextFocusRight="@id/add_repo_button_imageview"
             android:padding="12dp"
-            app:tint="?attr/iconColor"
+            app:tint="?attr/textColor"
             tools:src="@drawable/ic_baseline_add_24" />
 
+        <!-- Download spinner. Cloudstream tints the CircularProgressIndicator with
+             onBackground (?attr/textColor), never the primary colour. -->
         <ProgressBar
             android:id="@+id/action_progress"
             style="?android:attr/progressBarStyleSmall"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center"
+            android:indeterminateTint="?attr/textColor"
             android:visibility="gone"
             tools:visibility="visible" />
     </FrameLayout>

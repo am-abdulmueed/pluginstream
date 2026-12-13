@@ -16,7 +16,6 @@ import com.lagradost.cloudstream3.utils.ImageLoader.loadImage
 import com.lagradost.cloudstream3.utils.UIHelper.clipboardHelper
 import com.lagradost.cloudstream3.utils.getImageFromDrawable
 import com.lagradost.cloudstream3.utils.txt
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.lagradost.cloudstream3.databinding.RepositoryItemSetupBinding
 import com.lagradost.cloudstream3.ui.home.HomeFragment.Companion.toPluginStream
@@ -68,16 +67,15 @@ class RepoAdapter(
             is RepositoryItemSetupBinding -> binding.actionProgress
             else -> return
         }
-        val context = actionButton.context
         val isDownloading = PluginsViewModel.currentDownloadingRepos.contains(item.url)
         val isDownloaded = PluginsViewModel.currentDownloadedRepos.contains(item.url)
 
         if (isDownloaded && isSetup) {
+            // Cloudstream tints every icon on the extensions screen with onBackground
+            // (?attr/textColor), so rely on the ImageView's tint instead of a
+            // hard-coded accent colour filter.
             actionButton.setImageResource(R.drawable.ic_baseline_check_24)
-            actionButton.setColorFilter(
-                ContextCompat.getColor(context, R.color.colorAccent),
-                android.graphics.PorterDuff.Mode.SRC_IN
-            )
+            actionButton.clearColorFilter()
             actionButton.isVisible = true
             actionProgress.isVisible = false
         } else if (isDownloading) {

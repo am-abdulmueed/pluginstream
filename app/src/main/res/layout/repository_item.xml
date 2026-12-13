@@ -120,6 +120,8 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Cloudstream renders every icon-button on the extensions screen with onBackground
+             (MaterialTheme.colorScheme.onBackground), which maps to ?attr/textColor here. -->
         <ImageView
             android:id="@+id/action_settings"
             android:layout_width="wrap_content"
@@ -129,7 +131,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_settings"
             android:visibility="gone"
-            app:tint="?attr/iconColor"
+            app:tint="?attr/textColor"
             app:srcCompat="@drawable/ic_baseline_tune_24"
             tools:visibility="visible" />
 
@@ -145,12 +147,16 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/check_for_update"
                 android:padding="8dp"
-                app:srcCompat="@drawable/netflix_download" />
+                app:srcCompat="@drawable/netflix_download"
+                app:tint="?attr/textColor" />
 
+            <!-- Download spinner. Cloudstream tints the CircularProgressIndicator with
+                 onBackground (?attr/textColor), never the primary colour. -->
             <ProgressBar
                 android:id="@+id/action_progress"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
+                android:indeterminateTint="?attr/textColor"
                 android:padding="8dp"
                 android:visibility="gone"
                 tools:visibility="visible" />
