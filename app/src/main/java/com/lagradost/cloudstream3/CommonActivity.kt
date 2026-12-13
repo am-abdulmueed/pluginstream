@@ -400,6 +400,7 @@ object CommonActivity {
                 "Dracula" -> R.style.DraculaMode
                 "Lavender" -> R.style.LavenderMode
                 "SilentBlue" -> R.style.SilentBlueMode
+                "Nuvio" -> R.style.NuvioMode
 
                 else -> R.style.AmoledMode
             }
@@ -425,6 +426,7 @@ object CommonActivity {
                 "Party" -> R.style.OverlayPrimaryColorParty
                 "Pink" -> R.style.OverlayPrimaryColorPink
                 "Lavender" -> R.style.OverlayPrimaryColorLavender
+                "Nuvio" -> R.style.OverlayPrimaryColorNuvio
                 "Monet" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
                     R.style.OverlayPrimaryColorMonet else R.style.OverlayPrimaryColorNormal
 
