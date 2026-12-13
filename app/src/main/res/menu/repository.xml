@@ -13,10 +13,15 @@
         app:showAsAction="always|collapseActionView"
         tools:ignore="AppCompatResource" />
     <item
+        android:id="@+id/delete_sweep"
+        android:icon="@drawable/delete_all"
+        android:title="@string/delete_repository"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/lang_filter"
         android:icon="@drawable/ic_baseline_language_24"
         android:title="@string/provider_lang_settings"
-        app:showAsAction="collapseActionView|ifRoom" />
+        app:showAsAction="always" />
     <item
         android:id="@+id/download_all"
         android:icon="@drawable/netflix_download"

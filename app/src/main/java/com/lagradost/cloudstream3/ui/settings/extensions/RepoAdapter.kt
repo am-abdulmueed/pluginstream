@@ -1,6 +1,7 @@
 package com.lagradost.cloudstream3.ui.settings.extensions
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.databinding.RepositoryItemBinding
@@ -29,6 +30,14 @@ class RepoAdapter(
     NoStateAdapter<RepositoryData>(diffCallback = BaseDiffCallback(itemSame = { a, b ->
         a.url == b.url
     })) {
+
+    /** Url of the repository that should play the highlight animation once, then be cleared. */
+    var highlightedUrl: String? = null
+
+    private fun View.playHighlightAnimation() {
+        alpha = 0.3f
+        animate().alpha(1f).setDuration(600L).start()
+    }
 
     override fun onCreateContent(parent: ViewGroup): ViewHolderState<Any> {
         val layout = if (isLayout(TV)) {
@@ -130,6 +139,11 @@ class RepoAdapter(
                     } else {
                         entryIcon.loadImage(R.drawable.ic_github_logo)
                     }
+
+                    if (item.url == highlightedUrl) {
+                        highlightedUrl = null
+                        root.playHighlightAnimation()
+                    }
                 }
             }
 
@@ -171,6 +185,11 @@ class RepoAdapter(
                         }
                     } else {
                         entryIcon.loadImage(R.drawable.ic_github_logo)
+                    }
+
+                    if (item.url == highlightedUrl) {
+                        highlightedUrl = null
+                        root.playHighlightAnimation()
                     }
                 }
             }

@@ -94,6 +94,16 @@
 
     </LinearLayout>
 
+    <ProgressBar
+        android:id="@+id/repo_loading_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:indeterminate="true"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
     <LinearLayout
         android:id="@+id/apply_btt_holder"
         android:layout_width="match_parent"

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_bottom_sheet_rounded"
@@ -121,6 +122,17 @@
             android:lineSpacingExtra="4dp"
             android:textColor="?attr/textColor"
             android:textSize="14sp" />
+
+        <!-- Indeterminate loading bar shown while the update is prepared/downloaded -->
+        <ProgressBar
+            android:id="@+id/update_loading_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <!-- Divider above buttons -->
         <View

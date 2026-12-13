@@ -11,11 +11,14 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
+import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
 import androidx.preference.PreferenceManager
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.lagradost.cloudstream3.BuildConfig
@@ -31,6 +34,8 @@ import com.lagradost.cloudstream3.utils.AppUtils.parseJson
 import com.lagradost.cloudstream3.utils.Coroutines.ioSafe
 import com.lagradost.cloudstream3.utils.GitInfo.currentCommitHash
 import com.lagradost.cloudstream3.utils.UIHelper.toPx
+import com.lagradost.cloudstream3.utils.UIHelper.showProgress
+import com.lagradost.cloudstream3.utils.UIHelper.hideProgress
 import io.noties.markwon.Markwon
 import io.noties.markwon.linkify.LinkifyPlugin
 import kotlinx.coroutines.sync.Mutex
@@ -339,7 +344,9 @@ object InAppUpdater {
                 }
 
                 // Update / install button
-                dialogView.findViewById<Button>(R.id.updateButton)?.setOnClickListener {
+                val updateButton = dialogView.findViewById<MaterialButton>(R.id.updateButton)
+                val updateLoadingBar = dialogView.findViewById<View>(R.id.update_loading_bar)
+                updateButton?.setOnClickListener {
                     // Forcefully start any delayed installations
                     if (ApkInstaller.delayedInstaller?.startInstallation() == true) {
                         dialog.dismiss()
@@ -359,6 +366,12 @@ object InAppUpdater {
                         getString(R.string.apk_installer_key), 1
                     )
 
+                    // Show an indeterminate loading bar + button progress while the update is
+                    // prepared, mirroring the add-repository dialog behavior
+                    updateLoadingBar.isVisible = true
+                    updateButton?.isEnabled = false
+                    updateButton?.showProgress()
+
                     when (currentInstaller) {
                         // New method
                         0 -> {
@@ -368,21 +381,27 @@ object InAppUpdater {
                             ContextCompat.startForegroundService(
                                 this@runAutoUpdate, intent
                             )
+                            dialog.dismiss()
                         }
                         // Legacy
                         1 -> {
                             ioSafe {
-                                if (!downloadUpdate(update.updateURL)) {
-                                    runOnUiThread {
+                                val success = downloadUpdate(update.updateURL)
+                                // Always reset the loading state before dismissing
+                                runOnUiThread {
+                                    updateLoadingBar.isVisible = false
+                                    updateButton?.hideProgress()
+                                    updateButton?.isEnabled = true
+                                    if (!success) {
                                         showToast(
                                             R.string.download_failed, Toast.LENGTH_LONG
                                         )
                                     }
+                                    dialog.dismiss()
                                 }
                             }
                         }
                     }
-                    dialog.dismiss()
                 }
 
                 dialog.show()

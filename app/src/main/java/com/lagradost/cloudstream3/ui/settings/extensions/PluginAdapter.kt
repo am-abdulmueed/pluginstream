@@ -38,6 +38,7 @@ data class PluginViewData(
     val pluginWrapper: PluginWrapper,
     val isDownloaded: Boolean,
     val isDownloading: Boolean = false,
+    val isFailed: Boolean = false,
 )
 
 class RepositoryViewHolderState(view: ViewBinding) : ViewHolderState<Any>(view) {
@@ -92,9 +93,12 @@ class PluginAdapter(
             binding.repositoryNameText.text = ""
         }
 
-        val drawableInt = if (item.isDownloaded)
-            R.drawable.ic_baseline_delete_outline_24
-        else R.drawable.netflix_download
+        val drawableInt = when {
+            // Failed download -> show a warning/retry icon
+            item.isFailed -> R.drawable.ic_baseline_warning_24
+            item.isDownloaded -> R.drawable.ic_baseline_delete_outline_24
+            else -> R.drawable.netflix_download
+        }
 
         binding.nsfwMarker.isVisible = metadata.tvTypes?.contains(TvType.NSFW.name) ?: false
         binding.actionButton.setImageResource(drawableInt)

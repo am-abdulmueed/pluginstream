@@ -1,5 +1,7 @@
 package com.lagradost.cloudstream3.ui.settings.extensions
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.widget.SearchView
@@ -82,6 +84,26 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
                 when (menuItem?.itemId) {
                     R.id.download_all -> {
                         PluginsViewModel.downloadAll(activity, repositoryData, pluginViewModel)
+                    }
+
+                    // Cloudstream's delete_sweep: delete all downloaded plugins of this repository
+                    R.id.delete_sweep -> {
+                        val dialogClickListener =
+                            DialogInterface.OnClickListener { _, which ->
+                                if (which == DialogInterface.BUTTON_POSITIVE) {
+                                    PluginsViewModel.deletePluginsInRepository(
+                                        activity,
+                                        repositoryData,
+                                        pluginViewModel
+                                    )
+                                }
+                            }
+                        AlertDialog.Builder(binding.root.context)
+                            .setTitle(R.string.delete_repository)
+                            .setMessage(R.string.delete_all_extensions_message)
+                            .setPositiveButton(R.string.delete, dialogClickListener)
+                            .setNegativeButton(R.string.cancel, dialogClickListener)
+                            .show()
                     }
 
                     R.id.lang_filter -> {
@@ -184,11 +206,15 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
         PluginsViewModel.downloadedRepos.observe(viewLifecycleOwner) {
             pluginViewModel.updateFilteredPlugins()
         }
+        PluginsViewModel.failedPlugins.observe(viewLifecycleOwner) {
+            pluginViewModel.updateFilteredPlugins()
+        }
 
         if (isLocal) {
             // No download button and no categories on local
             downloadAllButton?.isVisible = false
             binding.settingsToolbar.menu?.findItem(R.id.lang_filter)?.isVisible = false
+            binding.settingsToolbar.menu?.findItem(R.id.delete_sweep)?.isVisible = false
             pluginViewModel.updatePluginListLocal()
 
             binding.tvtypesChipsScroll.root.isVisible = false

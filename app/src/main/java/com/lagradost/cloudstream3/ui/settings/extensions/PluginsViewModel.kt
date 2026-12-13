@@ -68,6 +68,14 @@ class PluginsViewModel : ViewModel() {
         updateFilteredPlugins()
     }
 
+    /** Tracks the download failed state of a plugin so the retry/error icon can be shown. */
+    private fun markPluginFailed(pluginUrl: String, failed: Boolean) {
+        if (failed) currentFailedPlugins.add(pluginUrl)
+        else currentFailedPlugins.remove(pluginUrl)
+        _failedPlugins.postValue(currentFailedPlugins.toSet())
+        updateFilteredPlugins()
+    }
+
     companion object {
         private val repositoryCache: MutableMap<String, List<PluginWrapper>> = mutableMapOf()
         const val TAG = "PLG"
@@ -79,6 +87,11 @@ class PluginsViewModel : ViewModel() {
         val currentDownloadedRepos = Collections.synchronizedSet(mutableSetOf<String>())
         private val _downloadedRepos = MutableLiveData<Set<String>>(emptySet())
         val downloadedRepos: LiveData<Set<String>> = _downloadedRepos
+
+        /** Plugins whose last download attempt failed, used to show the retry/error icon. */
+        val currentFailedPlugins = Collections.synchronizedSet(mutableSetOf<String>())
+        private val _failedPlugins = MutableLiveData<Set<String>>(emptySet())
+        val failedPlugins: LiveData<Set<String>> = _failedPlugins
 
         private fun isDownloaded(
             context: Context,
@@ -312,6 +325,8 @@ class PluginsViewModel : ViewModel() {
 
             currentDownloadedRepos.clear()
             _downloadedRepos.postValue(emptySet())
+            currentFailedPlugins.clear()
+            _failedPlugins.postValue(emptySet())
 
             main {
                 showToast(
@@ -326,6 +341,60 @@ class PluginsViewModel : ViewModel() {
                     RepositoryManager.getRepositories().toList()
                 }
                 viewModel?.updatePluginListPrivate(activity, repos)
+                extensionViewModel?.loadStats()
+                extensionViewModel?.loadRepositories()
+            }
+        }
+
+        /**
+         * Delete all downloaded plugins belonging to a single repository.
+         * Mirrors [deleteAllDownloadedPlugins] but scoped to one repository,
+         * matching Cloudstream's "delete_sweep" action in the per-repository screen.
+         */
+        fun deletePluginsInRepository(
+            activity: Activity?,
+            repository: RepositoryData,
+            viewModel: PluginsViewModel?,
+            extensionViewModel: ExtensionsViewModel? = null
+        ) = ioSafe {
+            if (activity == null) return@ioSafe
+            val plugins = getPlugins(repository)
+
+            var deletedCount = 0
+            plugins.forEach { pluginWrapper ->
+                val file = getPluginPath(
+                    activity,
+                    pluginWrapper.plugin.internalName,
+                    repository.url
+                )
+                if (file.exists() && PluginManager.deletePlugin(file)) {
+                    deletedCount++
+                }
+            }
+
+            if (deletedCount == 0) {
+                main {
+                    showToast(R.string.no_plugins_found_error, Toast.LENGTH_SHORT)
+                }
+                return@ioSafe
+            }
+
+            // Clear failure state for the swept plugins so the list stays in sync
+            plugins.forEach { currentFailedPlugins.remove(it.plugin.url) }
+            _failedPlugins.postValue(currentFailedPlugins.toSet())
+            currentDownloadedRepos.remove(repository.url)
+            _downloadedRepos.postValue(currentDownloadedRepos.toSet())
+
+            main {
+                showToast(
+                    txt(
+                        R.string.batch_delete_finish_format,
+                        deletedCount,
+                        txt(if (deletedCount == 1) R.string.plugin_singular else R.string.plugin)
+                    ),
+                    Toast.LENGTH_SHORT
+                )
+                viewModel?.updatePluginListPrivate(activity, listOf(repository))
                 extensionViewModel?.loadStats()
                 extensionViewModel?.loadRepositories()
             }
@@ -352,11 +421,13 @@ class PluginsViewModel : ViewModel() {
             pluginWrapper.plugin.internalName,
             pluginWrapper.repositoryData.url
         )
+        val isDownloadAction = !file.exists()
 
-        val (success, message) = if (file.exists()) {
+        val (success, message) = if (!isDownloadAction) {
             PluginManager.deletePlugin(file) to R.string.plugin_deleted
         } else {
             setDownloading(metadata.url, true)
+            markPluginFailed(metadata.url, false) // clear previous failure on (re)download
             try {
                 val isEnabled = pluginWrapper.plugin.status != PROVIDER_STATUS_DOWN
                 val message = if (isEnabled) R.string.plugin_loaded else R.string.plugin_downloaded
@@ -371,6 +442,13 @@ class PluginsViewModel : ViewModel() {
             } finally {
                 setDownloading(metadata.url, false)
             }
+        }
+
+        // Remember failed downloads so the retry/error icon stays in sync
+        if (isDownloadAction) {
+            markPluginFailed(metadata.url, !success)
+        } else if (success) {
+            markPluginFailed(metadata.url, false)
         }
 
         runOnMainThread {
@@ -402,7 +480,8 @@ class PluginsViewModel : ViewModel() {
             PluginViewData(
                 plugin,
                 isDownloaded(context, plugin.plugin.internalName, plugin.repositoryData.url),
-                downloadingPlugins.contains(plugin.plugin.url) || currentDownloadingRepos.contains(plugin.repositoryData.url)
+                downloadingPlugins.contains(plugin.plugin.url) || currentDownloadingRepos.contains(plugin.repositoryData.url),
+                currentFailedPlugins.contains(plugin.plugin.url)
             )
         }
 
@@ -462,7 +541,8 @@ class PluginsViewModel : ViewModel() {
         val updated = plugins.map {
             it.copy(
                 isDownloading = downloadingPlugins.contains(it.pluginWrapper.plugin.url) ||
-                    currentDownloadingRepos.contains(it.pluginWrapper.repositoryData.url)
+                    currentDownloadingRepos.contains(it.pluginWrapper.repositoryData.url),
+                isFailed = currentFailedPlugins.contains(it.pluginWrapper.plugin.url)
             )
         }
         _filteredPlugins.postValue(

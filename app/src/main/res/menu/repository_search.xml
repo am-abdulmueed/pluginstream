@@ -10,14 +10,26 @@
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always|collapseActionView"
         tools:ignore="AppCompatResource" />
+    <!-- Overflow (3-dots) menu, matching Cloudstream's ExtensionsScreen exactly -->
     <item
-        android:id="@+id/download_all"
-        android:icon="@drawable/netflix_download"
-        android:title="@string/batch_download"
-        app:showAsAction="always" />
+        android:id="@+id/add_repository"
+        android:title="@string/add_repository"
+        app:showAsAction="never" />
     <item
-        android:id="@+id/delete_all"
-        android:icon="@drawable/ic_baseline_delete_outline_24"
-        android:title="@string/delete_all_extensions_title"
-        app:showAsAction="always" />
+        android:id="@+id/provider_test"
+        android:title="@string/category_provider_test"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/installed_plugins"
+        android:title="@string/installed_plugins"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/update_plugins_manually"
+        android:title="@string/update_plugins_manually"
+        app:showAsAction="never" />
+    <!-- DEBUG only, same as Cloudstream -->
+    <item
+        android:id="@+id/delete_all_repositories"
+        android:title="@string/delete_all_repositories"
+        app:showAsAction="never" />
 </menu>

@@ -16,6 +16,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.marginBottom
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import com.lagradost.cloudstream3.BuildConfig
 import com.lagradost.cloudstream3.CommonActivity.showToast
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.databinding.AddRepoInputBinding
@@ -232,7 +233,19 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
 
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem?.itemId) {
-                    R.id.download_all -> {
+                    R.id.add_repository -> {
+                        showAddRepositoryDialog()
+                        true
+                    }
+                    R.id.provider_test -> {
+                        findNavController().navigateSafe(R.id.navigation_test_providers)
+                        true
+                    }
+                    R.id.installed_plugins -> {
+                        navigateToPlugins(binding.root)
+                        true
+                    }
+                    R.id.update_plugins_manually -> {
                         val repos = (extensionViewModel.repositories.value ?: emptyArray()).toList().ifEmpty {
                             RepositoryManager.getRepositories().toList()
                         }
@@ -244,34 +257,25 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
                         )
                         true
                     }
-                    R.id.delete_all -> {
-                        main {
-                            val uiContext = context ?: binding.root.context
-                            val builder = AlertDialog.Builder(uiContext)
-                            val dialogClickListener =
-                                DialogInterface.OnClickListener { _, which ->
-                                    when (which) {
-                                        DialogInterface.BUTTON_POSITIVE -> {
-                                            PluginsViewModel.deleteAllDownloadedPlugins(
-                                                activity,
-                                                pluginViewModel,
-                                                extensionViewModel
-                                            )
-                                        }
-                                        DialogInterface.BUTTON_NEGATIVE -> {}
-                                    }
-                                }
-
-                            builder.setTitle(R.string.delete_all_extensions_title)
-                                .setMessage(R.string.delete_all_extensions_message)
-                                .setPositiveButton(R.string.delete, dialogClickListener)
-                                .setNegativeButton(R.string.cancel, dialogClickListener)
-                                .show()
+                    R.id.delete_all_repositories -> {
+                        // DEBUG-only action, same as Cloudstream
+                        ioSafe {
+                            val ctx = context?.applicationContext ?: binding.root.context.applicationContext
+                            (extensionViewModel.repositories.value ?: emptyArray()).toList().forEach { repo ->
+                                RepositoryManager.removeRepository(ctx, repo)
+                            }
+                            extensionViewModel.loadStats()
+                            extensionViewModel.loadRepositories()
                         }
                         true
                     }
                     else -> false
                 }
+            }
+
+            // "Delete all repositories" is DEBUG-only in Cloudstream
+            if (!BuildConfig.DEBUG) {
+                menu?.findItem(R.id.delete_all_repositories)?.isVisible = false
             }
 
             searchItem?.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
@@ -312,133 +316,6 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
         }
 
 
-        val addRepositoryClick = View.OnClickListener {
-            val ctx = context ?: return@OnClickListener
-            val binding = AddRepoInputBinding.inflate(LayoutInflater.from(ctx), null, false)
-            val builder =
-                AlertDialog.Builder(ctx, R.style.AlertDialogCustom)
-                    .setView(binding.root)
-
-            val dialog = builder.create()
-            dialog.show()
-            (activity?.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.primaryClip?.getItemAt(
-                0
-            )?.text?.toString()?.let { copiedText ->
-                if (copiedText.contains(RepoAdapter.SHAREABLE_REPO_SEPARATOR)) {
-                    // text is of format <repository name> : <repository url>
-                    val (name, url) = copiedText.split(
-                        RepoAdapter.SHAREABLE_REPO_SEPARATOR,
-                        limit = 2
-                    )
-                    binding.repoUrlInput.setText(url.trim())
-                    binding.repoNameInput.setText(name.trim())
-                } else {
-                    binding.repoUrlInput.setText(copiedText)
-                }
-            }
-
-        binding.applyBtt.setOnClickListener secondListener@{
-                val name = binding.repoNameInput.text?.toString()
-                val urlInput = binding.repoUrlInput.text?.toString()?.trim()
-
-                // "pluginstream" shortcut (case-insensitive, works for repo url aur name dono jagah type kar sakte hain)
-                val shortcutInput = (urlInput ?: "") + " " + (name ?: "")
-                if (shortcutInput.contains("pluginstream", ignoreCase = true)) {
-                    val ctx2 = context ?: return@secondListener
-                    dialog.dismissSafe(activity)
-
-                    AlertDialog.Builder(ctx2, R.style.AlertDialogCustom)
-                        .setTitle("PluginStream")
-                        .setMessage(R.string.download_all_plugins_from_repo)
-                        .setPositiveButton(R.string.add_repository) { dialogInterface, _ ->
-                            dialogInterface.dismiss()
-                            ioSafe {
-                                // 1. Pluginstream repos fetch - local asset se
-                                val pluginstreamJson = try {
-                                    ctx2.assets.open("pluginstream.json").bufferedReader().use { it.readText() }
-                                } catch (_: Exception) { null }
-
-                                val masterRepoRepos = pluginstreamJson?.let { json ->
-                                    tryParseJson<MasterRepo>(json)?.repositories?.map { entry ->
-                                        RepositoryData(null, entry.name, entry.url)
-                                    }
-                                } ?: emptyList()
-
-                                if (masterRepoRepos.isEmpty()) {
-                                    showToast(R.string.no_repository_found_error, Toast.LENGTH_LONG)
-                                    return@ioSafe
-                                }
-
-                                // 2. Har repo ko add karo (autodownload band)
-                                masterRepoRepos.forEach { repo ->
-                                    RepositoryManager.addRepository(repo)
-                                }
-
-                                // 3. UI refresh karo taaki repos dikh jaayein list mein
-                                main {
-                                    showToast(
-                                        "${masterRepoRepos.size} repositories added",
-                                        Toast.LENGTH_SHORT
-                                    )
-                                    extensionViewModel.loadStats()
-                                    extensionViewModel.loadRepositories()
-                                }
-                            }
-                        }
-                        .setNegativeButton(R.string.dismiss, null)
-                        .show()
-
-                    return@secondListener
-                }
-
-                if (urlInput.isNullOrEmpty()) {
-                    showToast(R.string.error_invalid_url, Toast.LENGTH_SHORT)
-                    return@secondListener
-                }
-                ioSafe {
-                    try {
-                        val url = RepositoryManager.parseRepoUrl(urlInput)
-                        if (url.isNullOrBlank()) {
-                            showToast(R.string.error_invalid_data, Toast.LENGTH_SHORT)
-                            return@ioSafe
-                        }
-                        val repository = RepositoryManager.parseRepository(url)
-
-                        // Exit if wrong repository
-                        if (repository == null) {
-                            showToast(R.string.no_repository_found_error, Toast.LENGTH_LONG)
-                            return@ioSafe
-                        }
-
-                        val fixedName = if (!name.isNullOrBlank()) name
-                        else repository.name
-                        val newRepo = RepositoryData(repository.iconUrl, fixedName, url)
-                        RepositoryManager.addRepository(newRepo)
-                        extensionViewModel.loadStats()
-                        extensionViewModel.loadRepositories()
-
-                        dialog.dismissSafe(activity) // Only dismiss if the repo was added
-
-                        val plugins = RepositoryManager.getRepoPlugins(newRepo)
-                        if (plugins.isNullOrEmpty()) {
-                            showToast(R.string.no_plugins_found_error, Toast.LENGTH_LONG)
-                            return@ioSafe
-                        }
-
-                        this@ExtensionsFragment.activity?.addRepositoryDialog(
-                            newRepo
-                        )
-                    } finally {
-                        binding.applyBtt.hideProgress()
-                    }
-                }
-            }
-            binding.cancelBtt.setOnClickListener {
-                dialog.dismissSafe(activity)
-            }
-        }
-
-
         val isTv = isLayout(TV)
         binding.apply {
             addRepoButton.isGone = isTv
@@ -451,9 +328,166 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
             addRepoButtonImageview.isFocusable = isTv
             addRepoButtonImageview.isFocusableInTouchMode = isTv
 
-            addRepoButton.setOnClickListener(addRepositoryClick)
-            addRepoButtonImageview.setOnClickListener(addRepositoryClick)
+            addRepoButton.setOnClickListener { showAddRepositoryDialog() }
+            addRepoButtonImageview.setOnClickListener { showAddRepositoryDialog() }
+        }
+    }
 
+    /**
+     * Shows the "Add a Repository" dialog. A loading indicator bar + button progress is shown
+     * while the repository is fetched/validated, and is always reset on failure.
+     */
+    private fun showAddRepositoryDialog() {
+        val ctx = context ?: return
+        val binding = AddRepoInputBinding.inflate(LayoutInflater.from(ctx), null, false)
+        val builder =
+            AlertDialog.Builder(ctx, R.style.AlertDialogCustom)
+                .setView(binding.root)
+
+        val dialog = builder.create()
+        dialog.show()
+        (activity?.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.primaryClip?.getItemAt(
+            0
+        )?.text?.toString()?.let { copiedText ->
+            if (copiedText.contains(RepoAdapter.SHAREABLE_REPO_SEPARATOR)) {
+                // text is of format <repository name> : <repository url>
+                val (name, url) = copiedText.split(
+                    RepoAdapter.SHAREABLE_REPO_SEPARATOR,
+                    limit = 2
+                )
+                binding.repoUrlInput.setText(url.trim())
+                binding.repoNameInput.setText(name.trim())
+            } else {
+                binding.repoUrlInput.setText(copiedText)
+            }
+        }
+
+        binding.applyBtt.setOnClickListener secondListener@{
+            val name = binding.repoNameInput.text?.toString()
+            val urlInput = binding.repoUrlInput.text?.toString()?.trim()
+
+            // "pluginstream" shortcut (case-insensitive, works for repo url aur name dono jagah type kar sakte hain)
+            val shortcutInput = (urlInput ?: "") + " " + (name ?: "")
+            if (shortcutInput.contains("pluginstream", ignoreCase = true)) {
+                val ctx2 = context ?: return@secondListener
+                dialog.dismissSafe(activity)
+
+                AlertDialog.Builder(ctx2, R.style.AlertDialogCustom)
+                    .setTitle("PluginStream")
+                    .setMessage(R.string.download_all_plugins_from_repo)
+                    .setPositiveButton(R.string.add_repository) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                        ioSafe {
+                            // 1. Pluginstream repos fetch - local asset se
+                            val pluginstreamJson = try {
+                                ctx2.assets.open("pluginstream.json").bufferedReader().use { it.readText() }
+                            } catch (_: Exception) { null }
+
+                            val masterRepoRepos = pluginstreamJson?.let { json ->
+                                tryParseJson<MasterRepo>(json)?.repositories?.map { entry ->
+                                    RepositoryData(null, entry.name, entry.url)
+                                }
+                            } ?: emptyList()
+
+                            if (masterRepoRepos.isEmpty()) {
+                                showToast(R.string.no_repository_found_error, Toast.LENGTH_LONG)
+                                return@ioSafe
+                            }
+
+                            // 2. Har repo ko add karo (autodownload band)
+                            masterRepoRepos.forEach { repo ->
+                                RepositoryManager.addRepository(repo)
+                            }
+
+                            // 3. UI refresh karo taaki repos dikh jaayein list mein
+                            main {
+                                showToast(
+                                    "${masterRepoRepos.size} repositories added",
+                                    Toast.LENGTH_SHORT
+                                )
+                                extensionViewModel.loadStats()
+                                extensionViewModel.loadRepositories()
+                            }
+                        }
+                    }
+                    .setNegativeButton(R.string.dismiss, null)
+                    .show()
+
+                return@secondListener
+            }
+
+            if (urlInput.isNullOrEmpty()) {
+                showToast(R.string.error_invalid_url, Toast.LENGTH_SHORT)
+                return@secondListener
+            }
+
+            // Show the loading indicator bar + button progress while fetching/validating
+            binding.repoLoadingBar.isVisible = true
+            binding.applyBtt.showProgress()
+            ioSafe {
+                try {
+                    val url = RepositoryManager.parseRepoUrl(urlInput)
+                    if (url.isNullOrBlank()) {
+                        showToast(R.string.error_invalid_data, Toast.LENGTH_SHORT)
+                        return@ioSafe
+                    }
+                    val repository = RepositoryManager.parseRepository(url)
+
+                    // Exit if wrong repository
+                    if (repository == null) {
+                        showToast(R.string.no_repository_found_error, Toast.LENGTH_LONG)
+                        return@ioSafe
+                    }
+
+                    val fixedName = if (!name.isNullOrBlank()) name
+                    else repository.name
+                    val newRepo = RepositoryData(repository.iconUrl, fixedName, url)
+                    RepositoryManager.addRepository(newRepo)
+                    extensionViewModel.loadStats()
+                    extensionViewModel.loadRepositories()
+
+                    // Highlight + scroll to the newly added repository card.
+                    // Must run on the main thread: it touches the RecyclerView.
+                    main { highlightRepository(newRepo.url) }
+
+                    dialog.dismissSafe(activity) // Only dismiss if the repo was added
+
+                    val plugins = RepositoryManager.getRepoPlugins(newRepo)
+                    if (plugins.isNullOrEmpty()) {
+                        showToast(R.string.no_plugins_found_error, Toast.LENGTH_LONG)
+                        return@ioSafe
+                    }
+
+                    this@ExtensionsFragment.activity?.addRepositoryDialog(
+                        newRepo
+                    )
+                } finally {
+                    // Always reset loading state, also when the repository load fails.
+                    // Reset on the main thread: these are direct UI calls.
+                    main {
+                        binding.repoLoadingBar.isVisible = false
+                        binding.applyBtt.hideProgress()
+                    }
+                }
+            }
+        }
+        binding.cancelBtt.setOnClickListener {
+            dialog.dismissSafe(activity)
+        }
+    }
+
+    /**
+     * Scrolls to and plays the highlight animation on a newly added repository card.
+     */
+    private fun highlightRepository(url: String) {
+        val recycler = binding?.repoRecyclerView ?: return
+        val adapter = recycler.adapter as? RepoAdapter ?: return
+        val index = (extensionViewModel.repositories.value?.toList() ?: emptyList())
+            .indexOfFirst { it.url == url }
+        adapter.highlightedUrl = url
+        if (index >= 0) {
+            recycler.scrollToPosition(index)
+            adapter.notifyItemChanged(index)
         }
     }
 }
