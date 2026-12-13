@@ -64,6 +64,9 @@ class SplashView @JvmOverloads constructor(
     private var progress = 0f
     private var finished = false
 
+    /** Extra shrink applied to the wordmark so it keeps its authored width ratio on tall screens. */
+    private var wordScale = 1f
+
     private val choreographer = Choreographer.getInstance()
     private var startNanos = 0L
     private val frameCallback = object : Choreographer.FrameCallback {
@@ -148,6 +151,10 @@ class SplashView @JvmOverloads constructor(
         // Cover the whole window (including odd aspect ratios) without bars.
         canvas.scale(state.exitScale, state.exitScale, w / 2f, h / 2f)
         val scale = max(w / DESIGN_W, h / DESIGN_H)
+        // The cover-scale above zooms in on tall screens, which inflates the
+        // wordmark past the screen. Clamp it to its authored width ratio
+        // (WORD_WIDTH / DESIGN_W of the screen) so it reads the same everywhere.
+        wordScale = (w / (DESIGN_W * scale)).coerceIn(MIN_WORD_SCALE, 1f)
         canvas.save()
         canvas.translate((w - DESIGN_W * scale) / 2f, (h - DESIGN_H * scale) / 2f)
         canvas.scale(scale, scale)
@@ -481,6 +488,11 @@ class SplashView @JvmOverloads constructor(
 
     private fun drawWordmark(canvas: Canvas, state: SplashState) {
         if (state.wordReveal[0] <= 0f) return
+        // Shrink towards the wordmark's own centre so it stays put while scaling to the screen.
+        canvas.save()
+        if (wordScale < 1f) {
+            canvas.scale(wordScale, wordScale, DESIGN_W / 2f, WORD_TOP + WORD_BOX_HEIGHT / 2f)
+        }
         val left = 360f - WORD_WIDTH / 2f
 
         wordPaint.style = Paint.Style.STROKE
@@ -517,6 +529,7 @@ class SplashView @JvmOverloads constructor(
             shapePaint.color = 0xF2DCEBFF.toInt()
             canvas.drawLine(360f - half, y, 360f + half, y, shapePaint)
         }
+        canvas.restore()
     }
 }
 
@@ -598,6 +611,9 @@ private const val WORD_INK_TOP = 25f
 private const val WORD_BOX_HEIGHT = 147f
 private const val WORD_WIDTH = 540f
 private const val WORD_TEXT_SIZE = 96f
+
+/** Lower bound for the adaptive wordmark shrink, so extreme aspect ratios cannot make it tiny. */
+private const val MIN_WORD_SCALE = 0.6f
 private const val TAU = 6.2831855f
 
 private const val WORD_TEXT = "PluginStream"

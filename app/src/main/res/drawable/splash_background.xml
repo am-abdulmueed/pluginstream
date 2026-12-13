@@ -3,6 +3,4 @@
     <item>
         <color android:color="?attr/primaryBlackBackground"/>
     </item>
-    <item android:width="180dp" android:height="180dp" android:gravity="center" android:drawable="@drawable/ic_launcher_foreground">
-    </item>
 </layer-list>
