@@ -30,6 +30,7 @@ import com.lagradost.cloudstream3.plugins.PluginManager
 import com.lagradost.cloudstream3.ui.APIRepository
 import com.lagradost.cloudstream3.ui.APIRepository.Companion.noneApi
 import com.lagradost.cloudstream3.ui.APIRepository.Companion.randomApi
+import com.lagradost.cloudstream3.ui.library.LibraryViewModel
 import com.lagradost.cloudstream3.ui.WatchType
 import com.lagradost.cloudstream3.ui.quicksearch.QuickSearchFragment
 import com.lagradost.cloudstream3.ui.search.SEARCH_ACTION_FOCUSED
@@ -65,6 +66,14 @@ import java.util.concurrent.CopyOnWriteArrayList
 
 class HomeViewModel : ViewModel() {
     companion object {
+        /**
+         * Kept only for backwards compatibility with installed sync extensions
+         * (e.g. SyncPlugin) that still call HomeViewModel.Companion.getResumeWatching().
+         * The Continue Watching logic moved to LibraryViewModel, so forward there.
+         * Do not call this from app code - use LibraryViewModel directly.
+         */
+        suspend fun getResumeWatching(): List<DataStoreHelper.ResumeWatchingResult>? =
+            LibraryViewModel.getResumeWatching()
     }
 
     fun deleteBookmarks(list: List<SearchResponse>) {
