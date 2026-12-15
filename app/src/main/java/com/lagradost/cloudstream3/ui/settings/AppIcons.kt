@@ -17,10 +17,10 @@ object AppIcons {
     private val preferenceKey: Int = R.string.app_icon_key
 
     val options = listOf(
-        Option(DEFAULT_ID, R.string.app_icon_default, ".LauncherDefault"),
-        Option("1", R.string.app_icon_alternative_1, ".LauncherIcon1"),
-        Option("2", R.string.app_icon_alternative_2, ".LauncherIcon2"),
-        Option("3", R.string.app_icon_alternative_3, ".LauncherIcon3"),
+        Option(DEFAULT_ID, R.string.app_icon_default, "com.lagradost.cloudstream3.LauncherDefault"),
+        Option("1", R.string.app_icon_alternative_1, "com.lagradost.cloudstream3.LauncherIcon1"),
+        Option("2", R.string.app_icon_alternative_2, "com.lagradost.cloudstream3.LauncherIcon2"),
+        Option("3", R.string.app_icon_alternative_3, "com.lagradost.cloudstream3.LauncherIcon3"),
     )
 
     fun selected(context: Context): String {
@@ -58,7 +58,7 @@ object AppIcons {
         enabled: Boolean,
     ) {
         packageManager.setComponentEnabledSetting(
-            ComponentName(context.packageName, context.packageName + alias),
+            ComponentName(context.packageName, alias),
             if (enabled) {
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED
             } else {
