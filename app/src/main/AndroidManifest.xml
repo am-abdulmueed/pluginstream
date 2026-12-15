@@ -301,6 +301,51 @@
             </intent-filter>
         </activity-alias>
 
+        <activity-alias
+            android:name="com.lagradost.cloudstream3.LauncherIcon4"
+            android:targetActivity=".ui.account.AccountSelectActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_4"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_4">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.lagradost.cloudstream3.LauncherIcon5"
+            android:targetActivity=".ui.account.AccountSelectActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_5"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_5">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.lagradost.cloudstream3.LauncherIcon6"
+            android:targetActivity=".ui.account.AccountSelectActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_6"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_6">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <receiver
             android:name=".receivers.VideoDownloadRestartReceiver"
             android:enabled="false"

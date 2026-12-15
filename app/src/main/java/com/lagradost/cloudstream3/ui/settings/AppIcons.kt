@@ -12,15 +12,22 @@ object AppIcons {
         val id: String,
         val label: Int,
         val alias: String,
+        val preview: Int,
     )
 
     private val preferenceKey: Int = R.string.app_icon_key
 
+    // Preview drawables: default already ships with its own background, the alternates
+    // are re-composed as gradient background + foreground so the preview matches the
+    // actual launcher icon.
     val options = listOf(
-        Option(DEFAULT_ID, R.string.app_icon_default, "com.lagradost.cloudstream3.LauncherDefault"),
-        Option("1", R.string.app_icon_alternative_1, "com.lagradost.cloudstream3.LauncherIcon1"),
-        Option("2", R.string.app_icon_alternative_2, "com.lagradost.cloudstream3.LauncherIcon2"),
-        Option("3", R.string.app_icon_alternative_3, "com.lagradost.cloudstream3.LauncherIcon3"),
+        Option(DEFAULT_ID, R.string.app_icon_default, "com.lagradost.cloudstream3.LauncherDefault", R.mipmap.ic_launcher),
+        Option("1", R.string.app_icon_alternative_1, "com.lagradost.cloudstream3.LauncherIcon1", R.drawable.ic_launcher_preview_1),
+        Option("2", R.string.app_icon_alternative_2, "com.lagradost.cloudstream3.LauncherIcon2", R.drawable.ic_launcher_preview_2),
+        Option("3", R.string.app_icon_alternative_3, "com.lagradost.cloudstream3.LauncherIcon3", R.drawable.ic_launcher_preview_3),
+        Option("4", R.string.app_icon_alternative_4, "com.lagradost.cloudstream3.LauncherIcon4", R.drawable.ic_launcher_preview_4),
+        Option("5", R.string.app_icon_alternative_5, "com.lagradost.cloudstream3.LauncherIcon5", R.drawable.ic_launcher_preview_5),
+        Option("6", R.string.app_icon_alternative_6, "com.lagradost.cloudstream3.LauncherIcon6", R.drawable.ic_launcher_preview_6),
     )
 
     fun selected(context: Context): String {

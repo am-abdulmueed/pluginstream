@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Preview of launcher icon 6: white background + black bolt foreground, same as the launcher icon. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher_bg_6" />
+    <item android:drawable="@drawable/ic_launcher_fg_6" />
+</layer-list>

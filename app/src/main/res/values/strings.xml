@@ -376,9 +376,12 @@
     <string name="app_icon_key" translatable="false">app_icon</string>
     <string name="app_icon_settings">App icon</string>
     <string name="app_icon_default">PluginStream (Default)</string>
-    <string name="app_icon_alternative_1">Alternative icon 1</string>
-    <string name="app_icon_alternative_2">Alternative icon 2</string>
-    <string name="app_icon_alternative_3">Alternative icon 3</string>
+    <string name="app_icon_alternative_1">Classic</string>
+    <string name="app_icon_alternative_2">Shades</string>
+    <string name="app_icon_alternative_3">Glow</string>
+    <string name="app_icon_alternative_4">Duality</string>
+    <string name="app_icon_alternative_5">Neon</string>
+    <string name="app_icon_alternative_6">Surge</string>
     <string name="pref_category_ui_features">Features</string>
     <string name="category_general">General</string>
     <string name="tv_layout_clock_settings">Show real time clock</string>

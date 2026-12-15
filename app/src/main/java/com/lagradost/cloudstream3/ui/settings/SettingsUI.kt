@@ -48,16 +48,10 @@ class SettingsUI : BasePreferenceFragmentCompat() {
             summary = getString(AppIcons.optionFor(AppIcons.selected(requireContext())).label)
             setOnPreferenceClickListener {
                 val context = requireContext()
-                val options = AppIcons.options
-                val currentIcon = AppIcons.selected(context)
-                activity?.showBottomDialog(
-                    items = options.map { getString(it.label) },
-                    selectedIndex = options.indexOfFirst { it.id == currentIcon },
-                    name = getString(R.string.app_icon_settings),
-                    showApply = true,
-                    dismissCallback = {},
-                ) { selectedIndex ->
-                    val selectedOption = options[selectedIndex]
+                activity?.showAppIconPickerDialog(
+                    selectedId = AppIcons.selected(context),
+                    title = getString(R.string.app_icon_settings),
+                ) { selectedOption ->
                     AppIcons.apply(context, selectedOption.id)
                     summary = getString(selectedOption.label)
                 }
