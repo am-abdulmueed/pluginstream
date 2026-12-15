@@ -24,13 +24,28 @@
         android:paddingTop="18dp"
         android:paddingBottom="18dp">
 
-        <ImageView
-            android:id="@+id/icon_preview"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:contentDescription="@string/app_icon_settings"
-            android:scaleType="fitCenter"
-            tools:src="@drawable/ic_launcher_preview_1" />
+        <!-- Preview tile: theme-aware colour plate + divider-coloured edge, so the icon stays
+             readable with both light and dark artwork (e.g. Neon/black and Surge/white) on any theme. -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            app:cardBackgroundColor="?attr/iconGrayBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/dividerColor"
+            app:strokeWidth="1dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/icon_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_margin="6dp"
+                android:contentDescription="@string/app_icon_settings"
+                android:scaleType="fitCenter"
+                app:shapeAppearanceOverlay="@style/AppIconPreviewShape"
+                tools:src="@drawable/ic_launcher_preview_1" />
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/icon_name"

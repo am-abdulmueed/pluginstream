@@ -125,6 +125,11 @@
         <item name="cornerSize">24dp</item>
     </style>
 
+    <style name="AppIconPreviewShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">25%</item>
+    </style>
+
     <style name="RoundProgressbar">
         <item name="indicatorTrackGapSize">0dp</item>
         <item name="trackStopIndicatorSize">0dp</item>
