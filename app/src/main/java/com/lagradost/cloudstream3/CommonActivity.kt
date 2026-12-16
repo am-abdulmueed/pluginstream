@@ -400,7 +400,6 @@ object CommonActivity {
                 "Dracula" -> R.style.DraculaMode
                 "Lavender" -> R.style.LavenderMode
                 "SilentBlue" -> R.style.SilentBlueMode
-                "Nuvio" -> R.style.NuvioMode
 
                 else -> R.style.AmoledMode
             }

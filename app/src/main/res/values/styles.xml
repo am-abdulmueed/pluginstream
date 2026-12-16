@@ -98,10 +98,29 @@
          Light/AMOLED themes. This overlay maps the popup background + text onto the app's own
          theme tokens so it matches the rest of the app. -->
     <style name="ToolbarPopupTheme" parent="ThemeOverlay.MaterialComponents.Dark">
-        <item name="android:popupBackground">@drawable/dialog__window_background</item>
+        <item name="android:popupBackground">@drawable/popup_menu_background</item>
+        <item name="android:popupElevation">8dp</item>
+        <!-- Text appearance for the menu rows, so the popup uses the app font + theme tokens
+             instead of the default system menu text. -->
+        <item name="android:textAppearanceLargePopupMenu">@style/AppPopupMenuTextAppearance</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/AppPopupMenuTextAppearanceSmall</item>
         <item name="android:textColorPrimary">?attr/textColor</item>
         <item name="android:textColorSecondary">?attr/grayTextColor</item>
         <item name="colorControlNormal">?attr/textColor</item>
+        <item name="android:colorBackground">?attr/primaryBlackBackground</item>
+    </style>
+
+    <style name="AppPopupMenuTextAppearance" parent="TextAppearance.AppCompat.Widget.PopupMenu.Large">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
+        <item name="android:textColor">?attr/textColor</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="AppPopupMenuTextAppearanceSmall" parent="TextAppearance.AppCompat.Widget.PopupMenu.Small">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
+        <item name="android:textColor">?attr/grayTextColor</item>
     </style>
 
     <style name="ListViewStyle" parent="Widget.AppCompat.ListView">
@@ -250,18 +269,6 @@
         <item name="colorOnPrimary">@color/SilentBlueTextColor</item>
         <item name="dividerColor">#1AFFFFFF</item>
         <item name="cardStrokeColor">#33FFFFFF</item>
-    </style>
-
-    <style name="NuvioMode">
-        <item name="primaryGrayBackground">@color/NuvioPrimaryGrayBackground</item>
-        <item name="primaryBlackBackground">@color/NuvioBitDarkerGrayBackground</item>
-        <item name="iconGrayBackground">@color/NuvioGrayBackground</item>
-        <item name="boxItemBackground">@color/NuvioItemBackground</item>
-        <item name="textColor">@color/NuvioTextColor</item>
-        <item name="iconColor">@color/NuvioIconColor</item>
-        <item name="white">@color/NuvioTextColor</item>
-        <item name="black">@color/NuvioPrimaryGrayBackground</item>
-        <item name="colorOnPrimary">@color/NuvioTextColor</item>
     </style>
 
     <style name="LavenderMode">
