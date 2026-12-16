@@ -23,6 +23,7 @@
             android:theme="@style/ToolbarOverflowTheme"
             app:layout_scrollFlags="scroll|enterAlways"
             app:menu="@menu/repository_search"
+            app:popupTheme="@style/ToolbarPopupTheme"
             app:navigationIconTint="?attr/iconColor"
             app:titleTextColor="?attr/textColor"
             tools:title="Overlord" />

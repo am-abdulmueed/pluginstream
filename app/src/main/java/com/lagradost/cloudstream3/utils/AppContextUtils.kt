@@ -558,7 +558,7 @@ object AppContextUtils {
         }
 
         runOnUiThread {
-            AlertDialog.Builder(this).apply {
+            AlertDialog.Builder(this, R.style.AlertDialogCustom).apply {
                 setTitle(repositoryData.name)
                 setMessage(R.string.download_all_plugins_from_repo)
                 setPositiveButton(R.string.open_downloaded_repo) { _, _ ->

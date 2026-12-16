@@ -1,6 +1,6 @@
 package com.lagradost.cloudstream3.ui.settings.extensions
 
-import android.app.AlertDialog
+import androidx.appcompat.app.AlertDialog
 import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
@@ -98,7 +98,7 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
                                     )
                                 }
                             }
-                        AlertDialog.Builder(binding.root.context)
+                        AlertDialog.Builder(binding.root.context, R.style.AlertDialogCustom)
                             .setTitle(R.string.delete_repository)
                             .setMessage(R.string.delete_all_extensions_message)
                             .setPositiveButton(R.string.delete, dialogClickListener)

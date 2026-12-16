@@ -151,7 +151,7 @@ class SetupFragmentExtensions : BaseFragment<FragmentSetupExtensionsBinding>(
         safe {
             val ctx = context ?: return@safe
             repoAdapter = RepoAdapter(true, { item ->
-                val builder = AlertDialog.Builder(ctx)
+                val builder = AlertDialog.Builder(ctx, R.style.AlertDialogCustom)
                 builder.setTitle(item.name)
                 builder.setMessage(item.url)
                 builder.setPositiveButton(R.string.dismiss) { dialog, _ ->
