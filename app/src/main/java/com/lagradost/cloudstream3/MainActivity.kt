@@ -1717,6 +1717,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             SplashOverlay.show(this) {
                 splashVisible = false
                 showInstagramFollowDialog()
+                // Run the update check only now that the intro is gone and home is visible.
+                maybeRunAutoUpdate()
             }
         }
 
@@ -2606,9 +2608,9 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         handleAppIntent(intent)
 
-        ioSafe {
-            runAutoUpdate()
-        }
+        // The automatic update dialog must never appear on top of the launch overlay.
+        // While the overlay is visible the check is re-triggered from SplashOverlay's onDone.
+        maybeRunAutoUpdate()
 
         FcastManager().init(this, false)
 
@@ -2691,6 +2693,17 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         } catch (t: Throwable) {
             false
         }
+    }
+
+    /**
+     * Runs the automatic update check, but never while the launch overlay is on screen so the
+     * update dialog cannot pop up on top of the splash. When the overlay is visible the check is
+     * re-triggered from [SplashOverlay]'s onDone callback, so the dialog only appears once the
+     * user is on the home screen.
+     */
+    private fun maybeRunAutoUpdate() {
+        if (SplashOverlay.isShowing(this)) return
+        ioSafe { runAutoUpdate() }
     }
 
     private fun showInstagramFollowDialog() {

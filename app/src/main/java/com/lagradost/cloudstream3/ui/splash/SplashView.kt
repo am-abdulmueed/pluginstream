@@ -555,6 +555,10 @@ object SplashOverlay {
         )
         view.start()
     }
+
+    /** True while the launch overlay is actually attached, so startup dialogs can wait for it. */
+    fun isShowing(activity: Activity): Boolean =
+        activity.findViewById<ViewGroup>(android.R.id.content)?.findViewWithTag<View>(TAG) != null
 }
 
 private class Particle(
