@@ -1,7 +1,5 @@
 package com.lagradost.cloudstream3.ui.settings.extensions
 
-import androidx.appcompat.app.AlertDialog
-import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.widget.SearchView
@@ -27,6 +25,7 @@ import com.lagradost.cloudstream3.ui.settings.SettingsFragment.Companion.setUpTo
 import com.lagradost.cloudstream3.utils.AppContextUtils.getApiProviderLangSettings
 import com.lagradost.cloudstream3.utils.AppUtils.toJson
 import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
+import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showConfirmDialog
 import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showMultiDialog
 import com.lagradost.cloudstream3.utils.SubtitleHelper.getNameNextToFlagEmoji
 import com.lagradost.cloudstream3.utils.UIHelper.toPx
@@ -83,27 +82,30 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem?.itemId) {
                     R.id.download_all -> {
-                        PluginsViewModel.downloadAll(activity, repositoryData, pluginViewModel)
+                        activity?.showConfirmDialog(
+                            title = getString(R.string.batch_download),
+                            message = getString(R.string.batch_download_confirm_message),
+                            positiveText = getString(R.string.batch_download),
+                            negativeText = getString(R.string.cancel),
+                        ) {
+                            PluginsViewModel.downloadAll(activity, repositoryData, pluginViewModel)
+                        }
                     }
 
                     // Cloudstream's delete_sweep: delete all downloaded plugins of this repository
                     R.id.delete_sweep -> {
-                        val dialogClickListener =
-                            DialogInterface.OnClickListener { _, which ->
-                                if (which == DialogInterface.BUTTON_POSITIVE) {
-                                    PluginsViewModel.deletePluginsInRepository(
-                                        activity,
-                                        repositoryData,
-                                        pluginViewModel
-                                    )
-                                }
-                            }
-                        AlertDialog.Builder(binding.root.context, R.style.AlertDialogCustom)
-                            .setTitle(R.string.delete_repository)
-                            .setMessage(R.string.delete_all_extensions_message)
-                            .setPositiveButton(R.string.delete, dialogClickListener)
-                            .setNegativeButton(R.string.cancel, dialogClickListener)
-                            .show()
+                        activity?.showConfirmDialog(
+                            title = getString(R.string.delete_repository),
+                            message = getString(R.string.delete_all_extensions_message),
+                            positiveText = getString(R.string.delete),
+                            negativeText = getString(R.string.cancel),
+                        ) {
+                            PluginsViewModel.deletePluginsInRepository(
+                                activity,
+                                repositoryData,
+                                pluginViewModel
+                            )
+                        }
                     }
 
                     R.id.lang_filter -> {

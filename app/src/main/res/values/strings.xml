@@ -404,6 +404,7 @@
     <string name="emulator_layout">Emulator layout</string>
     <string name="primary_color_settings">Primary color</string>
     <string name="app_theme_settings">App theme</string>
+    <string name="system_light_theme_title">System light theme</string>
     <string name="bottom_title_settings">Poster title location</string>
     <string name="bottom_title_settings_des">Put the title under the poster</string>
     <!-- account stuff -->
@@ -528,6 +529,7 @@
     <string name="no_plugins_found_error">No plugins found in repository</string>
     <string name="no_repository_found_error">Repository not found, check the URL and try VPN</string>
     <string name="batch_download">Batch download</string>
+    <string name="batch_download_confirm_message">Download all extensions from this repository?</string>
     <string name="plugin_singular">plugin</string>
     <string name="plugin">plugins</string>
     <string name="delete_repository_plugins">This will also delete all repository plugins</string>

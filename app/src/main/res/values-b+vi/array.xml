@@ -170,77 +170,29 @@
         <item>2</item>
     </array>
 
-    <string-array name="themes_overlay_names">
-        <item>Mặc định</item>
-        <item>bồ công anh màu vàng</item>
-        <item>Hồng nhạt</item>
-        <item>Quả cam</item>
-        <item>Xanh lam đậm</item>
-        <item>Nâu sẫm</item>
-        <item>Xanh lục</item>
-        <item>Xám</item>
-        <item>Trắng</item>
-        <item>Màu xanh mát</item>
-        <item>Nâu</item>
-        <item>Xanh lục nhạt</item>
-        <item>Đỏ</item>
-        <item>Tím</item>
-        <item>Xanh lam</item>
-        <item>Xanh lam nhạt</item>
-        <item>Vàng</item>
-        <item>Hồng</item>
-        <item>Hồng đậm</item>
-        <item>Hoa oải hương</item>
-        <item>Material You</item>
-        <item>Material You (Secondary)</item>
-    </string-array>
-    <string-array name="themes_overlay_names_values">
-        <item>Normal</item>
-        <item>DandelionYellow</item>
-        <item>CarnationPink</item>
-        <item>Orange</item>
-        <item>DarkGreen</item>
-        <item>Maroon</item>
-        <item>NavyBlue</item>
-        <item>Grey</item>
-        <item>White</item>
-        <item>CoolBlue</item>
-        <item>Brown</item>
-        <item>Blue</item>
-        <item>Red</item>
-        <item>Purple</item>
-        <item>Green</item>
-        <item>GreenApple</item>
-        <item>Banana</item>
-        <item>Party</item>
-        <item>Pink</item>
-        <item>Lavender</item>
-        <item>Monet</item>
-        <item>Monet2</item>
-    </string-array>
-
-
     <string-array name="themes_names">
         <item>Amoled</item>
         <item>Tối</item>
-        <item>Xám</item>
-        <item>Sáng</item>
-        <item>Hệ thống</item>
+        <item>Kính Tối</item>
+        <item>Độ Tương Phản Cao</item>
+        <item>Terminal</item>
+        <item>Đơn Sắc</item>
+        <item>Hạnh Nhân</item>
+        <item>Trắng Tinh</item>
         <item>Material You</item>
-        <item>Dracula</item>
-        <item>Giấc Mơ Oải Hương</item>
-        <item>Xanh Lam Tĩnh Lặng</item>
+        <item>Hệ thống</item>
     </string-array>
     <string-array name="themes_names_values">
         <item>Amoled</item>
-        <item>AmoledLight</item>
-        <item>Black</item>
+        <item>Dark</item>
+        <item>GlassDark</item>
+        <item>HighContrast</item>
+        <item>Terminal</item>
+        <item>Monochrome</item>
+        <item>Almond</item>
         <item>Light</item>
-        <item>System</item>
         <item>Monet</item>
-        <item>Dracula</item>
-        <item>Lavender</item>
-        <item>SilentBlue</item>
+        <item>System</item>
     </string-array>
 
     <!--https://github.com/videolan/vlc-android/blob/72ccfb93db027b49855760001d1a930fa657c5a8/application/resources/src/main/res/values/arrays.xml#L266-->

@@ -179,77 +179,29 @@
         <item>2</item>
     </array>
 
-    <string-array name="themes_overlay_names">
-        <item>Normalny</item>
-        <item>Żółty mniszek lekarski</item>
-        <item>Goździk różowy</item>
-        <item>Pomarańczowy</item>
-        <item>Ciemnozielony</item>
-        <item>Kasztanowaty</item>
-        <item>Ciemnoniebieski</item>
-        <item>Szary</item>
-        <item>Biały</item>
-        <item>Fajny niebieski</item>
-        <item>Brązowy</item>
-        <item>Niebieski</item>
-        <item>Czerwony</item>
-        <item>Fioletowy</item>
-        <item>Miętowy</item>
-        <item>Jasnozielony</item>
-        <item>Bananowy</item>
-        <item>Łososiowy</item>
-        <item>Świnko peppowy</item>
-        <item>Lawenda</item>
-        <item>Material You</item>
-        <item>Material You (drugorzędny)</item>
-    </string-array>
-    <string-array name="themes_overlay_names_values">
-        <item>Normal</item>
-        <item>DandelionYellow</item>
-        <item>CarnationPink</item>
-        <item>Orange</item>
-        <item>DarkGreen</item>
-        <item>Maroon</item>
-        <item>NavyBlue</item>
-        <item>Grey</item>
-        <item>White</item>
-        <item>CoolBlue</item>
-        <item>Brown</item>
-        <item>Blue</item>
-        <item>Red</item>
-        <item>Purple</item>
-        <item>Green</item>
-        <item>GreenApple</item>
-        <item>Banana</item>
-        <item>Party</item>
-        <item>Pink</item>
-        <item>Lavender</item>
-        <item>Monet</item>
-        <item>Monet2</item>
-    </string-array>
-
-
     <string-array name="themes_names">
         <item>Amoled</item>
         <item>Ciemny</item>
-        <item>Szary</item>
-        <item>Flashbang</item>
-        <item>System</item>
+        <item>Ciemne Szkło</item>
+        <item>Wysoki Kontrast</item>
+        <item>Terminal</item>
+        <item>Monochromatyczny</item>
+        <item>Migdałowy</item>
+        <item>Czysta Biel</item>
         <item>Material You</item>
-        <item>Dracula</item>
-        <item>Lawendowe Marzenia</item>
-        <item>Cichy Błękit</item>
+        <item>System</item>
     </string-array>
     <string-array name="themes_names_values">
         <item>Amoled</item>
-        <item>AmoledLight</item>
-        <item>Black</item>
+        <item>Dark</item>
+        <item>GlassDark</item>
+        <item>HighContrast</item>
+        <item>Terminal</item>
+        <item>Monochrome</item>
+        <item>Almond</item>
         <item>Light</item>
-        <item>System</item>
         <item>Monet</item>
-        <item>Dracula</item>
-        <item>Lavender</item>
-        <item>SilentBlue</item>
+        <item>System</item>
     </string-array>
 
     <!--https://github.com/videolan/vlc-android/blob/72ccfb93db027b49855760001d1a930fa657c5a8/application/resources/src/main/res/values/arrays.xml#L266-->

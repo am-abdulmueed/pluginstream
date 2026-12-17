@@ -2,11 +2,14 @@ package com.lagradost.cloudstream3.utils
 
 import android.app.Activity
 import android.app.Dialog
+import android.graphics.drawable.Drawable
 import android.text.Spanned
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AbsListView
 import android.widget.ArrayAdapter
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -105,7 +108,8 @@ object SingleSelectionHelper {
         isMultiSelect: Boolean,
         callback: (List<Int>) -> Unit,
         dismissCallback: () -> Unit,
-        itemLayout: Int = R.layout.sort_bottom_single_choice
+        itemLayout: Int = R.layout.sort_bottom_single_choice,
+        itemIcons: List<Drawable?>? = null,
     ) {
         if (this == null) return
 
@@ -131,8 +135,16 @@ object SingleSelectionHelper {
         textView.text = name
         textView.isGone = name.isBlank()
 
-        val arrayAdapter = ArrayAdapter<String>(this, itemLayout)
-        arrayAdapter.addAll(items)
+        val arrayAdapter = object : ArrayAdapter<String>(this, itemLayout, android.R.id.text1, items) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent)
+                val icon = itemIcons?.getOrNull(position)
+                if (icon != null) {
+                    view.findViewById<ImageView>(R.id.theme_preview_icon)?.setImageDrawable(icon)
+                }
+                return view
+            }
+        }
 
         listView.adapter = arrayAdapter
         if (isMultiSelect) {
@@ -296,6 +308,27 @@ object SingleSelectionHelper {
         showApply: Boolean,
         dismissCallback: () -> Unit,
         callback: (Int) -> Unit,
+    ) = showBottomDialog(
+        items,
+        selectedIndex,
+        name,
+        showApply,
+        dismissCallback,
+        callback,
+        null,
+        R.layout.sort_bottom_single_choice
+    )
+
+    /** Only for a low amount of items, with optional per-row icons (e.g. theme preview swatches). */
+    fun Activity?.showBottomDialog(
+        items: List<String>,
+        selectedIndex: Int,
+        name: String,
+        showApply: Boolean,
+        dismissCallback: () -> Unit,
+        callback: (Int) -> Unit,
+        itemIcons: List<Drawable?>?,
+        itemLayout: Int,
     ) {
         if (this == null) return
 
@@ -317,8 +350,44 @@ object SingleSelectionHelper {
             showApply,
             false,
             { if (it.isNotEmpty()) callback.invoke(it.first()) },
-            dismissCallback
+            dismissCallback,
+            itemLayout,
+            itemIcons
         )
+    }
+
+    /** Bottom-sheet style confirmation dialog, matching the app's modern dialog look. */
+    fun Activity?.showConfirmDialog(
+        title: String,
+        message: String?,
+        positiveText: String,
+        negativeText: String,
+        onConfirm: () -> Unit,
+    ) {
+        if (this == null) return
+
+        val view = LayoutInflater.from(this).inflate(R.layout.bottom_confirm_dialog, null)
+        val dialog = BottomSheetDialog(this)
+        dialog.setContentView(view)
+
+        view.findViewById<TextView>(R.id.text1)?.text = title
+        view.findViewById<TextView>(R.id.message)?.apply {
+            text = message
+            isGone = message.isNullOrBlank()
+        }
+        view.findViewById<TextView>(R.id.apply_btt)?.apply {
+            text = positiveText
+            setOnClickListener {
+                onConfirm.invoke()
+                dialog.dismissSafe(this@showConfirmDialog)
+            }
+        }
+        view.findViewById<TextView>(R.id.cancel_btt)?.apply {
+            text = negativeText
+            setOnClickListener { dialog.dismissSafe(this@showConfirmDialog) }
+        }
+
+        dialog.show()
     }
 
     fun Activity.showBottomDialogInstant(

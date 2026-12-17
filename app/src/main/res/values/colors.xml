@@ -30,7 +30,6 @@
     <color name="progressBackgroundColor">#1AFFFFFF</color>
 
     <color name="dubColorText">#121950</color> <!--3b65f5 f18c82 8294F1-->
-    <color name="amoledModeLight">#121213</color>
 
     <color name="dubColorBg">#3B65F5</color>
     <color name="subColorText">#571711</color> <!--F53B66 FA3D79-->
@@ -60,64 +59,99 @@
     <!-- <color name="usedStorageColor">?attr/white</color>#fff-->
     <!-- <color name="freeStorageColor">?attr/grayTextColor</color> #676767-->
 
-    <!--Light Mode -->
-    <color name="lightPrimaryGrayBackground">#E8E8E8</color>
-    <color name="lightBitDarkerGrayBackground">#FFFFFF</color>
-    <color name="lightGrayBackground">#F5F5F5</color>
-    <color name="lightItemBackground">#F5F5F5</color>
-    <color name="lightTextColor">#202125</color>
-    <color name="lightGrayTextColor">#5f6267</color>
-    <color name="lightIconColor">#5f6267</color>
+    <!-- ============================================================
+         Nexgama theme system (full reference in theme.md)
+         ============================================================ -->
 
-    <!--Dracula Theme-->
-    <color name="DraculaPrimaryGrayBackground">#414450</color>
-    <color name="DraculaBitDarkerGrayBackground">#282a36</color>
-    <color name="DraculaGrayBackground">#44475A</color>
-    <color name="DraculaItemBackground">#373844</color>
-    <color name="DraculaTextColor">#F8F8F2</color>
-    <color name="DraculaGrayTextColor">#6272A4</color>
-    <color name="DraculaIconColor">#6272A4</color>
+    <!-- Amoled (Nexgama AMOLED) -->
+    <color name="amoled_bg">#000000</color>
+    <color name="amoled_surface">#000000</color>
+    <color name="amoled_box">#16161A</color>
+    <color name="amoled_text">#EAE0E4</color>
+    <color name="amoled_text_secondary">#6E6878</color>
+    <color name="amoled_icon">#D4D0DC</color>
+    <color name="amoled_stroke">#2A2830</color>
 
-    <!-- Lavender Dreams Theme -->
-    <color name="LavenderPrimaryGrayBackground">#EEDDFA</color>
-    <color name="LavenderBitDarkerGrayBackground">#FFFFFF</color>
-    <color name="LavenderGrayBackground">#b794f6</color>
-    <color name="LavenderItemBackground">#f8f5ff</color>
-    <color name="LavenderTextColor">#2d1b47</color>
-    <color name="LavenderGrayTextColor">#9ab3ff</color>
-    <color name="LavenderIconColor">#7c3aed</color>
+    <!-- Dark (Nexgama Dark) -->
+    <color name="dark_bg">#121212</color>
+    <color name="dark_surface">#121212</color>
+    <color name="dark_box">#282828</color>
+    <color name="dark_text">#EAE0E4</color>
+    <color name="dark_text_secondary">#9A8D95</color>
+    <color name="dark_icon">#E7E4EE</color>
+    <color name="dark_stroke">#4E444B</color>
 
-    <!--Silent Blue Theme-->
-    <color name="SilentBluePrimaryGrayBackground">#282f49</color>
-    <color name="SilentBlueBitDarkerGrayBackground">#151a30</color>
-    <color name="SilentBlueGrayBackground">#3A446A</color>
-    <color name="SilentBlueItemBackground">#3A446A</color>
-    <color name="SilentBlueTextColor">#E0E1F3</color>
-    <color name="SilentBlueGrayTextColor">#7B83B0</color>
-    <color name="SilentBlueIconColor">#7B83B0</color>
+    <!-- Glass Dark (Nexgama) -->
+    <color name="glass_dark_bg">#0B0B12</color>
+    <color name="glass_dark_surface">#12121C</color>
+    <color name="glass_dark_box">#1D1D2C</color>
+    <color name="glass_dark_text">#E8E8F0</color>
+    <color name="glass_dark_text_secondary">#6B6B88</color>
+    <color name="glass_dark_icon">#B4B4C8</color>
+    <color name="glass_dark_stroke">#2E2E45</color>
 
-    <!--Other Colors -->
-    <color name="colorPrimaryBlue">#5664B7</color>
+    <!-- Almond (Nexgama Glass Light) -->
+    <color name="almond_bg">#F2E9D8</color>
+    <color name="almond_surface">#FFF8EA</color>
+    <color name="almond_box">#EADFC9</color>
+    <color name="almond_text">#382D20</color>
+    <color name="almond_text_secondary">#A08D73</color>
+    <color name="almond_icon">#756957</color>
+    <color name="almond_divider">#1F382D20</color>
+    <color name="almond_stroke">#E2D6C1</color>
+
+    <!-- Pure White -->
+    <color name="pure_white_bg">#FFFFFF</color>
+    <color name="pure_white_surface">#F8F9FA</color>
+    <color name="pure_white_box">#F1F3F5</color>
+    <color name="pure_white_text">#111111</color>
+    <color name="pure_white_text_secondary">#5F6368</color>
+    <color name="pure_white_icon">#3C4043</color>
+    <color name="pure_white_divider">#14000000</color>
+    <color name="pure_white_stroke">#DEE2E6</color>
+
+    <!-- High Contrast -->
+    <color name="hc_bg">#000000</color>
+    <color name="hc_surface">#0D0D0D</color>
+    <color name="hc_box">#1A1A1A</color>
+    <color name="hc_text">#FFFFFF</color>
+    <color name="hc_text_secondary">#D0D0D0</color>
+    <color name="hc_icon">#FFD600</color>
+    <color name="hc_divider">#33FFFFFF</color>
+    <color name="hc_stroke">#666666</color>
+    <color name="hc_primary">#FFD600</color>
+    <color name="hc_primary_dark">#C7A500</color>
+    <color name="hc_on_primary">#000000</color>
+
+    <!-- Terminal -->
+    <color name="term_bg">#050A06</color>
+    <color name="term_surface">#0A140C</color>
+    <color name="term_box">#102014</color>
+    <color name="term_text">#39FF14</color>
+    <color name="term_text_secondary">#228B22</color>
+    <color name="term_icon">#4ADE80</color>
+    <color name="term_divider">#2639FF14</color>
+    <color name="term_stroke">#1B4323</color>
+    <color name="term_primary">#39FF14</color>
+    <color name="term_primary_dark">#1EB907</color>
+    <color name="term_on_primary">#041407</color>
+
+    <!-- Monochrome -->
+    <color name="mono_bg">#101010</color>
+    <color name="mono_surface">#181818</color>
+    <color name="mono_box">#242424</color>
+    <color name="mono_text">#F5F5F5</color>
+    <color name="mono_text_secondary">#A3A3A3</color>
+    <color name="mono_icon">#E5E5E5</color>
+    <color name="mono_divider">#1AFFFFFF</color>
+    <color name="mono_stroke">#3A3A3A</color>
+    <color name="mono_primary">#E5E5E5</color>
+    <color name="mono_primary_dark">#BDBDBD</color>
+    <color name="mono_on_primary">#101010</color>
+
+    <!-- Kept: used by the video player UI -->
     <color name="colorPrimaryRed">#D50000</color>
-    <color name="colorPrimaryPurple">#6200EA</color> <!-- Burple-->
-    <color name="colorPrimaryGreen">#00BFA5</color>
-    <color name="colorPrimaryGreenApple">#48E484</color>
-    <color name="colorPrimaryBanana">#E4D448</color>
-    <color name="colorPrimaryParty">#ea596e</color>
-    <color name="colorPrimaryPink">#ff1493</color>
-
-    <color name="colorPrimaryCarnationPink">#BD5DA5</color>
-    <color name="colorPrimaryDarkGreen">#004500</color>
-    <color name="colorPrimaryMaroon">#451010</color>
-    <color name="colorPrimaryNavyBlue">#000080</color>
-    <color name="colorPrimaryGrey">#515151</color>
-    <color name="colorPrimaryWhite">#FFFFFF</color>
-    <color name="colorPrimaryBrown">#622C00</color>
     <color name="colorPrimaryOrange">#CE8500</color>
-    <color name="colorPrimaryDandelionYellow">#F5BB00</color>
-    <color name="colorPrimaryCoolBlue">#408cac</color>
-    <color name="colorPrimaryLavender">#6F55AF</color>
-    <color name="colorPrimaryNuvio">#E50914</color>
 
     <color name="colorTestPass">#48E484</color>
     <color name="colorTestFail">#ea596e</color>

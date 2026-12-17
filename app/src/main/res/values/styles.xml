@@ -129,11 +129,6 @@
         <item name="android:drawSelectorOnTop">false</item>
     </style>
 
-    <style name="AmoledModeLight" parent="AmoledMode">
-        <item name="primaryGrayBackground">@color/amoledModeLight</item>
-        <item name="boxItemBackground">@color/amoledModeLight</item>
-    </style>
-
     <style name="ChipFilled" parent="@style/Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_color</item>
         <item name="chipStrokeColor">@color/white_transparent_toggle</item>
@@ -181,17 +176,92 @@
     </style>
 
     <style name="AmoledMode">
-        <item name="primaryGrayBackground">@color/black</item>
-        <item name="primaryBlackBackground">@color/black</item>
-        <item name="iconGrayBackground">@color/primaryBlackBackground</item>
-        <item name="boxItemBackground">@color/black</item>
-        <item name="textColor">@color/textColor</item>
-        <item name="grayTextColor">@color/grayTextColor</item>
+        <item name="primaryGrayBackground">@color/amoled_bg</item>
+        <item name="primaryBlackBackground">@color/amoled_surface</item>
+        <item name="iconGrayBackground">@color/amoled_box</item>
+        <item name="boxItemBackground">@color/amoled_box</item>
+        <item name="textColor">@color/amoled_text</item>
+        <item name="grayTextColor">@color/amoled_text_secondary</item>
+        <item name="iconColor">@color/amoled_icon</item>
         <item name="white">@color/white</item>
         <item name="black">@color/black</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
         <item name="dividerColor">#1AFFFFFF</item>
-        <item name="cardStrokeColor">#33FFFFFF</item>
+        <item name="cardStrokeColor">@color/amoled_stroke</item>
+        <!-- Baked primary accent (Soft Lavender Violet) -->
+        <item name="colorPrimary">#B39DDB</item>
+        <item name="android:colorPrimary">#B39DDB</item>
+        <item name="colorPrimaryDark">#9575CD</item>
+        <item name="colorAccent">#9575CD</item>
+        <item name="android:colorAccent">#9575CD</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="isLightTheme">false</item>
+    </style>
+
+    <style name="DarkMode">
+        <item name="primaryGrayBackground">@color/dark_bg</item>
+        <item name="primaryBlackBackground">@color/dark_surface</item>
+        <item name="iconGrayBackground">@color/dark_box</item>
+        <item name="boxItemBackground">@color/dark_box</item>
+        <item name="textColor">@color/dark_text</item>
+        <item name="grayTextColor">@color/dark_text_secondary</item>
+        <item name="iconColor">@color/dark_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">#1AFFFFFF</item>
+        <item name="cardStrokeColor">@color/dark_stroke</item>
+        <!-- Baked primary accent (Nexgama Violet) -->
+        <item name="colorPrimary">#B39DDB</item>
+        <item name="android:colorPrimary">#B39DDB</item>
+        <item name="colorPrimaryDark">#9575CD</item>
+        <item name="colorAccent">#9575CD</item>
+        <item name="android:colorAccent">#9575CD</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="isLightTheme">false</item>
+    </style>
+
+    <style name="GlassDarkMode">
+        <item name="primaryGrayBackground">@color/glass_dark_bg</item>
+        <item name="primaryBlackBackground">@color/glass_dark_surface</item>
+        <item name="iconGrayBackground">@color/glass_dark_box</item>
+        <item name="boxItemBackground">@color/glass_dark_box</item>
+        <item name="textColor">@color/glass_dark_text</item>
+        <item name="grayTextColor">@color/glass_dark_text_secondary</item>
+        <item name="iconColor">@color/glass_dark_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">#1AFFFFFF</item>
+        <item name="cardStrokeColor">@color/glass_dark_stroke</item>
+        <!-- Baked primary accent (Electric Violet + Cyan secondary) -->
+        <item name="colorPrimary">#A78BFA</item>
+        <item name="android:colorPrimary">#A78BFA</item>
+        <item name="colorPrimaryDark">#7C3AED</item>
+        <item name="colorAccent">#5CD6EE</item>
+        <item name="android:colorAccent">#5CD6EE</item>
+        <item name="colorOnPrimary">#1E0A52</item>
+        <item name="isLightTheme">false</item>
+    </style>
+
+    <style name="AlmondMode">
+        <item name="primaryGrayBackground">@color/almond_bg</item>
+        <item name="primaryBlackBackground">@color/almond_surface</item>
+        <item name="iconGrayBackground">@color/almond_box</item>
+        <item name="boxItemBackground">@color/almond_box</item>
+        <item name="textColor">@color/almond_text</item>
+        <item name="grayTextColor">@color/almond_text_secondary</item>
+        <item name="iconColor">@color/almond_icon</item>
+        <item name="white">@color/black</item>
+        <item name="black">@color/white</item>
+        <item name="dividerColor">@color/almond_divider</item>
+        <item name="cardStrokeColor">@color/almond_stroke</item>
+        <!-- Baked primary accent (Warm Espresso Brown) -->
+        <item name="colorPrimary">#8A623D</item>
+        <item name="android:colorPrimary">#8A623D</item>
+        <item name="colorPrimaryDark">#6B4A2D</item>
+        <item name="colorAccent">#6B4A2D</item>
+        <item name="android:colorAccent">#6B4A2D</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="isLightTheme">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
     </style>
 
     <style name="DubButton" parent="@style/SearchBox">
@@ -226,65 +296,28 @@
         <item name="android:text">@string/quality_hd</item>
     </style>
 
+    <!-- Pure White (purana "Flashbang") -->
     <style name="LightMode">
-
-        <item name="primaryGrayBackground">@color/lightPrimaryGrayBackground</item>
-        <item name="primaryBlackBackground">@color/lightBitDarkerGrayBackground</item>
-        <item name="iconGrayBackground">@color/lightGrayBackground</item>
-        <item name="boxItemBackground">@color/lightItemBackground</item>
-        <item name="textColor">@color/lightTextColor</item>
+        <item name="primaryGrayBackground">@color/pure_white_bg</item>
+        <item name="primaryBlackBackground">@color/pure_white_surface</item>
+        <item name="iconGrayBackground">@color/pure_white_box</item>
+        <item name="boxItemBackground">@color/pure_white_box</item>
+        <item name="textColor">@color/pure_white_text</item>
+        <item name="grayTextColor">@color/pure_white_text_secondary</item>
+        <item name="iconColor">@color/pure_white_icon</item>
         <item name="white">@color/black</item>
         <item name="black">@color/white</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <item name="dividerColor">#1A000000</item>
+        <item name="dividerColor">@color/pure_white_divider</item>
+        <item name="cardStrokeColor">@color/pure_white_stroke</item>
+        <!-- Baked primary accent (Modern Royal Blue) -->
+        <item name="colorPrimary">#2563EB</item>
+        <item name="android:colorPrimary">#2563EB</item>
+        <item name="colorPrimaryDark">#1D4ED8</item>
+        <item name="colorAccent">#2563EB</item>
+        <item name="android:colorAccent">#2563EB</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
         <item name="isLightTheme">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
-        <item name="cardStrokeColor">#33000000</item>
-    </style>
-
-    <style name="DraculaMode">
-        <item name="primaryGrayBackground">@color/DraculaPrimaryGrayBackground</item>
-        <item name="primaryBlackBackground">@color/DraculaBitDarkerGrayBackground</item>
-        <item name="iconGrayBackground">@color/DraculaGrayBackground</item>
-        <item name="boxItemBackground">@color/DraculaItemBackground</item>
-        <item name="textColor">@color/DraculaTextColor</item>
-        <item name="iconColor">@color/DraculaIconColor</item>
-        <item name="white">@color/DraculaTextColor</item>
-        <item name="black">@color/DraculaPrimaryGrayBackground</item>
-        <item name="colorOnPrimary">@color/DraculaTextColor</item>
-        <item name="dividerColor">#1AFFFFFF</item>
-        <item name="cardStrokeColor">#33FFFFFF</item>
-    </style>
-
-
-    <style name="SilentBlueMode">
-        <item name="primaryGrayBackground">@color/SilentBluePrimaryGrayBackground</item>
-        <item name="primaryBlackBackground">@color/SilentBlueBitDarkerGrayBackground</item>
-        <item name="iconGrayBackground">@color/SilentBlueGrayBackground</item>
-        <item name="boxItemBackground">@color/SilentBlueItemBackground</item>
-        <item name="textColor">@color/SilentBlueTextColor</item>
-        <item name="iconColor">@color/SilentBlueIconColor</item>
-        <item name="white">@color/SilentBlueTextColor</item>
-        <item name="black">@color/SilentBluePrimaryGrayBackground</item>
-        <item name="colorOnPrimary">@color/SilentBlueTextColor</item>
-        <item name="dividerColor">#1AFFFFFF</item>
-        <item name="cardStrokeColor">#33FFFFFF</item>
-    </style>
-
-    <style name="LavenderMode">
-        <item name="primaryGrayBackground">@color/LavenderPrimaryGrayBackground</item>
-        <item name="primaryBlackBackground">@color/LavenderBitDarkerGrayBackground</item>
-        <item name="iconGrayBackground">@color/LavenderGrayBackground</item>
-        <item name="boxItemBackground">@color/LavenderItemBackground</item>
-        <item name="textColor">@color/LavenderTextColor</item>
-        <item name="iconColor">@color/LavenderIconColor</item>
-        <item name="white">@color/LavenderTextColor</item>
-        <item name="black">@color/LavenderPrimaryGrayBackground</item>
-        <item name="colorOnPrimary">@color/LavenderTextColor</item>
-        <item name="dividerColor">#1A000000</item>
-        <item name="isLightTheme">true</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
-        <item name="cardStrokeColor">#33000000</item>
     </style>
 
     <style name="MonetMode">
@@ -296,232 +329,82 @@
         <item name="grayTextColor">@color/material_dynamic_neutral60</item>
         <item name="white">@color/material_dynamic_neutral90</item>
         <item name="black">@color/material_dynamic_neutral10</item>
-        <item name="colorOnPrimary">@color/material_on_primary_emphasis_medium</item>
         <item name="dividerColor">#1AFFFFFF</item>
         <item name="cardStrokeColor">#33FFFFFF</item>
-    </style>
-
-    <style name="OverlayPrimaryColorNormal">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="android:colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!-- Needed for leanback fuckery -->
-        <item name="android:colorAccent">@color/colorAccent</item>
-    </style>
-
-    <style name="OverlayPrimaryColorMonet">
+        <!-- Baked primary accent (Dynamic Material You) -->
         <item name="colorPrimary">@color/material_dynamic_primary80</item>
         <item name="android:colorPrimary">@color/material_dynamic_primary80</item>
         <item name="colorPrimaryDark">@color/material_dynamic_primary30</item>
         <item name="colorAccent">@color/material_dynamic_primary80</item>
-        <item name="colorOnPrimary">@color/material_dynamic_primary20</item>
-        <!-- Needed for leanback fuckery -->
         <item name="android:colorAccent">@color/material_dynamic_primary80</item>
+        <item name="colorOnPrimary">@color/material_dynamic_primary20</item>
+        <item name="isLightTheme">false</item>
     </style>
 
-    <style name="OverlayPrimaryColorMonetTwo">
-        <item name="colorPrimary">@color/material_dynamic_secondary80</item>
-        <item name="android:colorPrimary">@color/material_dynamic_secondary80</item>
-        <item name="colorPrimaryDark">@color/material_dynamic_secondary30</item>
-        <item name="colorAccent">@color/material_dynamic_secondary80</item>
-        <item name="colorOnPrimary">@color/material_dynamic_secondary20</item>
-        <!-- Needed for leanback fuckery -->
-        <item name="android:colorAccent">@color/material_dynamic_secondary80</item>
+    <style name="HighContrastMode">
+        <item name="primaryGrayBackground">@color/hc_bg</item>
+        <item name="primaryBlackBackground">@color/hc_surface</item>
+        <item name="iconGrayBackground">@color/hc_box</item>
+        <item name="boxItemBackground">@color/hc_box</item>
+        <item name="textColor">@color/hc_text</item>
+        <item name="grayTextColor">@color/hc_text_secondary</item>
+        <item name="iconColor">@color/hc_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">@color/hc_divider</item>
+        <item name="cardStrokeColor">@color/hc_stroke</item>
+        <!-- Baked primary accent (Electric Yellow) -->
+        <item name="colorPrimary">@color/hc_primary</item>
+        <item name="android:colorPrimary">@color/hc_primary</item>
+        <item name="colorPrimaryDark">@color/hc_primary_dark</item>
+        <item name="colorAccent">@color/hc_primary</item>
+        <item name="android:colorAccent">@color/hc_primary</item>
+        <item name="colorOnPrimary">@color/hc_on_primary</item>
+        <item name="isLightTheme">false</item>
     </style>
 
-    <style name="OverlayPrimaryColorBlue">
-        <item name="colorPrimary">@color/colorPrimaryBlue</item>
-        <item name="android:colorPrimary">@color/colorPrimaryBlue</item>
-        <item name="colorPrimaryDark">#4855A2</item>
-        <item name="colorAccent">#5A6BCB</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!-- Needed for leanback fuckery -->
-        <item name="android:colorAccent">@color/colorPrimaryBlue</item>
+    <style name="TerminalMode">
+        <item name="primaryGrayBackground">@color/term_bg</item>
+        <item name="primaryBlackBackground">@color/term_surface</item>
+        <item name="iconGrayBackground">@color/term_box</item>
+        <item name="boxItemBackground">@color/term_box</item>
+        <item name="textColor">@color/term_text</item>
+        <item name="grayTextColor">@color/term_text_secondary</item>
+        <item name="iconColor">@color/term_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">@color/term_divider</item>
+        <item name="cardStrokeColor">@color/term_stroke</item>
+        <!-- Baked primary accent (Phosphor Green) -->
+        <item name="colorPrimary">@color/term_primary</item>
+        <item name="android:colorPrimary">@color/term_primary</item>
+        <item name="colorPrimaryDark">@color/term_primary_dark</item>
+        <item name="colorAccent">@color/term_icon</item>
+        <item name="android:colorAccent">@color/term_icon</item>
+        <item name="colorOnPrimary">@color/term_on_primary</item>
+        <item name="isLightTheme">false</item>
     </style>
 
-    <style name="OverlayPrimaryColorPurple">
-        <item name="colorPrimary">@color/colorPrimaryPurple</item>
-        <item name="android:colorPrimary">@color/colorPrimaryPurple</item>
-        <item name="colorPrimaryDark">#4704A3</item>
-        <item name="colorAccent">#7125DB</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <item name="android:colorAccent">@color/colorPrimaryPurple</item>
-    </style>
-
-    <style name="OverlayPrimaryColorGreen">
-        <item name="colorPrimary">@color/colorPrimaryGreen</item>
-        <item name="android:colorPrimary">@color/colorPrimaryGreen</item>
-        <item name="colorPrimaryDark">#007363</item>
-        <item name="colorAccent">#39C1AE</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <item name="android:colorAccent">@color/colorPrimaryGreen</item>
-    </style>
-
-    <style name="OverlayPrimaryColorGreenApple">
-        <item name="colorPrimary">@color/colorPrimaryGreenApple</item>
-        <item name="android:colorPrimary">@color/colorPrimaryGreenApple</item>
-        <item name="colorPrimaryDark">#319B5A</item>
-        <item name="colorAccent">#51C57E</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <item name="android:colorAccent">@color/colorPrimaryGreenApple</item>
-    </style>
-
-    <style name="OverlayPrimaryColorRed">
-        <item name="colorPrimary">@color/colorPrimaryRed</item>
-        <item name="android:colorPrimary">@color/colorPrimaryRed</item>
-        <item name="colorPrimaryDark">#B62B2B</item>
-        <item name="colorAccent">@color/colorPrimaryRed</item> <!--#F53B3B-->
-        <item name="colorOnPrimary">@color/whiteText</item> <!--#EC3838-->
-        <!-- Needed for leanback fuckery -->
-        <item name="android:colorAccent">@color/colorPrimaryRed</item>
-    </style>
-
-    <style name="OverlayPrimaryColorBanana">
-        <item name="colorPrimary">@color/colorPrimaryBanana</item>
-        <item name="android:colorPrimary">@color/colorPrimaryBanana</item>
-        <item name="colorPrimaryDark">#9B7D31</item>
-        <item name="colorAccent">#C5B251</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <item name="android:colorAccent">@color/colorPrimaryBanana</item>
-    </style>
-
-    <style name="OverlayPrimaryColorParty">
-        <item name="colorPrimary">@color/colorPrimaryParty</item>
-        <item name="android:colorPrimary">@color/colorPrimaryParty</item>
-        <item name="colorPrimaryDark">#C1495B</item>
-        <item name="colorAccent">#FD798C</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <item name="android:colorAccent">@color/colorPrimaryParty</item>
-    </style>
-
-    <style name="OverlayPrimaryColorPink">
-        <item name="colorPrimary">@color/colorPrimaryPink</item>
-        <item name="android:colorPrimary">@color/colorPrimaryPink</item>
-        <item name="colorPrimaryDark">#DD1280</item>
-        <item name="colorAccent">#FF4DAE</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <item name="android:colorAccent">@color/colorPrimaryPink</item>
-    </style>
-
-    <style name="OverlayPrimaryColorCarnationPink">
-        <item name="colorPrimary">@color/colorPrimaryCarnationPink</item>
-        <item name="android:colorPrimary">@color/colorPrimaryCarnationPink</item>
-        <item name="colorPrimaryDark">#83366f</item>
-        <item name="colorAccent">#BD5DA5</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryCarnationPink</item>
-    </style>
-
-    <style name="OverlayPrimaryColorMaroon">
-        <item name="colorPrimary">@color/colorPrimaryMaroon</item>
-        <item name="android:colorPrimary">@color/colorPrimaryMaroon</item>
-        <item name="colorPrimaryDark">#370C0C</item>
-        <item name="colorAccent">#451010</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryMaroon</item>
-    </style>
-
-    <style name="OverlayPrimaryColorDarkGreen">
-        <item name="colorPrimary">@color/colorPrimaryDarkGreen</item>
-        <item name="android:colorPrimary">@color/colorPrimaryDarkGreen</item>
-        <item name="colorPrimaryDark">#003d00</item>
-        <item name="colorAccent">#004500</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryDarkGreen</item>
-    </style>
-
-    <style name="OverlayPrimaryColorNavyBlue">
-        <item name="colorPrimary">@color/colorPrimaryNavyBlue</item>
-        <item name="android:colorPrimary">@color/colorPrimaryNavyBlue</item>
-        <item name="colorPrimaryDark">#000073</item>
-        <item name="colorAccent">#000080</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryNavyBlue</item>
-    </style>
-
-    <style name="OverlayPrimaryColorGrey">
-        <item name="colorPrimary">@color/colorPrimaryGrey</item>
-        <item name="android:colorPrimary">@color/colorPrimaryGrey</item>
-        <item name="colorPrimaryDark">#484848</item>
-        <item name="colorAccent">#515151</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryGrey</item>
-    </style>
-
-    <style name="OverlayPrimaryColorWhite">
-        <item name="colorPrimary">@color/colorPrimaryWhite</item>
-        <item name="android:colorPrimary">@color/colorPrimaryWhite</item>
-        <item name="colorPrimaryDark">#CCCCCC</item>
-        <item name="colorAccent">#FFFFFF</item>
-        <item name="colorOnPrimary">@color/blackText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryWhite</item>
-    </style>
-
-    <style name="OverlayPrimaryColorBrown">
-        <item name="colorPrimary">@color/colorPrimaryBrown</item>
-        <item name="android:colorPrimary">@color/colorPrimaryBrown</item>
-        <item name="colorPrimaryDark">#582700</item>
-        <item name="colorAccent">#622C00</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--   Needed for leanback fuckery   -->
-        <item name="android:colorAccent">@color/colorPrimaryBrown</item>
-    </style>
-
-    <style name="OverlayPrimaryColorOrange">
-        <item name="colorPrimary">@color/colorPrimaryOrange</item>
-        <item name="android:colorPrimary">@color/colorPrimaryOrange</item>
-        <item name="colorPrimaryDark">#A66B00</item>
-        <item name="colorAccent">#CE8500</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--    Needed for leanback fuckery    -->
-        <item name="android:colorAccent">@color/colorPrimaryOrange</item>
-    </style>
-
-    <style name="OverlayPrimaryColorDandelionYellow">
-        <item name="colorPrimary">@color/colorPrimaryDandelionYellow</item>
-        <item name="android:colorPrimary">@color/colorPrimaryDandelionYellow</item>
-        <item name="colorPrimaryDark">#C49600</item>
-        <item name="colorAccent">#F5BB00</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--    Needed for leanback fuckery    -->
-        <item name="android:colorAccent">@color/colorPrimaryDandelionYellow</item>
-    </style>
-
-    <style name="OverlayPrimaryColorCoolBlue">
-        <item name="colorPrimary">@color/colorPrimaryCoolBlue</item>
-        <item name="android:colorPrimary">@color/colorPrimaryCoolBlue</item>
-        <item name="colorPrimaryDark">#306981</item>
-        <item name="colorAccent">#51b0d7</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--    Needed for leanback fuckery    -->
-        <item name="android:colorAccent">@color/colorPrimaryCoolBlue</item>
-    </style>
-
-    <style name="OverlayPrimaryColorLavender">
-        <item name="colorPrimary">@color/colorPrimaryLavender</item>
-        <item name="android:colorPrimary">@color/colorPrimaryLavender</item>
-        <item name="colorPrimaryDark">#6B51AB</item>
-        <item name="colorAccent">#7961B4</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <!--    Needed for leanback fuckery    -->
-        <item name="android:colorAccent">@color/colorPrimaryLavender</item>
-    </style>
-
-    <style name="OverlayPrimaryColorNuvio">
-        <item name="colorPrimary">@color/colorPrimaryNuvio</item>
-        <item name="android:colorPrimary">@color/colorPrimaryNuvio</item>
-        <item name="colorPrimaryDark">#B80710</item>
-        <item name="colorAccent">#F40612</item>
-        <item name="colorOnPrimary">@color/whiteText</item>
-        <item name="android:colorAccent">@color/colorPrimaryNuvio</item>
+    <style name="MonochromeMode">
+        <item name="primaryGrayBackground">@color/mono_bg</item>
+        <item name="primaryBlackBackground">@color/mono_surface</item>
+        <item name="iconGrayBackground">@color/mono_box</item>
+        <item name="boxItemBackground">@color/mono_box</item>
+        <item name="textColor">@color/mono_text</item>
+        <item name="grayTextColor">@color/mono_text_secondary</item>
+        <item name="iconColor">@color/mono_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">@color/mono_divider</item>
+        <item name="cardStrokeColor">@color/mono_stroke</item>
+        <!-- Baked primary accent (Silver White) -->
+        <item name="colorPrimary">@color/mono_primary</item>
+        <item name="android:colorPrimary">@color/mono_primary</item>
+        <item name="colorPrimaryDark">@color/mono_primary_dark</item>
+        <item name="colorAccent">@color/mono_primary</item>
+        <item name="android:colorAccent">@color/mono_primary</item>
+        <item name="colorOnPrimary">@color/mono_on_primary</item>
+        <item name="isLightTheme">false</item>
     </style>
 
     <style name="customRatingBar" parent="@style/Widget.AppCompat.RatingBar">

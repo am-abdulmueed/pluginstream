@@ -2,7 +2,6 @@ package com.lagradost.cloudstream3.ui.settings.extensions
 
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.DialogInterface
 import android.os.Build
 import android.view.LayoutInflater
 import android.view.MenuItem
@@ -38,6 +37,7 @@ import com.lagradost.cloudstream3.utils.Coroutines.main
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.lagradost.cloudstream3.plugins.MasterRepo
 import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
+import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showConfirmDialog
 import com.lagradost.cloudstream3.utils.UIHelper.dismissSafe
 import com.lagradost.cloudstream3.utils.UIHelper.hideProgress
 import com.lagradost.cloudstream3.utils.UIHelper.navigateSafe
@@ -128,30 +128,21 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
                 // Prompt user before deleting repo
                 main {
                     val uiContext = context ?: binding.root.context
-                    val builder = AlertDialog.Builder(uiContext, R.style.AlertDialogCustom)
-                    val dialogClickListener =
-                        DialogInterface.OnClickListener { _, which ->
-                            when (which) {
-                                DialogInterface.BUTTON_POSITIVE -> {
-                                    ioSafe {
-                                        RepositoryManager.removeRepository(
-                                            uiContext.applicationContext,
-                                            repo
-                                        )
-                                        extensionViewModel.loadStats()
-                                        extensionViewModel.loadRepositories()
-                                    }
-                                }
-
-                                DialogInterface.BUTTON_NEGATIVE -> {}
-                            }
+                    activity?.showConfirmDialog(
+                        title = uiContext.getString(R.string.delete_repository),
+                        message = uiContext.getString(R.string.delete_repository_plugins),
+                        positiveText = uiContext.getString(R.string.delete),
+                        negativeText = uiContext.getString(R.string.cancel),
+                    ) {
+                        ioSafe {
+                            RepositoryManager.removeRepository(
+                                uiContext.applicationContext,
+                                repo
+                            )
+                            extensionViewModel.loadStats()
+                            extensionViewModel.loadRepositories()
                         }
-
-                    builder.setTitle(R.string.delete_repository)
-                        .setMessage(uiContext.getString(R.string.delete_repository_plugins))
-                        .setPositiveButton(R.string.delete, dialogClickListener)
-                        .setNegativeButton(R.string.cancel, dialogClickListener)
-                        .show()
+                    }
                 }
             })
         }

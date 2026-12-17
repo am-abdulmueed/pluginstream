@@ -1,5 +1,10 @@
 package com.lagradost.cloudstream3.ui.settings
 
+import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -153,59 +158,51 @@ class SettingsUI : BasePreferenceFragmentCompat() {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { // remove monet on android 11 and less
                 removeIncompatible("Monet")
             }
-            removeIncompatible("System") // Hide System theme option
 
             val currentLayout =
                 settingsManager.getString(getString(R.string.app_theme_key), prefValues.first())
 
+            val themeIcons = prefValues.map { createThemePreviewSwatch(requireContext(), it) }
+
             activity?.showBottomDialog(
-                prefNames.toList(),
-                prefValues.indexOf(currentLayout),
-                getString(R.string.app_theme_settings),
-                true,
-                {}
-            ) {
-                try {
-                    settingsManager.edit {
-                        putString(getString(R.string.app_theme_key), prefValues[it])
+                items = prefNames.toList(),
+                selectedIndex = prefValues.indexOf(currentLayout),
+                name = getString(R.string.app_theme_settings),
+                showApply = true,
+                dismissCallback = {},
+                itemIcons = themeIcons,
+                itemLayout = R.layout.sort_bottom_single_choice_icon,
+                callback = {
+                    try {
+                        settingsManager.edit {
+                            putString(getString(R.string.app_theme_key), prefValues[it])
+                        }
+                        activity?.recreate()
+                    } catch (e: Exception) {
+                        logError(e)
                     }
-                    activity?.recreate()
-                } catch (e: Exception) {
-                    logError(e)
                 }
-            }
+            )
             return@setOnPreferenceClickListener true
         }
-        getPref(R.string.primary_color_key)?.setOnPreferenceClickListener {
-            val prefNames = resources.getStringArray(R.array.themes_overlay_names).toMutableList()
-            val prefValues =
-                resources.getStringArray(R.array.themes_overlay_names_values).toMutableList()
-
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) { // remove monet on android 11 and less
-                val toRemove = prefValues
-                    .mapIndexed { idx, s -> if (s.startsWith("Monet")) idx else null }
-                    .filterNotNull()
-                var offset = 0
-                toRemove.forEach { idx ->
-                    prefNames.removeAt(idx - offset)
-                    prefValues.removeAt(idx - offset)
-                    offset += 1
-                }
-            }
-
-            val currentLayout =
-                settingsManager.getString(getString(R.string.primary_color_key), prefValues.first())
+        getPref(R.string.system_light_theme_key)?.setOnPreferenceClickListener {
+            val prefNames = resources.getStringArray(R.array.system_light_theme_names).toList()
+            val prefValues = resources.getStringArray(R.array.system_light_theme_values).toList()
+            val currentLight = settingsManager.getString(
+                getString(R.string.system_light_theme_key),
+                prefValues.first() // default: Almond
+            )
 
             activity?.showDialog(
-                prefNames.toList(),
-                prefValues.indexOf(currentLayout),
-                getString(R.string.primary_color_settings),
+                prefNames,
+                prefValues.indexOf(currentLight).coerceAtLeast(0),
+                getString(R.string.system_light_theme_title),
                 true,
                 {}
-            ) {
+            ) { selectedIndex ->
                 try {
                     settingsManager.edit {
-                        putString(getString(R.string.primary_color_key), prefValues[it])
+                        putString(getString(R.string.system_light_theme_key), prefValues[selectedIndex])
                     }
                     activity?.recreate()
                 } catch (e: Exception) {
@@ -214,7 +211,6 @@ class SettingsUI : BasePreferenceFragmentCompat() {
             }
             return@setOnPreferenceClickListener true
         }
-
         getPref(R.string.pref_filter_search_quality_key)?.setOnPreferenceClickListener {
             val names = enumValues<SearchQuality>().sorted().map { it.name }
             val currentList = settingsManager.getStringSet(
@@ -260,6 +256,51 @@ class SettingsUI : BasePreferenceFragmentCompat() {
                 }
             )
             return@setOnPreferenceClickListener true
+        }
+    }
+
+    /** Builds a small dual-color circle previewing a theme: outer = background/surface, inner dot = baked primary accent. */
+    private fun createThemePreviewSwatch(context: Context, themeKey: String): Drawable {
+        val density = context.resources.displayMetrics.density
+        val sizePx = (24 * density).toInt()
+        val strokePx = (1.5f * density).toInt().coerceAtLeast(1)
+        val insetPx = (sizePx * 0.30f).toInt()
+
+        val (bgColor, accentColor, strokeColor) = when (themeKey) {
+            "Amoled" -> Triple(Color.parseColor("#000000"), Color.parseColor("#B39DDB"), Color.parseColor("#2A2830"))
+            "Dark" -> Triple(Color.parseColor("#121212"), Color.parseColor("#B39DDB"), Color.parseColor("#4E444B"))
+            "GlassDark" -> Triple(Color.parseColor("#0B0B12"), Color.parseColor("#A78BFA"), Color.parseColor("#2E2E45"))
+            "HighContrast" -> Triple(Color.parseColor("#000000"), Color.parseColor("#FFD600"), Color.parseColor("#666666"))
+            "Terminal" -> Triple(Color.parseColor("#050A06"), Color.parseColor("#39FF14"), Color.parseColor("#1B4323"))
+            "Monochrome" -> Triple(Color.parseColor("#101010"), Color.parseColor("#E5E5E5"), Color.parseColor("#3A3A3A"))
+            "Almond" -> Triple(Color.parseColor("#F2E9D8"), Color.parseColor("#8A623D"), Color.parseColor("#A08D73"))
+            "Light" -> Triple(Color.parseColor("#FFFFFF"), Color.parseColor("#2563EB"), Color.parseColor("#DEE2E6"))
+            "Monet" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                Triple(
+                    androidx.core.content.ContextCompat.getColor(context, android.R.color.system_neutral1_800),
+                    androidx.core.content.ContextCompat.getColor(context, android.R.color.system_accent1_200),
+                    androidx.core.content.ContextCompat.getColor(context, android.R.color.system_neutral1_500)
+                )
+            } else {
+                Triple(Color.parseColor("#121212"), Color.parseColor("#B39DDB"), Color.parseColor("#4E444B"))
+            }
+            "System" -> Triple(Color.parseColor("#121212"), Color.parseColor("#F2E9D8"), Color.parseColor("#6E6878"))
+            else -> Triple(Color.parseColor("#000000"), Color.parseColor("#B39DDB"), Color.parseColor("#2A2830"))
+        }
+
+        val outerCircle = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(bgColor)
+            setStroke(strokePx, strokeColor)
+        }
+        val innerDot = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(accentColor)
+        }
+
+        return LayerDrawable(arrayOf(outerCircle, innerDot)).apply {
+            setLayerInset(1, insetPx, insetPx, insetPx, insetPx)
+            setBounds(0, 0, sizePx, sizePx)
         }
     }
 }
