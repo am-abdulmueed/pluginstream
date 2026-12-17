@@ -68,8 +68,8 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
             tryParseJson<RepositoryData>(data)
         }
         val isLocal = arguments?.getBoolean(PLUGINS_BUNDLE_LOCAL) == true
-        // download all extensions button
-        val downloadAllButton = binding.settingsToolbar.menu?.findItem(R.id.download_all)
+        // Custom 3-dots button, opens the batch-download sheet directly
+        val overflowMenuButton = binding.settingsToolbar.menu?.findItem(R.id.overflow_menu)
 
         if (repositoryData == null) {
             dispatchBackPressed()
@@ -81,7 +81,9 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
         binding.settingsToolbar.apply {
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem?.itemId) {
-                    R.id.download_all -> {
+                    // The custom 3-dots opens the batch-download sheet directly, without an
+                    // intermediate system overflow list.
+                    R.id.overflow_menu -> {
                         activity?.showConfirmDialog(
                             title = getString(R.string.batch_download),
                             message = getString(R.string.batch_download_confirm_message),
@@ -214,7 +216,7 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
 
         if (isLocal) {
             // No download button and no categories on local
-            downloadAllButton?.isVisible = false
+            overflowMenuButton?.isVisible = false
             binding.settingsToolbar.menu?.findItem(R.id.lang_filter)?.isVisible = false
             binding.settingsToolbar.menu?.findItem(R.id.delete_sweep)?.isVisible = false
             pluginViewModel.updatePluginListLocal()
@@ -224,7 +226,7 @@ class PluginsFragment : BaseFragment<FragmentPluginsBinding>(
             pluginViewModel.updatePluginList(context, listOf(repositoryData))
             binding.tvtypesChipsScroll.root.isVisible = true
             // not needed for users but may be useful for devs
-            downloadAllButton?.isVisible = true
+            overflowMenuButton?.isVisible = true
 
             bindChips(
                 binding.tvtypesChipsScroll.tvtypesChips,

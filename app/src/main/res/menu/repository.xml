@@ -22,10 +22,11 @@
         android:icon="@drawable/ic_baseline_language_24"
         android:title="@string/provider_lang_settings"
         app:showAsAction="always" />
+    <!-- Custom 3-dots button. Instead of the system overflow popup, tapping it opens the
+         batch-download bottom sheet directly (see PluginsFragment). -->
     <item
-        android:id="@+id/download_all"
-        android:icon="@drawable/netflix_download"
-        android:title="@string/batch_download"
-        app:showAsAction="collapseActionView|ifRoom"
-        android:visible="false"/>
+        android:id="@+id/overflow_menu"
+        android:icon="@drawable/ic_baseline_more_vert_24"
+        android:title="@string/more"
+        app:showAsAction="always" />
 </menu>

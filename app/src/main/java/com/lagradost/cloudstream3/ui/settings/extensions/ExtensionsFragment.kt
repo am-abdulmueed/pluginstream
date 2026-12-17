@@ -37,6 +37,7 @@ import com.lagradost.cloudstream3.utils.Coroutines.main
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.lagradost.cloudstream3.plugins.MasterRepo
 import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
+import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showBottomDialogInstant
 import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showConfirmDialog
 import com.lagradost.cloudstream3.utils.UIHelper.dismissSafe
 import com.lagradost.cloudstream3.utils.UIHelper.hideProgress
@@ -224,49 +225,12 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
 
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem?.itemId) {
-                    R.id.add_repository -> {
-                        showAddRepositoryDialog()
-                        true
-                    }
-                    R.id.provider_test -> {
-                        findNavController().navigateSafe(R.id.navigation_test_providers)
-                        true
-                    }
-                    R.id.installed_plugins -> {
-                        navigateToPlugins(binding.root)
-                        true
-                    }
-                    R.id.update_plugins_manually -> {
-                        val repos = (extensionViewModel.repositories.value ?: emptyArray()).toList().ifEmpty {
-                            RepositoryManager.getRepositories().toList()
-                        }
-                        PluginsViewModel.downloadAllFromAllRepositories(
-                            activity,
-                            repos,
-                            pluginViewModel,
-                            extensionViewModel
-                        )
-                        true
-                    }
-                    R.id.delete_all_repositories -> {
-                        // DEBUG-only action, same as Cloudstream
-                        ioSafe {
-                            val ctx = context?.applicationContext ?: binding.root.context.applicationContext
-                            (extensionViewModel.repositories.value ?: emptyArray()).toList().forEach { repo ->
-                                RepositoryManager.removeRepository(ctx, repo)
-                            }
-                            extensionViewModel.loadStats()
-                            extensionViewModel.loadRepositories()
-                        }
+                    R.id.overflow_menu -> {
+                        showExtensionsMenu()
                         true
                     }
                     else -> false
                 }
-            }
-
-            // "Delete all repositories" is DEBUG-only in Cloudstream
-            if (!BuildConfig.DEBUG) {
-                menu?.findItem(R.id.delete_all_repositories)?.isVisible = false
             }
 
             searchItem?.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
@@ -321,6 +285,63 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
 
             addRepoButton.setOnClickListener { showAddRepositoryDialog() }
             addRepoButtonImageview.setOnClickListener { showAddRepositoryDialog() }
+        }
+    }
+
+    /**
+     * Shows the toolbar actions in a modern bottom sheet instead of the system overflow popup.
+     */
+    private fun showExtensionsMenu() {
+        val act = activity ?: return
+
+        val items = mutableListOf(
+            getString(R.string.add_repository),
+            getString(R.string.category_provider_test),
+            getString(R.string.installed_plugins),
+            getString(R.string.update_plugins_manually),
+        )
+        // "Delete all repositories" is DEBUG-only, same as Cloudstream
+        if (BuildConfig.DEBUG) {
+            items.add(getString(R.string.delete_all_repositories))
+        }
+
+        act.showBottomDialogInstant(
+            items = items,
+            name = "",
+            dismissCallback = {},
+        ) { index ->
+            when (index) {
+                0 -> showAddRepositoryDialog()
+                1 -> findNavController().navigateSafe(R.id.navigation_test_providers)
+                2 -> findNavController().navigateSafe(
+                    R.id.navigation_settings_extensions_to_navigation_settings_plugins,
+                    PluginsFragment.newLocalInstance(getString(R.string.extensions))
+                )
+                3 -> {
+                    val repos = (extensionViewModel.repositories.value ?: emptyArray()).toList().ifEmpty {
+                        RepositoryManager.getRepositories().toList()
+                    }
+                    PluginsViewModel.downloadAllFromAllRepositories(
+                        activity,
+                        repos,
+                        pluginViewModel,
+                        extensionViewModel
+                    )
+                }
+                4 -> {
+                    val appContext = context?.applicationContext
+                        ?: binding?.root?.context?.applicationContext
+                    if (appContext != null) {
+                        ioSafe {
+                            (extensionViewModel.repositories.value ?: emptyArray()).toList().forEach { repo ->
+                                RepositoryManager.removeRepository(appContext, repo)
+                            }
+                            extensionViewModel.loadStats()
+                            extensionViewModel.loadRepositories()
+                        }
+                    }
+                }
+            }
         }
     }
 

@@ -10,26 +10,11 @@
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always|collapseActionView"
         tools:ignore="AppCompatResource" />
-    <!-- Overflow (3-dots) menu, matching Cloudstream's ExtensionsScreen exactly -->
+    <!-- Custom 3-dots button. Instead of the system overflow popup, tapping it opens the
+         actions in a modern bottom sheet (see ExtensionsFragment.showExtensionsMenu). -->
     <item
-        android:id="@+id/add_repository"
-        android:title="@string/add_repository"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/provider_test"
-        android:title="@string/category_provider_test"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/installed_plugins"
-        android:title="@string/installed_plugins"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/update_plugins_manually"
-        android:title="@string/update_plugins_manually"
-        app:showAsAction="never" />
-    <!-- DEBUG only, same as Cloudstream -->
-    <item
-        android:id="@+id/delete_all_repositories"
-        android:title="@string/delete_all_repositories"
-        app:showAsAction="never" />
+        android:id="@+id/overflow_menu"
+        android:title="@string/more"
+        android:icon="@drawable/ic_baseline_more_vert_24"
+        app:showAsAction="always" />
 </menu>
