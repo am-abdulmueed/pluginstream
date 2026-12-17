@@ -180,28 +180,28 @@
     </array>
 
     <string-array name="themes_names">
+        <item>System</item>
+        <item>Material You</item>
         <item>Amoled</item>
         <item>Ciemny</item>
         <item>Ciemne Szkło</item>
+        <item>Monochromatyczny</item>
         <item>Wysoki Kontrast</item>
         <item>Terminal</item>
-        <item>Monochromatyczny</item>
         <item>Migdałowy</item>
         <item>Czysta Biel</item>
-        <item>Material You</item>
-        <item>System</item>
     </string-array>
     <string-array name="themes_names_values">
+        <item>System</item>
+        <item>Monet</item>
         <item>Amoled</item>
         <item>Dark</item>
         <item>GlassDark</item>
+        <item>Monochrome</item>
         <item>HighContrast</item>
         <item>Terminal</item>
-        <item>Monochrome</item>
         <item>Almond</item>
         <item>Light</item>
-        <item>Monet</item>
-        <item>System</item>
     </string-array>
 
     <!--https://github.com/videolan/vlc-android/blob/72ccfb93db027b49855760001d1a930fa657c5a8/application/resources/src/main/res/values/arrays.xml#L266-->

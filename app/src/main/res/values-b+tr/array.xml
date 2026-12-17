@@ -192,28 +192,28 @@
     </array>
 
     <string-array name="themes_names">
+        <item>Sistem</item>
+        <item>Material You</item>
         <item>Amoled</item>
         <item>Koyu</item>
         <item>Koyu Cam</item>
+        <item>Monokrom</item>
         <item>Yüksek Kontrast</item>
         <item>Terminal</item>
-        <item>Monokrom</item>
         <item>Badem</item>
         <item>Saf Beyaz</item>
-        <item>Material You</item>
-        <item>Sistem</item>
     </string-array>
     <string-array name="themes_names_values">
+        <item>System</item>
+        <item>Monet</item>
         <item>Amoled</item>
         <item>Dark</item>
         <item>GlassDark</item>
+        <item>Monochrome</item>
         <item>HighContrast</item>
         <item>Terminal</item>
-        <item>Monochrome</item>
         <item>Almond</item>
         <item>Light</item>
-        <item>Monet</item>
-        <item>System</item>
     </string-array>
 
     <string-array name="extension_statuses">
