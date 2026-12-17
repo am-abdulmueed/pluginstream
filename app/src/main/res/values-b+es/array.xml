@@ -175,10 +175,13 @@
         <item>Amoled</item>
         <item>Oscuro</item>
         <item>Cristal Oscuro</item>
+        <item>Nord</item>
+        <item>Tokyo Night</item>
         <item>Monocromo</item>
         <item>Alto Contraste</item>
         <item>Terminal</item>
         <item>Almendra</item>
+        <item>Sepia</item>
         <item>Blanco Puro</item>
     </string-array>
     <string-array name="themes_names_values">
@@ -187,10 +190,13 @@
         <item>Amoled</item>
         <item>Dark</item>
         <item>GlassDark</item>
+        <item>Nord</item>
+        <item>TokyoNight</item>
         <item>Monochrome</item>
         <item>HighContrast</item>
         <item>Terminal</item>
         <item>Almond</item>
+        <item>Sepia</item>
         <item>Light</item>
     </string-array>
 

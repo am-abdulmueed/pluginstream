@@ -397,6 +397,9 @@ object CommonActivity {
                 "Amoled" -> R.style.AmoledMode
                 "Dark", "AmoledLight" -> R.style.DarkMode
                 "GlassDark" -> R.style.GlassDarkMode
+                "Nord" -> R.style.NordMode
+                "TokyoNight" -> R.style.TokyoNightMode
+                "Sepia" -> R.style.SepiaMode
                 "HighContrast" -> R.style.HighContrastMode
                 "Terminal" -> R.style.TerminalMode
                 "Monochrome" -> R.style.MonochromeMode

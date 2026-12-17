@@ -273,6 +273,9 @@ class SettingsUI : BasePreferenceFragmentCompat() {
             "HighContrast" -> Triple(Color.parseColor("#000000"), Color.parseColor("#FFD600"), Color.parseColor("#666666"))
             "Terminal" -> Triple(Color.parseColor("#050A06"), Color.parseColor("#39FF14"), Color.parseColor("#1B4323"))
             "Monochrome" -> Triple(Color.parseColor("#101010"), Color.parseColor("#E5E5E5"), Color.parseColor("#3A3A3A"))
+            "Nord" -> Triple(Color.parseColor("#2E3440"), Color.parseColor("#88C0D0"), Color.parseColor("#4C566A"))
+            "TokyoNight" -> Triple(Color.parseColor("#1A1B26"), Color.parseColor("#7AA2F7"), Color.parseColor("#3B4261"))
+            "Sepia" -> Triple(Color.parseColor("#F4ECD8"), Color.parseColor("#8C6B3F"), Color.parseColor("#D6C8AA"))
             "Almond" -> Triple(Color.parseColor("#F2E9D8"), Color.parseColor("#8A623D"), Color.parseColor("#A08D73"))
             "Light" -> Triple(Color.parseColor("#FFFFFF"), Color.parseColor("#2563EB"), Color.parseColor("#DEE2E6"))
             "Monet" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

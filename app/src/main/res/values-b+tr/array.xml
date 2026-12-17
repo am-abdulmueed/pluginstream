@@ -197,10 +197,13 @@
         <item>Amoled</item>
         <item>Koyu</item>
         <item>Koyu Cam</item>
+        <item>Nord</item>
+        <item>Tokyo Night</item>
         <item>Monokrom</item>
         <item>Yüksek Kontrast</item>
         <item>Terminal</item>
         <item>Badem</item>
+        <item>Sepia</item>
         <item>Saf Beyaz</item>
     </string-array>
     <string-array name="themes_names_values">
@@ -209,10 +212,13 @@
         <item>Amoled</item>
         <item>Dark</item>
         <item>GlassDark</item>
+        <item>Nord</item>
+        <item>TokyoNight</item>
         <item>Monochrome</item>
         <item>HighContrast</item>
         <item>Terminal</item>
         <item>Almond</item>
+        <item>Sepia</item>
         <item>Light</item>
     </string-array>
 

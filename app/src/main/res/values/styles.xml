@@ -407,6 +407,73 @@
         <item name="isLightTheme">false</item>
     </style>
 
+    <style name="NordMode">
+        <item name="primaryGrayBackground">@color/nord_bg</item>
+        <item name="primaryBlackBackground">@color/nord_surface</item>
+        <item name="iconGrayBackground">@color/nord_box</item>
+        <item name="boxItemBackground">@color/nord_box</item>
+        <item name="textColor">@color/nord_text</item>
+        <item name="grayTextColor">@color/nord_text_secondary</item>
+        <item name="iconColor">@color/nord_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">@color/nord_divider</item>
+        <item name="cardStrokeColor">@color/nord_stroke</item>
+        <!-- Baked primary accent (Frost Blue) -->
+        <item name="colorPrimary">@color/nord_primary</item>
+        <item name="android:colorPrimary">@color/nord_primary</item>
+        <item name="colorPrimaryDark">@color/nord_primary_dark</item>
+        <item name="colorAccent">@color/nord_primary</item>
+        <item name="android:colorAccent">@color/nord_primary</item>
+        <item name="colorOnPrimary">@color/nord_on_primary</item>
+        <item name="isLightTheme">false</item>
+    </style>
+
+    <style name="TokyoNightMode">
+        <item name="primaryGrayBackground">@color/tokyo_bg</item>
+        <item name="primaryBlackBackground">@color/tokyo_surface</item>
+        <item name="iconGrayBackground">@color/tokyo_box</item>
+        <item name="boxItemBackground">@color/tokyo_box</item>
+        <item name="textColor">@color/tokyo_text</item>
+        <item name="grayTextColor">@color/tokyo_text_secondary</item>
+        <item name="iconColor">@color/tokyo_icon</item>
+        <item name="white">@color/white</item>
+        <item name="black">@color/black</item>
+        <item name="dividerColor">@color/tokyo_divider</item>
+        <item name="cardStrokeColor">@color/tokyo_stroke</item>
+        <!-- Baked primary accent (Indigo Blue) -->
+        <item name="colorPrimary">@color/tokyo_primary</item>
+        <item name="android:colorPrimary">@color/tokyo_primary</item>
+        <item name="colorPrimaryDark">@color/tokyo_primary_dark</item>
+        <item name="colorAccent">@color/tokyo_primary</item>
+        <item name="android:colorAccent">@color/tokyo_primary</item>
+        <item name="colorOnPrimary">@color/tokyo_on_primary</item>
+        <item name="isLightTheme">false</item>
+    </style>
+
+    <style name="SepiaMode">
+        <item name="primaryGrayBackground">@color/sepia_bg</item>
+        <item name="primaryBlackBackground">@color/sepia_surface</item>
+        <item name="iconGrayBackground">@color/sepia_box</item>
+        <item name="boxItemBackground">@color/sepia_box</item>
+        <item name="textColor">@color/sepia_text</item>
+        <item name="grayTextColor">@color/sepia_text_secondary</item>
+        <item name="iconColor">@color/sepia_icon</item>
+        <item name="white">@color/black</item>
+        <item name="black">@color/white</item>
+        <item name="dividerColor">@color/sepia_divider</item>
+        <item name="cardStrokeColor">@color/sepia_stroke</item>
+        <!-- Baked primary accent (Warm Sepia Brown) -->
+        <item name="colorPrimary">@color/sepia_primary</item>
+        <item name="android:colorPrimary">@color/sepia_primary</item>
+        <item name="colorPrimaryDark">@color/sepia_primary_dark</item>
+        <item name="colorAccent">@color/sepia_primary_dark</item>
+        <item name="android:colorAccent">@color/sepia_primary_dark</item>
+        <item name="colorOnPrimary">@color/sepia_on_primary</item>
+        <item name="isLightTheme">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+
     <style name="customRatingBar" parent="@style/Widget.AppCompat.RatingBar">
 
         <item name="android:progressDrawable">@drawable/abc_ratingbar_indicator_material</item>

@@ -149,6 +149,45 @@
     <color name="mono_primary_dark">#BDBDBD</color>
     <color name="mono_on_primary">#101010</color>
 
+    <!-- Nord -->
+    <color name="nord_bg">#2E3440</color>
+    <color name="nord_surface">#3B4252</color>
+    <color name="nord_box">#434C5E</color>
+    <color name="nord_text">#ECEFF4</color>
+    <color name="nord_text_secondary">#D8DEE9</color>
+    <color name="nord_icon">#88C0D0</color>
+    <color name="nord_divider">#1AFFFFFF</color>
+    <color name="nord_stroke">#4C566A</color>
+    <color name="nord_primary">#88C0D0</color>
+    <color name="nord_primary_dark">#5E81AC</color>
+    <color name="nord_on_primary">#2E3440</color>
+
+    <!-- Tokyo Night -->
+    <color name="tokyo_bg">#1A1B26</color>
+    <color name="tokyo_surface">#1F2335</color>
+    <color name="tokyo_box">#24283B</color>
+    <color name="tokyo_text">#C0CAF5</color>
+    <color name="tokyo_text_secondary">#A9B1D6</color>
+    <color name="tokyo_icon">#7AA2F7</color>
+    <color name="tokyo_divider">#1AFFFFFF</color>
+    <color name="tokyo_stroke">#3B4261</color>
+    <color name="tokyo_primary">#7AA2F7</color>
+    <color name="tokyo_primary_dark">#3D59A1</color>
+    <color name="tokyo_on_primary">#1A1B26</color>
+
+    <!-- Sepia (warm paper light) -->
+    <color name="sepia_bg">#F4ECD8</color>
+    <color name="sepia_surface">#EFE5CE</color>
+    <color name="sepia_box">#E7DBC0</color>
+    <color name="sepia_text">#3B3228</color>
+    <color name="sepia_text_secondary">#6B5D4F</color>
+    <color name="sepia_icon">#8C6B3F</color>
+    <color name="sepia_divider">#1A3B3228</color>
+    <color name="sepia_stroke">#D6C8AA</color>
+    <color name="sepia_primary">#8C6B3F</color>
+    <color name="sepia_primary_dark">#6E5330</color>
+    <color name="sepia_on_primary">#F4ECD8</color>
+
     <!-- Kept: used by the video player UI -->
     <color name="colorPrimaryRed">#D50000</color>
     <color name="colorPrimaryOrange">#CE8500</color>
