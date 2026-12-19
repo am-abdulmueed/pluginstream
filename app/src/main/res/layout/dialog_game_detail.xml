@@ -68,46 +68,49 @@
             app:strokeColor="?attr/dividerColor"
             app:strokeWidth="1dp">
 
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:layout_height="180dp">
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="100dp"
+                <!-- Full-bleed game icon filling the whole card -->
+                <ImageView
+                    android:id="@+id/dialogGameIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#000000"
+                    android:contentDescription="@string/game_icon"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/ic_game_placeholder" />
+
+                <!-- Gradient overlay so the overlaid title stays readable -->
+                <View
+                    android:layout_width="match_parent"
                     android:layout_height="100dp"
-                    android:layout_marginBottom="14dp"
-                    app:cardBackgroundColor="#10000000"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="4dp"
-                    app:strokeColor="?attr/dividerColor"
-                    app:strokeWidth="1.5dp">
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/gradient_overlay" />
 
-                    <ImageView
-                        android:id="@+id/dialogGameIcon"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:contentDescription="@string/game_icon"
-                        android:scaleType="centerCrop"
-                        tools:src="@drawable/ic_game_placeholder" />
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Game Title -->
+                <!-- Game Title overlaid on the icon -->
                 <TextView
                     android:id="@+id/dialogGameTitle"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:ellipsize="end"
                     android:fontFamily="@font/google_sans"
                     android:gravity="center"
-                    android:textColor="?attr/textColor"
+                    android:maxLines="1"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="14dp"
+                    android:shadowColor="#80000000"
+                    android:shadowDx="1"
+                    android:shadowDy="1"
+                    android:shadowRadius="3"
+                    android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold"
                     tools:text="Subway Surfers" />
 
-            </LinearLayout>
+            </FrameLayout>
 
         </com.google.android.material.card.MaterialCardView>
 

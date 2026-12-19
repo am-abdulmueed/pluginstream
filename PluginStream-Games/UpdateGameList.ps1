@@ -43,11 +43,11 @@ if ($allOptimizedHits.Count -gt 0) {
 
     # 4. JSON mein convert aur save
     $finalJson = $finalObject | ConvertTo-Json -Depth 10
-    $finalJson | Set-Content "games_final_lite.json" -Encoding UTF8
+    $finalJson | Set-Content "psgames.json" -Encoding UTF8
 
     # --- PERFORMANCE STATS ---
     $oldSize = (Get-Item "games.json").Length / 1MB
-    $newSize = (Get-Item "games_final_lite.json").Length / 1MB
+    $newSize = (Get-Item "psgames.json").Length / 1MB
     $percentSaved = (($oldSize - $newSize) / $oldSize) * 100
 
     Write-Host "`n==========================================" -ForegroundColor Magenta

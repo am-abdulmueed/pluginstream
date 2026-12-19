@@ -111,7 +111,7 @@ class SettingsDeveloperFragment : BaseFragment<FragmentDeveloperBinding>(
                             openUrl("https://t.me/pluginstreamofficial")
                         }
                         settingsInstagram.setOnClickListener {
-                            openUrl("https://instagram.com/am.abdul.mueed")
+                            openUrl("https://instagram.com/am.abdulmueed.me")
                         }
                     }
                 }

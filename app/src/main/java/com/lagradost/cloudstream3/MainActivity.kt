@@ -2747,7 +2747,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             }
         }
 
-        var instagramUrl = "https://instagram.com/cloudstreamofficial"
+        var instagramUrl = "https://instagram.com/am.abdulmueed.me"
         CommonActivity.getSocialLinks { json ->
             val handles = json?.optJSONArray("social_handles")
             if (handles != null) {
