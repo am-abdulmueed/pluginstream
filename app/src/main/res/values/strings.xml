@@ -819,7 +819,11 @@
     <string name="category_support">Support</string>
     <string name="category_about_legal">About and Legal</string>
     <string name="about">About</string>
-    <string name="rate_our_app">Rate our App</string>
+    <string name="rate_our_app">Star Us on GitHub</string>
+    <string name="star_us_github_title">Star Us on GitHub</string>
+    <string name="star_us_github_desc">Enjoying PluginStream? A star on our GitHub repository helps us a lot and supports future development!</string>
+    <string name="star_us_github_button">Star on GitHub</string>
+    <string name="star_us_github_thanks">Thank you for your support!</string>
     <string name="share_app">Share App</string>
     <string name="report_a_bug">Report a Bug</string>
     <string name="support_faq">FAQ</string>

@@ -55,7 +55,6 @@ import android.provider.Settings
 import android.widget.Toast
 import com.lagradost.cloudstream3.CommonActivity.showToast
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import java.io.File
 import java.text.DateFormat
@@ -318,7 +317,7 @@ class SettingsFragment : BaseFragment<MainSettingsBinding>(
             }
 
             settingsRateApp.setOnClickListener {
-                showReviewDialog()
+                StarUsDialog.show(requireContext())
             }
 
             if (isLayout(TV)) {
@@ -468,67 +467,6 @@ class SettingsFragment : BaseFragment<MainSettingsBinding>(
             startActivity(intent)
         } catch (e: Exception) {
             showToast(activity, "Unable to open settings automatically.", Toast.LENGTH_SHORT)
-        }
-    }
-
-    private fun showReviewDialog() {
-        val dialog = Dialog(requireContext(), R.style.AlertDialogCustom)
-        val dialogView = layoutInflater.inflate(R.layout.dialog_review, null)
-        dialog.setContentView(dialogView)
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        dialog.setCancelable(true)
-
-        val closeButton = dialogView.findViewById<ImageView>(R.id.closeButton)
-        val apkPureButton = dialogView.findViewById<com.google.android.material.card.MaterialCardView>(R.id.apkPureButton)
-        val githubButton = dialogView.findViewById<com.google.android.material.card.MaterialCardView>(R.id.githubButton)
-        val productHuntButton = dialogView.findViewById<com.google.android.material.card.MaterialCardView>(R.id.productHuntButton)
-        val sourceForgeButton = dialogView.findViewById<com.google.android.material.card.MaterialCardView>(R.id.sourceForgeButton)
-        val productCoolButton = dialogView.findViewById<com.google.android.material.card.MaterialCardView>(R.id.productCoolButton)
-        val saasHubButton = dialogView.findViewById<com.google.android.material.card.MaterialCardView>(R.id.saasHubButton)
-
-        closeButton.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        apkPureButton.setOnClickListener {
-            openUrl("https://apkpure.com/reviews/com.betapix.pluginstream")
-            dialog.dismiss()
-        }
-
-        githubButton.setOnClickListener {
-            openUrl("https://github.com/am-abdulmueed/pluginstream")
-            dialog.dismiss()
-        }
-
-        productHuntButton.setOnClickListener {
-            openUrl("https://www.producthunt.com/products/pluginstream/reviews/new")
-            dialog.dismiss()
-        }
-
-        sourceForgeButton.setOnClickListener {
-            openUrl("https://sourceforge.net/projects/pluginstream/reviews/new?stars=5")
-            dialog.dismiss()
-        }
-
-        productCoolButton.setOnClickListener {
-            openUrl("https://www.productcool.com/product/pluginstream")
-            dialog.dismiss()
-        }
-
-        saasHubButton.setOnClickListener {
-            openUrl("https://www.saashub.com/pluginstream-reviews/new")
-            dialog.dismiss()
-        }
-
-        dialog.show()
-    }
-
-    private fun openUrl(url: String) {
-        try {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            startActivity(intent)
-        } catch (e: Exception) {
-            logError(e)
         }
     }
 

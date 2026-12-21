@@ -121,7 +121,7 @@ class SettingsDeveloperFragment : BaseFragment<FragmentDeveloperBinding>(
                 }
 
                 settingsDevWebsite.setOnClickListener {
-                    openUrl("https://am-abdulmueed.vercel.app")
+                    openUrl("https://am-abdulmueed.github.io")
                 }
 
                 settingsEmail.setOnClickListener {

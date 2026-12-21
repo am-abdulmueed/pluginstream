@@ -158,6 +158,7 @@ import com.lagradost.cloudstream3.ui.settings.Globals.isLandscape
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 import com.lagradost.cloudstream3.ui.settings.Globals.updateTv
 import com.lagradost.cloudstream3.ui.settings.SettingsGeneral
+import com.lagradost.cloudstream3.ui.settings.StarUsDialog
 import com.lagradost.cloudstream3.ui.setup.HAS_DONE_SETUP_KEY
 import com.lagradost.cloudstream3.ui.setup.SetupFragmentExtensions
 import com.lagradost.cloudstream3.ui.splash.SplashOverlay
@@ -290,6 +291,14 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         const val LAST_INSTAGRAM_DIALOG_SHOW_TIME = "LAST_INSTAGRAM_DIALOG_SHOW_TIME"
         const val TELEGRAM_ALREADY_JOINED = "TELEGRAM_ALREADY_JOINED"
         const val LAST_TELEGRAM_DIALOG_SHOW_TIME = "LAST_TELEGRAM_DIALOG_SHOW_TIME"
+
+        // "Star Us on GitHub" prompt state
+        const val STAR_US_DONE = "STAR_US_DONE"
+        const val STAR_US_LAUNCH_COUNT = "STAR_US_LAUNCH_COUNT"
+        const val STAR_US_LAST_SHOWN_LAUNCH = "STAR_US_LAST_SHOWN_LAUNCH"
+        const val STAR_US_LAST_SHOWN_TIME = "STAR_US_LAST_SHOWN_TIME"
+        private const val STAR_US_MIN_LAUNCHES = 10
+        private const val STAR_US_MIN_DAYS = 3L
 
         /**
          * Transient files to delete on application exit.
@@ -1705,6 +1714,11 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             null
         }
 
+        // Count cold-start launches, used to schedule the "Star Us on GitHub" prompt.
+        if (savedInstanceState == null) {
+            setKey(STAR_US_LAUNCH_COUNT, (getKey<Int>(STAR_US_LAUNCH_COUNT) ?: 0) + 1)
+        }
+
         // One-time launch animation, drawn over the freshly inflated UI.
         // Skipped when Android is told to remove UI animations in developer options.
         if (savedInstanceState == null && !splashConsumed &&
@@ -2803,12 +2817,14 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         // Show only if setup is done and not already joined
         if (!hasDoneSetup || alreadyJoined) {
+            maybeShowStarUsDialog()
             return
         }
 
         // Show only if it's a new day (at least 24 hours passed) or first time (lastShowTime == 0)
         val oneDayMillis = 24 * 60 * 60 * 1000
         if (lastShowTime != 0L && currentTime - lastShowTime < oneDayMillis) {
+            maybeShowStarUsDialog()
             return
         }
 
@@ -2869,10 +2885,47 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             }
         }
 
+        dialog.setOnDismissListener {
+            maybeShowStarUsDialog()
+        }
+
         // Update last show time
         setKey(LAST_TELEGRAM_DIALOG_SHOW_TIME, currentTime)
 
         dialog.show()
+    }
+
+    /**
+     * Shows the "Star Us on GitHub" prompt on the first launch and then again after a cooldown
+     * (at least [STAR_US_MIN_LAUNCHES] launches and [STAR_US_MIN_DAYS] days since it was last shown).
+     */
+    private fun maybeShowStarUsDialog() {
+        // Never show on top of the launch overlay.
+        if (splashVisible) return
+        // Only ask once setup is done and stop asking after the user starred.
+        if (getKey(STAR_US_DONE, false) == true) return
+        if (getKey(HAS_DONE_SETUP_KEY, false) != true) return
+
+        val launchCount = getKey<Int>(STAR_US_LAUNCH_COUNT) ?: 0
+        val lastShownLaunch = getKey<Int>(STAR_US_LAST_SHOWN_LAUNCH) ?: 0
+        val lastShownTime = getKey<Long>(STAR_US_LAST_SHOWN_TIME) ?: 0L
+        val currentTime = System.currentTimeMillis()
+
+        val isFirstTime = lastShownTime == 0L
+        if (!isFirstTime) {
+            val enoughLaunches = launchCount - lastShownLaunch >= STAR_US_MIN_LAUNCHES
+            val enoughDays =
+                (currentTime - lastShownTime) / (24 * 60 * 60 * 1000L) >= STAR_US_MIN_DAYS
+            if (!(enoughLaunches && enoughDays)) return
+        }
+
+        // Record before showing so a crash cannot cause a repeated prompt loop.
+        setKey(STAR_US_LAST_SHOWN_LAUNCH, launchCount)
+        setKey(STAR_US_LAST_SHOWN_TIME, currentTime)
+
+        StarUsDialog.show(this) {
+            setKey(STAR_US_DONE, true)
+        }
     }
 
     private fun showDialogAd() {

@@ -28,11 +28,11 @@
                 app:cardElevation="0dp"
                 app:cardBackgroundColor="?attr/boxItemBackground"
                 android:layout_alignParentStart="true">
-                
+
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:src="@drawable/ic_star_rate"
+                    android:src="@drawable/ic_github_logo"
                     android:padding="12dp"
                     app:tint="?attr/textColor" />
             </com.google.android.material.card.MaterialCardView>
@@ -40,7 +40,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Rate Us"
+                android:text="@string/star_us_github_title"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 android:textColor="?attr/textColor"
@@ -63,248 +63,52 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Your support helps us improve and continue providing great features!"
+            android:text="@string/star_us_github_desc"
             android:textSize="14sp"
             android:textColor="?attr/grayTextColor"
             android:lineSpacingExtra="4dp"
             android:layout_marginBottom="20dp" />
 
-        <!-- Platform Buttons Grid (3 rows x 2 columns) -->
-        <GridLayout
+        <!-- GitHub -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/githubButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:alignmentMode="alignMargins"
-            android:columnOrderPreserved="false">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="?attr/dividerColor"
+            app:cardBackgroundColor="?attr/primaryBlackBackground"
+            android:foreground="?android:attr/selectableItemBackground">
 
-            <!-- APKPure -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/apkPureButton"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_margin="4dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/dividerColor"
-                app:cardBackgroundColor="?attr/primaryBlackBackground"
-                android:foreground="?android:attr/selectableItemBackground">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_apkpure"
-                        android:layout_marginBottom="8dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="APKPure"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="?attr/textColor"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="16dp">
 
-            <!-- GitHub -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/githubButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_margin="4dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/dividerColor"
-                app:cardBackgroundColor="?attr/primaryBlackBackground"
-                android:foreground="?android:attr/selectableItemBackground">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_github"
-                        android:layout_marginBottom="8dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="GitHub"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="?attr/textColor"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_github_logo"
+                    app:tint="?attr/textColor"
+                    android:layout_marginEnd="10dp" />
 
-            <!-- Product Hunt -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/productHuntButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_margin="4dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/dividerColor"
-                app:cardBackgroundColor="?attr/primaryBlackBackground"
-                android:foreground="?android:attr/selectableItemBackground">
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_product_hunt"
-                        android:layout_marginBottom="8dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Product Hunt"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="?attr/textColor"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- SourceForge -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/sourceForgeButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_margin="4dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/dividerColor"
-                app:cardBackgroundColor="?attr/primaryBlackBackground"
-                android:foreground="?android:attr/selectableItemBackground">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_sourceforge"
-                        android:layout_marginBottom="8dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="SourceForge"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="?attr/textColor"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- SaasHub -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/saasHubButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_margin="4dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/dividerColor"
-                app:cardBackgroundColor="?attr/primaryBlackBackground"
-                android:foreground="?android:attr/selectableItemBackground">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_saashub"
-                        android:layout_marginBottom="8dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="SaasHub"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="?attr/textColor"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- ProductCool -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/productCoolButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_margin="4dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="?attr/dividerColor"
-                app:cardBackgroundColor="?attr/primaryBlackBackground"
-                android:foreground="?android:attr/selectableItemBackground">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:src="@drawable/ic_product_cool"
-                        android:layout_marginBottom="8dp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="ProductCool"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="?attr/textColor"
-                        android:gravity="center"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-        </GridLayout>
+                    android:text="@string/star_us_github_button"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="?attr/textColor" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Thank you for your support! 🙏"
+            android:text="@string/star_us_github_thanks"
             android:textSize="12sp"
             android:textColor="?attr/grayTextColor"
             android:gravity="center"
