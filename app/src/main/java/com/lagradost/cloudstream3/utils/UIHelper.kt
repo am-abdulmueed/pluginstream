@@ -20,7 +20,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
-import com.kodastream.app.R
+import com.betapix.pluginstream.R
 import com.lagradost.cloudstream3.CloudStreamApp.Companion.context
 import com.lagradost.cloudstream3.CommonActivity
 import com.lagradost.cloudstream3.CommonActivity.showToast
@@ -203,7 +203,7 @@ object UIHelper {
         items: List<Pair<Int, String>>,
         onMenuItemClick: android.view.MenuItem.() -> Unit,
     ): android.widget.PopupMenu {
-        val ctw = android.view.ContextThemeWrapper(context, com.kodastream.app.R.style.PopupMenu)
+        val ctw = android.view.ContextThemeWrapper(context, com.betapix.pluginstream.R.style.PopupMenu)
         val popup = android.widget.PopupMenu(
             ctw,
             this,

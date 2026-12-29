@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">cloud3</string>
+    <string name="app_name">PluginStream</string>
 
     <!-- الإعداد الأولي -->
     <string name="setup_tagline">اختيارات سريعة قبل البدء.</string>
@@ -222,11 +222,15 @@
     <string name="settings_auto_update_summary">يفحص مستودعاتك في كل مرة يبدأ فيها التطبيق.</string>
     <string name="settings_about">حول التطبيق</string>
     <string name="settings_github_title">GitHub</string>
-    <string name="settings_github_summary">github.com/mo7AmMeD64/cloudSTREAM3</string>
-    <string name="settings_donate_title">تبرع</string>
-    <string name="settings_donate_summary">creators.sa/x3onq</string>
+    <string name="settings_github_summary">github.com/am-abdulmueed/pluginstream</string>
+    <string name="settings_star_title">ادعمنا بنجمة على GitHub</string>
+    <string name="settings_star_summary">هل أعجبك PluginStream؟ امنح المستودع نجمة لدعمنا</string>
+    <string name="settings_website_title">الموقع الإلكتروني</string>
+    <string name="settings_website_summary">am-abdulmueed.me</string>
+    <string name="settings_instagram_title">إنستغرام</string>
+    <string name="settings_instagram_summary">@am.abdulmueed.me</string>
     <string name="settings_telegram_title">انضم إلى قناتنا على تيليجرام</string>
-    <string name="settings_telegram_summary">t.me/fullappk</string>
+    <string name="settings_telegram_summary">t.me/pluginstreamofficial</string>
     <string name="about_text">الشكل مأخوذ من واجهة كودا، ومحرك الإضافات مأخوذ من كلاودستريم وهو مرخّص بموجب GNU GPL v3، لذلك هذا التطبيق مفتوح المصدر بالترخيص نفسه.</string>
     <string name="about_disclaimer">لا يحتوي هذا التطبيق على أي محتوى ولا أي مزوّد. هو يحمّل فقط الإضافات التي تختار تثبيتها، وأنت المسؤول عمّا تشاهده.</string>
     <string name="about_nuvio">الواجهة السينمائية منقولة من Nuvio.</string>
@@ -432,12 +436,17 @@
     <string name="update_title">يتوفر تحديث</string>
     <string name="update_versions">لديك %1$s · الأحدث %2$s</string>
     <string name="update_whats_new">ما الجديد</string>
-    <string name="update_notes_fallback">يتوفر إصدار جديد من cloud3.</string>
+    <string name="update_notes_fallback">يتوفر إصدار جديد من PluginStream.</string>
     <string name="update_button">تحديث</string>
-    <string name="update_donate">تبرّع</string>
     <string name="update_later">لاحقاً</string>
     <string name="update_dont_show">عدم الإظهار مرة أخرى</string>
     <string name="update_link_failed">تعذّر فتح الرابط</string>
+    <!-- حوار الإعلان المخصّص -->
+    <string name="ad_skip">تخطٍّ</string>
+    <string name="ad_skip_countdown">تخطٍّ (%1$d ث)</string>
+    <string name="ad_close">إغلاق</string>
+    <string name="ad_share">مشاركة</string>
+    <string name="ad_share_chooser">مشاركة الإعلان</string>
     <!-- تصميم الرئيسية والتفاصيل -->
     <string name="type_movie">فيلم</string>
     <string name="type_series">مسلسل</string>
@@ -1165,4 +1174,25 @@
     <string name="skip_type_intro">المقدمة</string>
     <string name="skip_type_preview">المعاينة</string>
     <string name="skip_type_format" formatted="true">تخطي %s</string>
+
+    <!-- الألعاب: تأتي القائمة مع التطبيق، لذا يعمل التصفح دون اتصال. -->
+    <string name="nav_games">الألعاب</string>
+    <string name="games_title">الألعاب</string>
+    <string name="games_subtitle">العب فورًا دون تثبيت</string>
+    <string name="games_filter_all">الكل</string>
+    <string name="games_search_hint">ابحث عن ألعاب</string>
+    <string name="games_empty_title">لا توجد ألعاب بعد</string>
+    <string name="games_empty_hint">تأتي قائمة الألعاب مع التطبيق وستظهر هنا.</string>
+    <string name="games_saved_empty_title">لا شيء محفوظ</string>
+    <string name="games_saved_empty_hint">اضغط مطوّلًا على لعبة لحفظها هنا.</string>
+    <string name="games_save">حفظ</string>
+    <string name="games_unsave">إزالة</string>
+    <string name="games_play">تشغيل</string>
+    <string name="games_fullscreen">ملء الشاشة</string>
+    <string name="games_offline_title">أنت غير متصل</string>
+    <string name="games_offline_hint">تحقق من اتصالك وحاول مجددًا. تحتاج الألعاب إلى اتصال بالإنترنت للعب.</string>
+    <string name="games_count" formatted="true">%1$s لعبة</string>
+    <string name="games_featured">مميزة</string>
+    <string name="games_show_all">عرض كل الألعاب</string>
+    <string name="games_show_saved">عرض الألعاب المحفوظة</string>
 </resources>

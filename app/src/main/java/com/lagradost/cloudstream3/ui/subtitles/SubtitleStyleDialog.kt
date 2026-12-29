@@ -52,8 +52,8 @@ import androidx.fragment.app.DialogFragment
 import androidx.media3.common.text.Cue
 import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.SubtitleView
-import com.kodastream.app.R
-import com.kodastream.app.ui.theme.KodaStreamTheme
+import com.betapix.pluginstream.R
+import com.betapix.pluginstream.ui.theme.KodaStreamTheme
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment.Companion.applyStyle
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment.Companion.setSubtitleViewStyle
 import java.io.File

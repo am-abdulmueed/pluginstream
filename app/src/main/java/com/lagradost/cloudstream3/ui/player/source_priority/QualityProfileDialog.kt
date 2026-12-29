@@ -5,8 +5,8 @@ import android.app.Dialog
 import androidx.annotation.StyleRes
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentActivity
-import com.kodastream.app.R
-import com.kodastream.app.databinding.PlayerQualityProfileDialogBinding
+import com.betapix.pluginstream.R
+import com.betapix.pluginstream.databinding.PlayerQualityProfileDialogBinding
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getAllSourcePriorityNames
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getProfileName
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper.getProfiles

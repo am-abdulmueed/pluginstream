@@ -5,8 +5,8 @@ import android.content.Context
 import android.view.LayoutInflater
 import androidx.annotation.StyleRes
 import androidx.appcompat.app.AlertDialog
-import com.kodastream.app.R
-import com.kodastream.app.databinding.PlayerSelectSourcePriorityBinding
+import com.betapix.pluginstream.R
+import com.betapix.pluginstream.databinding.PlayerSelectSourcePriorityBinding
 import com.lagradost.cloudstream3.utils.txt
 import com.lagradost.cloudstream3.utils.Qualities
 import com.lagradost.cloudstream3.utils.UIHelper.dismissSafe

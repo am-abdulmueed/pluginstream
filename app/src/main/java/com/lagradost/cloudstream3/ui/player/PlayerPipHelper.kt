@@ -15,7 +15,7 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.CommonActivity
-import com.kodastream.app.R
+import com.betapix.pluginstream.R
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.mvvm.safe
 import java.util.UUID

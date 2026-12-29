@@ -5,8 +5,8 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.kodastream.app.R
-import com.kodastream.app.databinding.PlayerEpisodesBinding
+import com.betapix.pluginstream.R
+import com.betapix.pluginstream.databinding.PlayerEpisodesBinding
 import com.lagradost.cloudstream3.ui.result.ResultEpisode
 import com.lagradost.cloudstream3.ui.result.VideoWatchState
 

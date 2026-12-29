@@ -75,6 +75,8 @@ axNavigationCompose = "2.8.5"
 axProfileInstaller = "1.4.1"
 axMedia3 = "1.9.3" # matches nextlib 1.9.3-0.12.0 and the ported CloudStream player
 axCoil = "2.7.0"
+# Renders the bundled no_internet.json on the games player's offline screen.
+lottie = "6.6.2"
 photoView = "2.3.0"
 axMaterialColors = "1.12.0"
 axOkhttp = "4.12.0"
@@ -221,6 +223,7 @@ ax-media3-effect = { group = "androidx.media3", name = "media3-effect", version.
 ax-media3-datasource-okhttp = { group = "androidx.media3", name = "media3-datasource-okhttp", version.ref = "axMedia3" }
 ax-coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "axCoil" }
 ax-coil-gif = { group = "io.coil-kt", name = "coil-gif", version.ref = "axCoil" }
+lottie = { group = "com.airbnb.android", name = "lottie", version.ref = "lottie" }
 ax-photoview = { group = "com.github.chrisbanes", name = "PhotoView", version.ref = "photoView" }
 ax-directional-viewpager = { group = "com.github.tachiyomiorg", name = "DirectionalViewPager", version.ref = "directionalViewPager" }
 ax-subsampling = { group = "com.github.mihonapp", name = "subsampling-scale-image-view", version.ref = "subsamplingScaleImageView" }

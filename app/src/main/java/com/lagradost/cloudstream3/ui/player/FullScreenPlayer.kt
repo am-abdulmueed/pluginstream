@@ -41,13 +41,13 @@ import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.button.MaterialButton
 import com.lagradost.cloudstream3.CommonActivity.keyEventListener
 import com.lagradost.cloudstream3.LoadResponse
-import com.kodastream.app.R
-import com.kodastream.app.data.AppPrefs
-import com.kodastream.app.databinding.FragmentPlayerBinding
-import com.kodastream.app.databinding.FiltersDialogBinding
-import com.kodastream.app.databinding.PlayerCustomLayoutBinding
-import com.kodastream.app.databinding.SpeedDialogBinding
-import com.kodastream.app.databinding.SubtitleOffsetBinding
+import com.betapix.pluginstream.R
+import com.betapix.pluginstream.data.AppPrefs
+import com.betapix.pluginstream.databinding.FragmentPlayerBinding
+import com.betapix.pluginstream.databinding.FiltersDialogBinding
+import com.betapix.pluginstream.databinding.PlayerCustomLayoutBinding
+import com.betapix.pluginstream.databinding.SpeedDialogBinding
+import com.betapix.pluginstream.databinding.SubtitleOffsetBinding
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.ui.player.GeneratorPlayer.Companion.subsProvidersIsActive
 import com.lagradost.cloudstream3.ui.player.source_priority.QualityDataHelper
@@ -938,7 +938,7 @@ open class FullScreenPlayer : AbstractPlayerFragment<FragmentPlayerBinding>(
         data class Snap(val enabled: Boolean, val threshold: Float, val makeupGain: Float)
         val snap = Snap(compressor.enabled, compressor.threshold, compressor.makeupGain)
 
-        val binding = com.kodastream.app.databinding.CompressorDialogBinding
+        val binding = com.betapix.pluginstream.databinding.CompressorDialogBinding
             .inflate(android.view.LayoutInflater.from(act))
 
         // ── Visual update helpers ──────────────────────────────────────────

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">cloud3</string>
+    <string name="app_name">PluginStream</string>
 
     <!-- First-run setup -->
     <string name="setup_tagline">A few quick choices before you start.</string>
@@ -225,11 +225,15 @@
     <string name="settings_auto_update_summary">Checks your repositories each time the app starts.</string>
     <string name="settings_about">About</string>
     <string name="settings_github_title">GitHub</string>
-    <string name="settings_github_summary">github.com/mo7AmMeD64/cloudSTREAM3</string>
-    <string name="settings_donate_title">Donate</string>
-    <string name="settings_donate_summary">creators.sa/x3onq</string>
+    <string name="settings_github_summary">github.com/am-abdulmueed/pluginstream</string>
+    <string name="settings_star_title">Star Us on GitHub</string>
+    <string name="settings_star_summary">Enjoying PluginStream? Star the repo to support us</string>
+    <string name="settings_website_title">Website</string>
+    <string name="settings_website_summary">am-abdulmueed.me</string>
+    <string name="settings_instagram_title">Instagram</string>
+    <string name="settings_instagram_summary">@am.abdulmueed.me</string>
     <string name="settings_telegram_title">Join our Telegram Channel</string>
-    <string name="settings_telegram_summary">t.me/fullappk</string>
+    <string name="settings_telegram_summary">t.me/pluginstreamofficial</string>
     <string name="about_text">The look comes from the Koda interface. The extension engine comes from CloudStream and is licensed under the GNU GPL v3, so this app is open source under the same license.</string>
     <string name="about_disclaimer">This app contains no content and no providers. It only loads extensions that you choose to install. You are responsible for what you watch.</string>
     <string name="about_nuvio">The cinematic hero is ported from Nuvio.</string>
@@ -587,12 +591,17 @@
     <string name="update_title">Update available</string>
     <string name="update_versions">You have %1$s · latest is %2$s</string>
     <string name="update_whats_new">What\'s new</string>
-    <string name="update_notes_fallback">A new version of cloud3 is ready.</string>
+    <string name="update_notes_fallback">A new version of PluginStream is ready.</string>
     <string name="update_button">Update</string>
-    <string name="update_donate">Donate</string>
     <string name="update_later">Later</string>
     <string name="update_dont_show">Don\'t show again</string>
     <string name="update_link_failed">Could not open the link</string>
+    <!-- Custom ad dialog -->
+    <string name="ad_skip">SKIP</string>
+    <string name="ad_skip_countdown">SKIP (%1$ds)</string>
+    <string name="ad_close">Close</string>
+    <string name="ad_share">Share</string>
+    <string name="ad_share_chooser">Share Ad</string>
     <!-- Home and details redesign -->
     <string name="type_movie">Movie</string>
     <string name="type_series">Series</string>
@@ -1262,4 +1271,25 @@
     <string name="player_preferred_audio_lang_summary">Default language track when multiple are available</string>
     <string name="player_subtitles_style">Subtitle appearance</string>
     <string name="player_subtitles_style_summary">Customize subtitle font, size, colors, and background</string>
+
+    <!-- Games: the catalog ships inside the APK, so browse works offline. -->
+    <string name="nav_games">Games</string>
+    <string name="games_title">Games</string>
+    <string name="games_subtitle">Play instantly, nothing to install</string>
+    <string name="games_filter_all">All</string>
+    <string name="games_search_hint">Search games</string>
+    <string name="games_empty_title">No games yet</string>
+    <string name="games_empty_hint">The game list ships with the app and should appear here.</string>
+    <string name="games_saved_empty_title">Nothing saved</string>
+    <string name="games_saved_empty_hint">Press and hold a game to save it here.</string>
+    <string name="games_save">Save</string>
+    <string name="games_unsave">Remove</string>
+    <string name="games_play">Play</string>
+    <string name="games_fullscreen">Fullscreen</string>
+    <string name="games_offline_title">You\'re offline</string>
+    <string name="games_offline_hint">Check your connection and try again. Games need an internet connection to play.</string>
+    <string name="games_count" formatted="true">%1$s games</string>
+    <string name="games_featured">Featured</string>
+    <string name="games_show_all">Show all games</string>
+    <string name="games_show_saved">Show saved games</string>
 </resources>

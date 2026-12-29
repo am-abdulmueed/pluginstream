@@ -78,13 +78,13 @@ jobs:
             echo "::error::Expected exactly one signed release APK, found ${#signed[@]}."
             exit 1
           fi
-          cp "${signed[0]}" "dist/cloud3-${GITHUB_RUN_NUMBER}.apk"
+          cp "${signed[0]}" "dist/PluginStream-${GITHUB_RUN_NUMBER}.apk"
           ls -lh dist
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: cloud3-apk
+          name: PluginStream-apk
           path: dist/*.apk
           if-no-files-found: error
 
@@ -94,11 +94,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            gh release create "${GITHUB_REF_NAME}" dist/*.apk --title "cloud3 ${GITHUB_REF_NAME}" --generate-notes
+            gh release create "${GITHUB_REF_NAME}" dist/*.apk --title "PluginStream ${GITHUB_REF_NAME}" --generate-notes
           else
             gh release create "build-${GITHUB_RUN_NUMBER}" dist/*.apk --target "${GITHUB_SHA}" \
-              --title "cloud3 build ${GITHUB_RUN_NUMBER}" --prerelease \
-              --notes "cloud3 build ${GITHUB_RUN_NUMBER}."
+              --title "PluginStream build ${GITHUB_RUN_NUMBER}" --prerelease \
+              --notes "PluginStream build ${GITHUB_RUN_NUMBER}."
           fi
 
       # ---- only when something above failed: make the reason easy to find ----

@@ -1,7 +1,7 @@
 package com.lagradost.cloudstream3.ui.player
 
 import android.content.Context
-import com.kodastream.app.data.AppPrefs
+import com.betapix.pluginstream.data.AppPrefs
 
 enum class Anime4KMode {
     OFF,

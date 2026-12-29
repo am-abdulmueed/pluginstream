@@ -16,11 +16,11 @@ import androidx.core.view.marginLeft
 import androidx.core.view.marginRight
 import androidx.core.view.marginTop
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.kodastream.app.R
-import com.kodastream.app.databinding.BottomInputDialogBinding
-import com.kodastream.app.databinding.BottomSelectionDialogBinding
-import com.kodastream.app.databinding.BottomTextDialogBinding
-import com.kodastream.app.databinding.OptionsPopupTvBinding
+import com.betapix.pluginstream.R
+import com.betapix.pluginstream.databinding.BottomInputDialogBinding
+import com.betapix.pluginstream.databinding.BottomSelectionDialogBinding
+import com.betapix.pluginstream.databinding.BottomTextDialogBinding
+import com.betapix.pluginstream.databinding.OptionsPopupTvBinding
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
 import com.lagradost.cloudstream3.ui.settings.Globals.TV

@@ -2,7 +2,7 @@ package com.lagradost.cloudstream3.utils.videoskip
 
 import androidx.annotation.StringRes
 import com.lagradost.cloudstream3.LoadResponse
-import com.kodastream.app.R
+import com.betapix.pluginstream.R
 import com.lagradost.cloudstream3.TvType
 import com.lagradost.cloudstream3.mvvm.safeAsync
 import com.lagradost.cloudstream3.ui.result.ResultEpisode

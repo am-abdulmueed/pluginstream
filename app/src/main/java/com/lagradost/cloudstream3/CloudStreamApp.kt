@@ -6,9 +6,9 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
-import com.kodastream.app.BuildConfig
-import com.kodastream.app.crash.CrashRecorder
-import com.kodastream.app.data.AppPrefs
+import com.betapix.pluginstream.BuildConfig
+import com.betapix.pluginstream.crash.CrashRecorder
+import com.betapix.pluginstream.data.AppPrefs
 import com.lagradost.api.setContext
 import com.lagradost.cloudstream3.network.initClient
 import com.lagradost.cloudstream3.utils.AppDebug

@@ -14,18 +14,18 @@ val supabaseUrl = providers.gradleProperty("SUPABASE_URL").orElse("").get()
 val supabaseAnonKey = providers.gradleProperty("SUPABASE_ANON_KEY").orElse("").get()
 
 android {
-    namespace = "com.kodastream.app"
+    namespace = "com.betapix.pluginstream"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.kodastream.app"
+        applicationId = "com.betapix.pluginstream"
         // 26 keeps Jackson 2.13.1 (required by the extension API) safe and covers
         // practically every device in use. NewPipe (inside the engine) needs the
         // desugaring enabled below on anything older than API 33.
         minSdk = 26
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 26
-        versionName = "0.13.3"
+        versionCode = 513
+        versionName = "5.1.3"
         // Empty on forks that do not configure Supabase; the account page says so.
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
@@ -188,6 +188,8 @@ dependencies {
     implementation(libs.ax.material.colors)
     implementation(libs.ax.coil.compose)
     implementation(libs.ax.coil.gif)
+    // The games player's offline screen renders the bundled no_internet.json.
+    implementation(libs.lottie)
     // Manga reader viewers: Mihon's directional pager and tiled image view.
     implementation(libs.ax.directional.viewpager)
     implementation(libs.ax.photoview)

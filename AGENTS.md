@@ -1,4 +1,4 @@
-# AGENTS.md — KodaStream / cloud3
+# AGENTS.md — KodaStream / PluginStream
 
 Instructions for AI coding agents (Antigravity, Claude Code, Cursor, Aider, etc.)
 working on this repository. Read this file completely before touching any code.
@@ -7,12 +7,12 @@ working on this repository. Read this file completely before touching any code.
 
 ## 1. Project in one paragraph
 
-KodaStream (app name: **cloud3**) is an Android app for browsing and watching
+KodaStream (app name: **PluginStream**) is an Android app for browsing and watching
 media through third‑party extensions. It combines Koda's Material 3 Expressive
 Compose UI (`:app`) with a full CloudStream engine fork (`:library`) that loads
 `.cs3` extension DEX files at runtime. Package roots:
 
-- `com.kodastream.app.*` — app UI, stores, engine bridge, downloads, theming
+- `com.betapix.pluginstream.*` — app UI, stores, engine bridge, downloads, theming
 - `com.lagradost.cloudstream3.*` — CloudStream engine (providers, extractors,
   plugin loader, ported player)
 
@@ -21,7 +21,7 @@ are **ported verbatim-ish from CloudStream** and still use ViewBinding/RecyclerV
 Do not "modernise" them to Compose unless the task explicitly asks for it — the
 ported player depends on their exact behaviour.
 
-License: **GPL‑3.0**. Attribution to `mo7AmMeD64` and Nuvio must stay visible in
+License: **GPL‑3.0**. Attribution to `am-abdulmueed` and Nuvio must stay visible in
 the repo, the About screen, and `NOTICE`.
 
 ---
@@ -39,7 +39,7 @@ the repo, the About screen, and `NOTICE`.
 
 # Manual smoke test on emulator/device:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.kodastream.app/.MainActivity
+adb shell am start -n com.betapix.pluginstream/.MainActivity
 adb exec-out screencap -p > shot.png
 ```
 
@@ -227,7 +227,7 @@ library/src/commonMain/kotlin/com/lagradost/cloudstream3/
 └── utils/                       ExtractorLink, M3u8Helper, JsUnpacker, DataStore, …
 ```
 
-**Rule of thumb:** put new UI under `com.kodastream.app.ui.*` in Compose, keep
+**Rule of thumb:** put new UI under `com.betapix.pluginstream.ui.*` in Compose, keep
 everything under `com.lagradost.cloudstream3.*` as‑is unless the task is
 specifically about the ported layer.
 

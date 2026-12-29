@@ -16,7 +16,7 @@ import androidx.core.text.HtmlCompat
 import androidx.core.text.toSpanned
 import androidx.core.view.isVisible
 import androidx.preference.PreferenceManager
-import com.kodastream.app.R
+import com.betapix.pluginstream.R
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.ui.player.SubtitleData
 import com.lagradost.cloudstream3.ui.settings.Globals
