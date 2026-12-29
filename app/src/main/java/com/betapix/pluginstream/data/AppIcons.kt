@@ -25,17 +25,13 @@ object AppIcons {
     const val DEFAULT = "default"
 
     /** The icon a fresh install (or a removed choice) falls back to. */
-    const val DEFAULT_ID = "1"
+    const val DEFAULT_ID = DEFAULT
 
     val options = listOf(
-        Option(DEFAULT, R.drawable.ic_launcher_foreground, ".LauncherDefault"),
-        Option("1", R.drawable.ic_launcher_fg_1, ".LauncherIcon1", 1.5f, R.drawable.ic_launcher_bg_1),
-        Option("2", R.drawable.ic_launcher_fg_2, ".LauncherIcon2", 1.5f, R.drawable.ic_launcher_bg_2),
-        Option("3", R.drawable.ic_launcher_fg_3, ".LauncherIcon3", 1.5f, R.drawable.ic_launcher_bg_3),
+        Option(DEFAULT, R.mipmap.ic_launcher_foreground, ".LauncherDefault"),
+        Option("5", R.drawable.ic_launcher_fg_5, ".LauncherIcon5", 1.5f, R.drawable.ic_launcher_bg_5),
+        Option("6", R.drawable.ic_launcher_fg_6, ".LauncherIcon6", 1.5f, R.drawable.ic_launcher_bg_6),
     )
-
-    /** Aliases removed from the picker; kept in the manifest so an update never loses the launcher entry. */
-    private val retiredAliases = listOf(".LauncherIcon4", ".LauncherIcon5")
 
     /**
      * Keeps the enabled alias in sync with the saved icon. Also fills in the
@@ -65,7 +61,6 @@ object AppIcons {
         options.forEach { option ->
             if (option.id != id) setEnabled(context, option.alias, false)
         }
-        retiredAliases.forEach { setEnabled(context, it, false) }
     }
 
     private fun setEnabled(context: Context, alias: String, enabled: Boolean) {

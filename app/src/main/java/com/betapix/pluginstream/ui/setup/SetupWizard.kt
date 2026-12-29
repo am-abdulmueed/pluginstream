@@ -230,7 +230,7 @@ private fun SetupHeader() {
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_launcher_foreground),
+                painter = painterResource(R.mipmap.ic_launcher_foreground),
                 contentDescription = null,
                 // Foreground is the full 108dp adaptive layer; scale 1.5x shows the 72dp visible window
                 modifier = Modifier.size(56.dp).scale(1.5f),
