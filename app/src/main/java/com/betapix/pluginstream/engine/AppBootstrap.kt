@@ -33,8 +33,10 @@ object AppBootstrap {
         if (SupabaseAuth.isSignedIn(appContext)) FavoritesSync.schedule(appContext)
         scope.launch {
             try {
+                ExtensionDiagnostics.info("Startup: loading installed extensions")
                 PluginManager.loadAllInstalled(appContext)
             } catch (t: Throwable) {
+                ExtensionDiagnostics.error("Startup load failed: ${t.javaClass.simpleName}: ${t.message}")
                 logError(t)
             }
             if (AppPrefs.autoUpdate(appContext)) {

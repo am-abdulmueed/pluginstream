@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -173,26 +174,23 @@ private fun IconChoice(
                     }
                 ),
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .scale(option.previewScale),
-            ) {
-                option.previewBackground?.let { background ->
-                    Image(
-                        painter = painterResource(background),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
+            option.previewColor?.let { color ->
+                Box(Modifier.fillMaxSize().background(Color(color)))
+            }
+            option.previewBackground?.let { background ->
                 Image(
-                    painter = painterResource(option.previewRes),
+                    painter = painterResource(background),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
+            Image(
+                painter = painterResource(option.previewRes),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
             if (selected) {
                 Box(
                     modifier = Modifier

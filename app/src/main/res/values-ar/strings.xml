@@ -87,6 +87,8 @@
     <string name="remove_repository">حذف المستودع</string>
     <string name="filter_extensions">تصفية الإضافات</string>
     <string name="install">تثبيت</string>
+    <string name="install_all_n">تثبيت الكل (%1$d)</string>
+    <string name="install_all_done">تثبيت الكل: تم تثبيت %1$d، وفشل %2$d</string>
     <string name="installed">مثبّتة</string>
     <string name="update">تحديث</string>
     <string name="update_all">تحديث الكل</string>
@@ -107,6 +109,17 @@
     <string name="install_failed">فشل التثبيت: %1$s</string>
     <string name="updated_n">تم تحديث %1$d من الإضافات</string>
     <string name="nothing_to_update">كل شيء محدّث</string>
+    <!-- سجل الإضافات (إصدارات التصحيح فقط) -->
+    <string name="ext_log_title">سجل الإضافات</string>
+    <string name="ext_log_filter_all">الكل</string>
+    <string name="ext_log_filter_info">معلومات</string>
+    <string name="ext_log_filter_warning">تحذير</string>
+    <string name="ext_log_filter_error">خطأ</string>
+    <string name="ext_log_focus_unloaded">تعذّر تحميلها</string>
+    <string name="ext_log_empty">لا توجد سجلات بعد.</string>
+    <string name="ext_log_copy">نسخ</string>
+    <string name="ext_log_clear">مسح</string>
+    <string name="ext_log_copied">تم نسخ سجل الإضافات</string>
 
     <!-- الإعدادات -->
     <string name="settings_appearance">المظهر</string>
@@ -910,7 +923,8 @@
     <string name="manga_reader_orientation_portrait">عمودي</string>
     <string name="manga_reader_orientation_landscape">أفقي</string>
     <string name="crash_dialog_title">أُغلق التطبيق بشكل غير متوقع</string>
-    <string name="crash_dialog_body">أُغلق التطبيق بشكل غير متوقع في المرة السابقة. لا يُرسل أي شيء إلى أي جهة؛ انسخ هذه التفاصيل أو شاركها بنفسك.</string>
+    <string name="crash_dialog_body">أُغلق التطبيق بشكل غير متوقع في المرة السابقة. لا يُرسل أي شيء تلقائيًا؛ انسخ هذه التفاصيل أو شاركها عبر البريد الإلكتروني مع المطوّر.</string>
+    <string name="crash_share_subject">تقرير انهيار KodaStream</string>
     <string name="crash_copy">نسخ التفاصيل</string>
     <string name="crash_share">مشاركة</string>
     <string name="crash_dismiss">إغلاق</string>

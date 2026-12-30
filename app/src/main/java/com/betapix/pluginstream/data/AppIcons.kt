@@ -13,13 +13,10 @@ object AppIcons {
         @DrawableRes val previewRes: Int,
         /** The activity-alias in the manifest that carries this icon. */
         val alias: String,
-        /**
-         * The adaptive foreground keeps a third of its canvas as safe-zone
-         * margin, so the picker scales that margin away to fill the tile.
-         */
-        val previewScale: Float = 1f,
-        /** The adaptive background layer, drawn behind the preview. */
+        /** A raster layer drawn behind [previewRes] when it only holds the foreground. */
         @DrawableRes val previewBackground: Int? = null,
+        /** A solid colour drawn behind [previewRes] when its background is a <shape> layer. */
+        val previewColor: Int? = null,
     )
 
     const val DEFAULT = "default"
@@ -27,10 +24,30 @@ object AppIcons {
     /** The icon a fresh install (or a removed choice) falls back to. */
     const val DEFAULT_ID = DEFAULT
 
+    // Preview art must be a raster (webp/png): painterResource cannot render a
+    // <shape> or <adaptive-icon> XML, so a non-raster preview would crash the
+    // picker. The 5/6 launcher icons also live as mipmap-anydpi <adaptive-icon>
+    // XMLs, which shadow the mipmap PNGs, so the preview borrows the raster
+    // foreground drawable and draws the missing background as a solid colour.
     val options = listOf(
-        Option(DEFAULT, R.mipmap.ic_launcher_foreground, ".LauncherDefault"),
-        Option("5", R.drawable.ic_launcher_fg_5, ".LauncherIcon5", 1.5f, R.drawable.ic_launcher_bg_5),
-        Option("6", R.drawable.ic_launcher_fg_6, ".LauncherIcon6", 1.5f, R.drawable.ic_launcher_bg_6),
+        Option(
+            id = DEFAULT,
+            previewRes = R.mipmap.ic_launcher_foreground,
+            alias = ".LauncherDefault",
+            previewBackground = R.mipmap.ic_launcher_background,
+        ),
+        Option(
+            id = "5",
+            previewRes = R.drawable.ic_launcher_fg_5,
+            alias = ".LauncherIcon5",
+            previewColor = 0xFF000000.toInt(),
+        ),
+        Option(
+            id = "6",
+            previewRes = R.drawable.ic_launcher_fg_6,
+            alias = ".LauncherIcon6",
+            previewColor = 0xFFFFFFFF.toInt(),
+        ),
     )
 
     /**

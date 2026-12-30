@@ -1,7 +1,10 @@
 package com.betapix.pluginstream.ui.extensions
 
 import android.app.Application
+import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,6 +13,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -18,8 +23,10 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
@@ -55,9 +62,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.betapix.pluginstream.BuildConfig
 import com.betapix.pluginstream.R
 import com.betapix.pluginstream.data.AppEvents
 import com.betapix.pluginstream.engine.Engine
+import com.betapix.pluginstream.engine.ExtensionDiagnostics
+import com.betapix.pluginstream.engine.ExtensionLogLevel
+import com.betapix.pluginstream.engine.asLine
+import com.betapix.pluginstream.engine.extensionLogText
 import com.betapix.pluginstream.ui.components.EmptyBox
 import com.betapix.pluginstream.ui.components.ErrorBox
 import com.betapix.pluginstream.ui.components.RemoteImage
@@ -118,6 +130,9 @@ class ExtensionsViewModel(application: Application) : AndroidViewModel(applicati
         val repos = PluginManager.getRepositories(context)
         _repositories.value = repos
         _installed.value = PluginManager.getInstalled(context)
+        ExtensionDiagnostics.info(
+            "Reloaded: ${repos.size} repository(ies), ${_installed.value.size} installed extension(s)",
+        )
 
         val selected = _selectedRepo.value
         if (selected == null || repos.none { it.url == selected }) {
@@ -142,8 +157,14 @@ class ExtensionsViewModel(application: Application) : AndroidViewModel(applicati
         }
         browseJob = viewModelScope.launch {
             _browse.value = BrowseState.Loading
+            ExtensionDiagnostics.info("Fetching repository list: ${repo.name}")
             val plugins = RepositoryManager.getRepoPlugins(repo)
             _browse.value = if (plugins == null) BrowseState.Failed else BrowseState.Ready(plugins)
+            if (plugins == null) {
+                ExtensionDiagnostics.error("Repository list failed: ${repo.name} (${repo.url})")
+            } else {
+                ExtensionDiagnostics.info("Repository ${repo.name}: ${plugins.size} extension(s) listed")
+            }
         }
     }
 
@@ -159,17 +180,20 @@ class ExtensionsViewModel(application: Application) : AndroidViewModel(applicati
             val context = getApplication<Application>()
             val url = RepositoryManager.parseRepoUrl(input)
             if (url == null) {
+                ExtensionDiagnostics.warn("Repository add rejected (invalid address): $input")
                 toast(R.string.repo_invalid)
                 onResult(false)
                 return@launch
             }
             val parsed = RepositoryManager.parseRepository(url)
             if (parsed == null) {
+                ExtensionDiagnostics.error("Repository unreadable: $url")
                 toast(R.string.repo_unreadable)
                 onResult(false)
                 return@launch
             }
             PluginManager.addRepository(context, RepositoryData(parsed.name, url, parsed.iconUrl))
+            ExtensionDiagnostics.info("Repository added: ${parsed.name} ($url)")
             _selectedRepo.value = null
             selectRepo(url)
             toast(R.string.repo_added, parsed.name)
@@ -188,18 +212,60 @@ class ExtensionsViewModel(application: Application) : AndroidViewModel(applicati
         if (key in _busy.value) return
         _busy.update { it + key }
         viewModelScope.launch {
+            ExtensionDiagnostics.info("Installing ${plugin.name} from ${repo.name}")
             // Loading a dex file is slow, so it stays off the main thread.
             val error = withContext(Dispatchers.IO) {
                 PluginManager.install(getApplication<Application>(), repo, plugin)
             }
             _busy.update { it - key }
-            if (error == null) toast(R.string.installed_ok, plugin.name) else toast(R.string.install_failed, error)
+            if (error == null) {
+                ExtensionDiagnostics.info("Installed ${plugin.name}")
+                toast(R.string.installed_ok, plugin.name)
+            } else {
+                ExtensionDiagnostics.error("Install failed: ${plugin.name} — $error")
+                toast(R.string.install_failed, error)
+            }
+        }
+    }
+
+    /** Installs every not-yet-installed (or outdated) plugin of [repo] in one go. */
+    fun installAll(repo: RepositoryData, plugins: List<SitePlugin>) {
+        val targets = plugins.filter { plugin ->
+            val local = _installed.value.firstOrNull {
+                it.repoUrl == repo.url && it.internalName == plugin.internalName
+            }
+            (local == null || local.version < plugin.version) && key(repo, plugin) !in _busy.value
+        }
+        if (targets.isEmpty()) return
+        viewModelScope.launch {
+            ExtensionDiagnostics.info("Install all: ${targets.size} extension(s) from ${repo.name}")
+            var done = 0
+            var failed = 0
+            targets.forEach { plugin ->
+                val itemKey = key(repo, plugin)
+                _busy.update { it + itemKey }
+                val error = withContext(Dispatchers.IO) {
+                    PluginManager.install(getApplication<Application>(), repo, plugin)
+                }
+                _busy.update { it - itemKey }
+                if (error == null) {
+                    done++
+                    ExtensionDiagnostics.info("Installed ${plugin.name}")
+                } else {
+                    failed++
+                    ExtensionDiagnostics.error("Install failed: ${plugin.name} — $error")
+                }
+            }
+            ExtensionDiagnostics.info("Install all finished: $done installed, $failed failed")
+            toast(R.string.install_all_done, done, failed)
         }
     }
 
     fun uninstall(plugin: InstalledPlugin) {
         viewModelScope.launch {
+            ExtensionDiagnostics.info("Uninstalling ${plugin.name}")
             withContext(Dispatchers.IO) { PluginManager.uninstall(getApplication<Application>(), plugin) }
+            ExtensionDiagnostics.info("Uninstalled ${plugin.name}")
         }
     }
 
@@ -207,8 +273,10 @@ class ExtensionsViewModel(application: Application) : AndroidViewModel(applicati
         if (_updating.value) return
         _updating.value = true
         viewModelScope.launch {
+            ExtensionDiagnostics.info("Checking repositories for updates")
             val count = withContext(Dispatchers.IO) { PluginManager.updateAll(getApplication<Application>()) }
             _updating.value = false
+            ExtensionDiagnostics.info("Update finished: $count extension(s) updated")
             toast(if (count > 0) R.string.updated_n else R.string.nothing_to_update, count)
         }
     }
@@ -231,6 +299,7 @@ fun ExtensionsScreen(
 
     var tab by rememberSaveable { mutableStateOf(0) }
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
+    var showLog by rememberSaveable { mutableStateOf(false) }
     var dialogText by rememberSaveable { mutableStateOf("") }
     var adding by remember { mutableStateOf(false) }
 
@@ -278,6 +347,13 @@ fun ExtensionsScreen(
                     Icon(Icons.Rounded.Refresh, contentDescription = stringResource(R.string.update_all))
                 }
             }
+            // Debug builds only: copy the extension tab log to find why an
+            // extension never loads here while it does on upstream CloudStream.
+            if (BuildConfig.DEBUG) {
+                IconButton(onClick = { showLog = true }) {
+                    Icon(Icons.Rounded.BugReport, contentDescription = stringResource(R.string.ext_log_title))
+                }
+            }
             IconButton(onClick = openAddDialog) {
                 Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.add_repository))
             }
@@ -317,6 +393,7 @@ fun ExtensionsScreen(
                     onRemoveRepo = viewModel::removeRepository,
                     onRetry = viewModel::refreshBrowse,
                     onInstall = viewModel::install,
+                    onInstallAll = viewModel::installAll,
                     onAddRepo = openAddDialog,
                     keyOf = viewModel::key,
                 )
@@ -366,7 +443,119 @@ fun ExtensionsScreen(
             },
         )
     }
+
+    if (showLog) {
+        ExtensionLogDialog(onDismiss = { showLog = false })
+    }
 }
+
+/** Debug-only viewer over [ExtensionDiagnostics]; copy the text to report. */
+@Composable
+private fun ExtensionLogDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val entries by ExtensionDiagnostics.entries.collectAsState()
+    var level by rememberSaveable { mutableStateOf<String?>(null) }
+    var focusUnloaded by rememberSaveable { mutableStateOf(false) }
+
+    val shown = remember(entries, level, focusUnloaded) {
+        entries.filter { event ->
+            (level == null || event.level.name == level) &&
+                (!focusUnloaded || event.message.contains(LOG_UNLOADED_FOCUS, ignoreCase = true))
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.ext_log_title)) },
+        text = {
+            Column {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        FilterChip(
+                            selected = level == null && !focusUnloaded,
+                            onClick = { level = null; focusUnloaded = false },
+                            label = { Text(stringResource(R.string.ext_log_filter_all)) },
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = level == ExtensionLogLevel.INFO.name,
+                            onClick = { level = ExtensionLogLevel.INFO.name; focusUnloaded = false },
+                            label = { Text(stringResource(R.string.ext_log_filter_info)) },
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = level == ExtensionLogLevel.WARNING.name,
+                            onClick = { level = ExtensionLogLevel.WARNING.name; focusUnloaded = false },
+                            label = { Text(stringResource(R.string.ext_log_filter_warning)) },
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = level == ExtensionLogLevel.ERROR.name,
+                            onClick = { level = ExtensionLogLevel.ERROR.name; focusUnloaded = false },
+                            label = { Text(stringResource(R.string.ext_log_filter_error)) },
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = focusUnloaded,
+                            onClick = { focusUnloaded = !focusUnloaded; level = null },
+                            label = { Text(stringResource(R.string.ext_log_focus_unloaded)) },
+                        )
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                if (shown.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.ext_log_empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                } else {
+                    LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        items(shown) { event ->
+                            Text(
+                                text = event.asLine(),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = when (event.level) {
+                                    ExtensionLogLevel.ERROR -> MaterialTheme.colorScheme.error
+                                    ExtensionLogLevel.WARNING -> MaterialTheme.colorScheme.tertiary
+                                    ExtensionLogLevel.INFO -> MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.padding(vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.crash_dismiss)) }
+        },
+        dismissButton = {
+            Row {
+                TextButton(
+                    onClick = {
+                        (context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
+                            ?.setPrimaryClip(ClipData.newPlainText("KodaStream extension log", extensionLogText(shown)))
+                        Toast.makeText(context, R.string.ext_log_copied, Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.ext_log_copy)) }
+                TextButton(
+                    onClick = { ExtensionDiagnostics.clear() },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.ext_log_clear)) }
+            }
+        },
+    )
+}
+
+/** The substring the "could not be loaded" focus filter matches. */
+private const val LOG_UNLOADED_FOCUS = "could not be loaded"
 
 @Composable
 private fun InstalledTab(
@@ -466,6 +655,7 @@ private fun BrowseTab(
     onRemoveRepo: (RepositoryData) -> Unit,
     onRetry: () -> Unit,
     onInstall: (RepositoryData, SitePlugin) -> Unit,
+    onInstallAll: (RepositoryData, List<SitePlugin>) -> Unit,
     onAddRepo: () -> Unit,
     keyOf: (RepositoryData, SitePlugin) -> String,
 ) {
@@ -533,26 +723,62 @@ private fun BrowseTab(
                     val shown = remember(browse, filter) {
                         browse.plugins.filter { filter.isBlank() || it.name.contains(filter, ignoreCase = true) }
                     }
-                    if (shown.isEmpty()) {
-                        EmptyBox(title = stringResource(R.string.nothing_found), hint = null)
-                    } else if (repo != null) {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(
-                                start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottomPadding + 16.dp,
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            items(shown) { plugin ->
-                                val local = installed.firstOrNull {
-                                    it.repoUrl == repo.url && it.internalName == plugin.internalName
+                    if (repo != null) {
+                        Column(Modifier.fillMaxSize()) {
+                            // Debug builds only: one tap installs every missing or
+                            // outdated plugin of this repo.
+                            if (BuildConfig.DEBUG) {
+                                val installable = remember(browse, installed, busy) {
+                                    browse.plugins.count { plugin ->
+                                        val local = installed.firstOrNull {
+                                            it.repoUrl == repo.url && it.internalName == plugin.internalName
+                                        }
+                                        (local == null || local.version < plugin.version) &&
+                                            keyOf(repo, plugin) !in busy
+                                    }
                                 }
-                                PluginCard(
-                                    plugin = plugin,
-                                    installedVersion = local?.version,
-                                    busy = keyOf(repo, plugin) in busy,
-                                    onInstall = { onInstall(repo, plugin) },
-                                )
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 16.dp, end = 16.dp, top = 4.dp),
+                                    horizontalArrangement = Arrangement.End,
+                                ) {
+                                    FilledTonalButton(
+                                        onClick = { onInstallAll(repo, browse.plugins) },
+                                        enabled = installable > 0,
+                                    ) {
+                                        Icon(
+                                            Icons.Rounded.Download,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(stringResource(R.string.install_all_n, installable))
+                                    }
+                                }
+                            }
+                            if (shown.isEmpty()) {
+                                EmptyBox(title = stringResource(R.string.nothing_found), hint = null)
+                            } else {
+                                LazyColumn(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = PaddingValues(
+                                        start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottomPadding + 16.dp,
+                                    ),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    items(shown) { plugin ->
+                                        val local = installed.firstOrNull {
+                                            it.repoUrl == repo.url && it.internalName == plugin.internalName
+                                        }
+                                        PluginCard(
+                                            plugin = plugin,
+                                            installedVersion = local?.version,
+                                            busy = keyOf(repo, plugin) in busy,
+                                            onInstall = { onInstall(repo, plugin) },
+                                        )
+                                    }
+                                }
                             }
                         }
                     }

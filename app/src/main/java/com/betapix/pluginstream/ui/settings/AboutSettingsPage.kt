@@ -2,9 +2,13 @@ package com.betapix.pluginstream.ui.settings
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.BugReport
@@ -12,6 +16,7 @@ import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -20,19 +25,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
+import coil.compose.SubcomposeAsyncImage
 import com.betapix.pluginstream.BuildConfig
 import com.betapix.pluginstream.R
 import com.betapix.pluginstream.crash.CrashRecorder
 import com.betapix.pluginstream.ui.crash.CrashReportDialog
 
 private const val GITHUB_URL = "https://github.com/am-abdulmueed/pluginstream"
+private const val PROFILE_AVATAR_URL = "https://github.com/am-abdulmueed.png"
+private const val PROFILE_URL = "https://github.com/am-abdulmueed"
 private const val WEBSITE_URL = "https://am-abdulmueed.github.io"
 private const val INSTAGRAM_URL = "https://instagram.com/am.abdulmueed.me"
 private const val TELEGRAM_URL = "https://t.me/pluginstreamofficial"
@@ -57,6 +67,10 @@ internal fun AboutSettingsPage(onBack: () -> Unit) {
         title = stringResource(R.string.settings_about),
         onBack = onBack,
     ) {
+        item(key = "avatar") {
+            ProfileAvatar(onClick = { openLink(PROFILE_URL) })
+        }
+
         item(key = "about") {
             SettingsGroup(null) {
                 val count = if (hasCrashReport) 8 else 7
@@ -161,6 +175,39 @@ private fun AboutFooterRow() {
                 text = stringResource(R.string.about_nuvio),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Centered profile picture above the version card; taps open GitHub. */
+@Composable
+private fun ProfileAvatar(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(
+            onClick = onClick,
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            modifier = Modifier.size(96.dp),
+        ) {
+            SubcomposeAsyncImage(
+                model = PROFILE_AVATAR_URL,
+                contentDescription = stringResource(R.string.settings_github_title),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+                loading = {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(28.dp),
+                            strokeWidth = 3.dp,
+                        )
+                    }
+                },
             )
         }
     }

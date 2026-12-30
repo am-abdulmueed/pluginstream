@@ -90,7 +90,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -454,7 +453,6 @@ fun AppRoot(themeViewModel: ThemeViewModel) {
     // Only an explicit "cloud" leaves the jelly bar, so the unset default is the
     // Nuvio bar the settings advertise.
     val nuvioBar = showBar && !sideMode && navBarStyle != AppPrefs.NAV_BAR_CLOUD
-    val navBarScrollState = rememberNuvioNavBarScrollState()
 
     // Either shell hands the screens the same contract: system-bar insets,
     // plus the pill's strip (and the source button above it) when it is there.
@@ -479,10 +477,6 @@ fun AppRoot(themeViewModel: ThemeViewModel) {
         Box(
             Modifier
                 .fillMaxSize()
-                .then(
-                    if (nuvioBar) Modifier.nestedScroll(navBarScrollState.nestedScrollConnection)
-                    else Modifier
-                )
                 .then(
                     if (sideMode) Modifier.padding(start = SideBarWidth + SideBarMargin)
                     else Modifier
@@ -562,7 +556,6 @@ fun AppRoot(themeViewModel: ThemeViewModel) {
                             destinations = destinations,
                             selectedRoute = route,
                             onSelect = { navController.navigateTopLevel(it) },
-                            scrollState = navBarScrollState,
                             iconSize = AppPrefs.navBarIconSize(context).dp,
                             maxWidth = AppPrefs.navBarWidth(context).dp,
                             expandedHeight = AppPrefs.navBarHeight(context).dp,
@@ -1279,9 +1272,9 @@ private fun SideBarLabel(text: String) {
 }
 
 /**
- * The floating bottom pill: one tonal capsule, the open tab expanding to
- * say its name, the rest as icons. Its items use the same shared specs as
- * the side bar's, expanding on the horizontal axis instead.
+ * The floating bottom pill: one tonal capsule. The open tab is marked by its
+ * pill colour and an expanding label. Its items use the same shared specs as
+ * the side bar's.
  */@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun FloatingNavPill(
@@ -1316,8 +1309,6 @@ private fun FloatingNavPill(
         },
         expandedShadowElevation = if (isGlass) 0.dp else FloatingToolbarDefaults.ContainerExpandedElevation,
         content = {
-            // Scrollable instead of clipped: with the open tab's label the
-            // six destinations do not fit on every width or font scale.
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1325,7 +1316,6 @@ private fun FloatingNavPill(
                 destinations.forEach { destination ->
                     val selected = selectedRoute == destination.route
 
-                    val animatedPadding = navItemPadding(selected)
                     val animatedContainerColor = navContainerColor(
                         selected = selected,
                         activeContainer = MaterialTheme.colorScheme.primaryContainer,
@@ -1344,7 +1334,7 @@ private fun FloatingNavPill(
                     ) {
                         Row(
                             modifier = Modifier
-                                .padding(horizontal = animatedPadding)
+                                .padding(horizontal = navItemPadding(selected))
                                 .animateContentSize(
                                     animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
                                 ),
@@ -1356,7 +1346,7 @@ private fun FloatingNavPill(
                                 contentDescription = stringResource(destination.labelRes),
                                 modifier = Modifier.size(NavIconSize)
                             )
-                            // The pill names only the open tab.
+                            // The pill names only the open tab, beside its icon.
                             AnimatedVisibility(
                                 visible = selected,
                                 enter = fadeIn() + expandHorizontally(
@@ -1371,6 +1361,9 @@ private fun FloatingNavPill(
                                     Text(
                                         text = stringResource(destination.labelRes),
                                         style = MaterialTheme.typography.labelLarge,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                             }

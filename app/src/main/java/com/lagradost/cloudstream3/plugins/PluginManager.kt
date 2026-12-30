@@ -4,8 +4,10 @@ import android.content.Context
 import android.content.res.AssetManager
 import android.content.res.Resources
 import android.util.Log
+import com.betapix.pluginstream.engine.ExtensionDiagnostics
 import com.lagradost.cloudstream3.APIHolder
 import com.lagradost.cloudstream3.APIHolder.removePluginMapping
+import com.lagradost.cloudstream3.CommonActivity
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.plugins.RepositoryManager.ONLINE_PLUGINS_FOLDER
 import com.lagradost.cloudstream3.utils.extractorApis
@@ -148,6 +150,7 @@ object PluginManager {
                 val file = File(record.filePath)
                 if (!file.exists()) {
                     missing.add(record)
+                    ExtensionDiagnostics.warn("Could not be loaded: ${record.name} (file missing)")
                     continue
                 }
                 loadPlugin(context, file)
@@ -215,11 +218,18 @@ object PluginManager {
             val loader = PathClassLoader(filePath, context.classLoader)
             val manifestText = loader.getResourceAsStream("manifest.json")?.use { stream ->
                 InputStreamReader(stream).use { reader -> reader.readText() }
-            } ?: return "No manifest.json in $fileName"
+            }
+            if (manifestText == null) {
+                ExtensionDiagnostics.error("Could not be loaded: $fileName — no manifest.json")
+                return "No manifest.json in $fileName"
+            }
 
             val manifest = JSONObject(manifestText)
             val pluginClassName = manifest.optString("pluginClassName", "")
-            if (pluginClassName.isBlank()) return "manifest.json of $fileName has no pluginClassName"
+            if (pluginClassName.isBlank()) {
+                ExtensionDiagnostics.error("Could not be loaded: $fileName — manifest.json has no pluginClassName")
+                return "manifest.json of $fileName has no pluginClassName"
+            }
             val requiresResources = manifest.optBoolean("requiresResources", false)
 
             val pluginClass: Class<*> = loader.loadClass(pluginClassName)
@@ -242,17 +252,24 @@ object PluginManager {
             synchronized(plugins) { plugins[filePath] = pluginInstance }
 
             if (pluginInstance is Plugin) {
-                pluginInstance.load(context)
+                // Upstream CloudStream hands the current Activity to load(), and
+                // some extensions cast it to AppCompatActivity. Passing the
+                // Application made those fail with ClassCastException, so prefer the
+                // foreground activity and only fall back to the app context.
+                pluginInstance.load(CommonActivity.activity ?: context)
             } else {
                 pluginInstance.load()
             }
             Log.i(TAG, "Loaded plugin $fileName")
+            ExtensionDiagnostics.info("Loaded $fileName")
             null
         } catch (t: Throwable) {
             Log.e(TAG, "Failed to load $file: ${Log.getStackTraceString(t)}")
             // Do not keep a half loaded plugin around.
             unloadPlugin(filePath)
-            "Failed to load $fileName: ${t.javaClass.simpleName}: ${t.message}"
+            val reason = "${t.javaClass.simpleName}: ${t.message}"
+            ExtensionDiagnostics.error("Could not be loaded: $fileName — $reason")
+            "Failed to load $fileName: $reason"
         }
     }
 

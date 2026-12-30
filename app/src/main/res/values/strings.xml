@@ -90,6 +90,8 @@
     <string name="remove_repository">Remove repository</string>
     <string name="filter_extensions">Filter extensions</string>
     <string name="install">Install</string>
+    <string name="install_all_n">Install all (%1$d)</string>
+    <string name="install_all_done">Install all: %1$d installed, %2$d failed</string>
     <string name="installed">Installed</string>
     <string name="update">Update</string>
     <string name="update_all">Update all</string>
@@ -110,6 +112,17 @@
     <string name="install_failed">Install failed: %1$s</string>
     <string name="updated_n">%1$d extension(s) updated</string>
     <string name="nothing_to_update">Everything is up to date</string>
+    <!-- Extension debug log (debug builds only) -->
+    <string name="ext_log_title">Extension log</string>
+    <string name="ext_log_filter_all">All</string>
+    <string name="ext_log_filter_info">Info</string>
+    <string name="ext_log_filter_warning">Warning</string>
+    <string name="ext_log_filter_error">Error</string>
+    <string name="ext_log_focus_unloaded">Could not be loaded</string>
+    <string name="ext_log_empty">No log entries yet.</string>
+    <string name="ext_log_copy">Copy</string>
+    <string name="ext_log_clear">Clear</string>
+    <string name="ext_log_copied">Extension log copied</string>
 
     <!-- Settings -->
     <string name="settings_appearance">Appearance</string>
@@ -1055,7 +1068,8 @@
     <string name="manga_reader_orientation_portrait">Portrait</string>
     <string name="manga_reader_orientation_landscape">Landscape</string>
     <string name="crash_dialog_title">The app closed unexpectedly</string>
-    <string name="crash_dialog_body">The app closed unexpectedly last time. Nothing is sent anywhere: copy or share these details yourself.</string>
+    <string name="crash_dialog_body">The app closed unexpectedly last time. Nothing is sent automatically: copy these details, or share them by email with the maintainer.</string>
+    <string name="crash_share_subject">KodaStream crash report</string>
     <string name="crash_copy">Copy details</string>
     <string name="crash_share">Share</string>
     <string name="crash_dismiss">Dismiss</string>

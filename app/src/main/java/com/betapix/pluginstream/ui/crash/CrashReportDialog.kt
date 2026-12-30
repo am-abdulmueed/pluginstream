@@ -1,5 +1,6 @@
 package com.betapix.pluginstream.ui.crash
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -23,9 +24,12 @@ import androidx.compose.ui.unit.dp
 import com.betapix.pluginstream.R
 import com.betapix.pluginstream.crash.CrashRecorder
 
+/** Where the crash report is addressed when the user taps Share. */
+private const val CRASH_EMAIL = "am.abdulmueed3@gmail.com"
+
 /**
  * The one crash report surface: next-start dialog and the Settings row.
- * Copy, Share and Delete all act on the same local text; nothing is sent.
+ * Copy keeps the text on the device; Share opens an email to the maintainer.
  */
 @Composable
 fun CrashReportDialog(
@@ -44,11 +48,22 @@ fun CrashReportDialog(
     }
 
     fun share() {
-        val intent = Intent(Intent.ACTION_SEND).apply {
+        val subject = context.getString(R.string.crash_share_subject)
+        // ACTION_SEND carries the subject and body into Gmail (and every other
+        // mail app). ACTION_SENDTO + mailto: ignored EXTRA_SUBJECT/EXTRA_TEXT on
+        // most clients, which is why the subject and the log never arrived.
+        val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
+            putExtra(Intent.EXTRA_EMAIL, arrayOf(CRASH_EMAIL))
+            putExtra(Intent.EXTRA_SUBJECT, subject)
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        context.startActivity(Intent.createChooser(intent, null))
+        try {
+            context.startActivity(Intent.createChooser(send, subject))
+        } catch (t: ActivityNotFoundException) {
+            // No share target at all; keep the report on the clipboard instead.
+            copy()
+        }
     }
 
     AlertDialog(
