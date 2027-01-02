@@ -1,5 +1,11 @@
 package com.betapix.pluginstream.ui.settings
 
+import com.betapix.pluginstream.ui.components.rememberLiquidGlass
+import com.betapix.pluginstream.ui.components.glassFill
+import com.betapix.pluginstream.ui.components.glassGroup
+import com.betapix.pluginstream.ui.components.glassSurface
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -101,7 +107,10 @@ internal fun SettingsPageScaffold(
                 .padding(start = 8.dp, end = 16.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(
+                onClick = onBack,
+                modifier = if (rememberLiquidGlass()) Modifier.glassSurface(CircleShape) else Modifier,
+            ) {
                 Icon(
                     Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(R.string.back),
@@ -158,6 +167,7 @@ internal fun SettingsGroup(
             )
         }
         Column(
+            modifier = Modifier.glassGroup(),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
             content = rows,
         )
@@ -169,7 +179,7 @@ internal fun SettingsGroup(
 internal fun settingsRowColors(): ListItemColors = ListItemDefaults.segmentedColors(
     // Unselected rows sit on a neutral surface; a selected / enabled row takes
     // the theme's primary, the same colour the nav mode toggle uses.
-    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+    containerColor = if (rememberLiquidGlass()) glassFill() else MaterialTheme.colorScheme.surfaceContainerHighest,
     selectedContainerColor = MaterialTheme.colorScheme.primary,
     selectedContentColor = MaterialTheme.colorScheme.onPrimary,
 )
@@ -245,13 +255,16 @@ internal fun SettingsTile(
         animationSpec = bouncySpring(),
         label = "settingsTilePress",
     )
+    val glass = rememberLiquidGlass()
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        tonalElevation = if (pressed) 3.dp else 1.dp,
+        color = if (glass) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = if (glass) 0.dp else if (pressed) 3.dp else 1.dp,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 132.dp)
+            .then(if (glass) Modifier.glassSurface(MaterialTheme.shapes.large) else Modifier)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
