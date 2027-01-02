@@ -17,6 +17,9 @@ object SplashTimeline {
     const val AUTHORED_SECONDS = 4.4f
     const val AUTHORED_PER_DISPLAY = AUTHORED_SECONDS / DISPLAY_SECONDS
 
+    /** Number of letters in the launch wordmark ("PluginStream"). */
+    const val WORD_LETTERS = 12
+
     /** Authored time for the 0..1 progress of the 3 s overlay. */
     fun authoredAt(displayProgress: Float): Float = displayProgress * AUTHORED_SECONDS
 
@@ -64,7 +67,9 @@ object SplashTimeline {
             mouthOpenScale = mouthScale(t),
             marksAlpha = marksAlpha(t),
             marksScale = marksScale(t),
-            wordReveal = FloatArray(6) { i -> clamp01((t - (3.06f + i * 0.058f)) / 0.24f) },
+            // The longer wordmark keeps the same 0.24 s reveal, just a tighter
+            // 0.05 s stagger so all the letters settle before the exit at 3.96 s.
+            wordReveal = FloatArray(WORD_LETTERS) { i -> clamp01((t - (3.06f + i * 0.05f)) / 0.24f) },
             underline = key(t, 3.34f, 3.56f),
             exitScale = 1f + 0.065f * easeInOut(key(t, 3.96f, 4.34f)),
             exitAlpha = 1f - exit,

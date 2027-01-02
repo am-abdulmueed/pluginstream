@@ -3,6 +3,7 @@ package com.betapix.pluginstream
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
@@ -51,6 +52,7 @@ import com.betapix.pluginstream.ui.theme.ThemeMode
 import com.betapix.pluginstream.ui.theme.ThemeViewModel
 import com.betapix.pluginstream.ui.update.UpdateDialog
 import com.betapix.pluginstream.ui.update.UpdateViewModel
+import com.betapix.pluginstream.util.BrandResources
 import com.lagradost.cloudstream3.CommonActivity
 
 /**
@@ -58,6 +60,12 @@ import com.lagradost.cloudstream3.CommonActivity
  * written for CloudStream sometimes cast the current activity to AppCompatActivity.
  */
 class MainActivity : AppCompatActivity() {
+
+    /**
+     * Compose's `stringResource` and AppCompat dialogs read strings through this,
+     * so rebranding here covers every screen hosted by this activity.
+     */
+    override fun getResources(): Resources = BrandResources.of(super.getResources())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // The window theme and AppCompat dialogs follow the in-app mode, not
@@ -204,7 +212,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleIntent(intent: Intent?) {
         val link = intent?.data?.toString() ?: return
-        if (link.startsWith("cloudstreamrepo://") || link.startsWith("https://cs.repo")) {
+        if (link.startsWith("cloudstreamrepo://") || link.startsWith("pluginstreamrepo://") ||
+            link.startsWith("https://cs.repo")
+        ) {
             AppEvents.pendingRepoUrl.value = link
         }
     }

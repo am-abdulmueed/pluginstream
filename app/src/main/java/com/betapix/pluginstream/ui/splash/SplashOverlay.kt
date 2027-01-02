@@ -116,8 +116,19 @@ private const val FACE_CY = 565f
 private const val WORD_TOP = 826f
 private const val WORD_INK_TOP = 25f
 private const val WORD_BOX_HEIGHT = 147f
-private const val WORD_WIDTH = 380f
-private const val WORD_GAP = 4f
+
+/** The launch wordmark; its letters reveal one by one. */
+private const val WORD = "PluginStream"
+
+/** The letter painted in the accent colour — the "S" of "Stream". */
+private const val WORD_ACCENT_INDEX = 6
+
+/** Hard cap so the wordmark stays a headline, never a banner. */
+private const val WORD_MAX_WIDTH = 620f
+
+/** Share of the visible width the wordmark may use, leaving an edge margin. */
+private const val WORD_WIDTH_FRACTION = 0.82f
+
 private const val TAU = 6.2831855f
 
 private val BG_STOPS = arrayOf(
@@ -127,8 +138,6 @@ private val BG_STOPS = arrayOf(
     0.74f to Color(0xFF00229E),
     1.00f to Color(0xFF024EEC),
 )
-
-private val WORD_CHARS = charArrayOf('c', 'l', 'o', 'u', 'd')
 
 private val STAR = Path().apply {
     moveTo(100f, 12f)
@@ -186,8 +195,9 @@ private class Particle(
 private class SplashPainter(context: Context) {
 
     private val wordPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val letterX = FloatArray(6)
-    private val baseline: Float
+    private val letterX = FloatArray(WORD.length)
+    private var baseline = 0f
+    private var laidOutWidth = -1f
 
     private val smile = Path().apply {
         moveTo(134f, 720f)
@@ -204,18 +214,6 @@ private class SplashPainter(context: Context) {
         wordPaint.textSize = 104f
         wordPaint.style = Paint.Style.FILL
         wordPaint.textScaleX = 1f
-        // The preview was scaled to 380 px wide; textScaleX does that horizontally.
-        val unit = wordPaint.measureText("cloud") + WORD_GAP + wordPaint.measureText("3")
-        wordPaint.textScaleX = WORD_WIDTH / unit
-        letterX[0] = 0f
-        letterX[1] = wordPaint.measureText("c")
-        letterX[2] = wordPaint.measureText("cl")
-        letterX[3] = wordPaint.measureText("clo")
-        letterX[4] = wordPaint.measureText("clou")
-        letterX[5] = wordPaint.measureText("cloud") + WORD_GAP * wordPaint.textScaleX
-        val bounds = Rect()
-        wordPaint.getTextBounds("cloud", 0, 5, bounds)
-        baseline = WORD_TOP + WORD_INK_TOP - bounds.top
 
         val random = Random(11)
         particles = List(26) {
@@ -227,6 +225,23 @@ private class SplashPainter(context: Context) {
                 phase = random.nextFloat() * TAU,
             )
         }
+    }
+
+    /**
+     * Squeezes [WORD] into [width] design units and records where each letter
+     * starts, so the reveal can drop them in with the right spacing. Cached
+     * because the width only changes when the screen size does.
+     */
+    private fun layoutWord(width: Float) {
+        if (width == laidOutWidth) return
+        laidOutWidth = width
+        wordPaint.textScaleX = 1f
+        val unit = wordPaint.measureText(WORD)
+        wordPaint.textScaleX = width / unit
+        for (i in WORD.indices) letterX[i] = wordPaint.measureText(WORD, 0, i)
+        val bounds = Rect()
+        wordPaint.getTextBounds(WORD, 0, WORD.length, bounds)
+        baseline = WORD_TOP + WORD_INK_TOP - bounds.top
     }
 
     fun draw(scope: DrawScope, state: SplashState) = with(scope) {
@@ -564,43 +579,44 @@ private class SplashPainter(context: Context) {
 
     private fun DrawScope.drawWordmark(state: SplashState) {
         if (state.wordReveal[0] <= 0f) return
-        val left = 360f - WORD_WIDTH / 2f
+        // The artwork is cover-scaled, so the taller the screen the more of the
+        // 720-wide design is cropped. Fit the wordmark to the *visible* width so
+        // it shrinks on narrow/tall screens instead of running off the edges.
+        val cover = max(size.width / DESIGN_W, size.height / DESIGN_H)
+        val width = (size.width / cover * WORD_WIDTH_FRACTION).coerceAtMost(WORD_MAX_WIDTH)
+        layoutWord(width)
+        val left = 360f - width / 2f
 
         wordPaint.style = Paint.Style.STROKE
         wordPaint.strokeWidth = 10f
         wordPaint.alpha = 255
-        val glow = state.wordReveal[4]
+        val glow = state.wordReveal[WORD.length - 1]
         if (glow > 0.01f) {
             wordPaint.color = Color(0xFF5D9CFF).copy(alpha = 0.4f * glow).toArgb()
             drawIntoCanvas { canvas ->
-                val native = canvas.nativeCanvas
-                native.drawText("cloud", left, baseline, wordPaint)
-                native.drawText("3", left + letterX[5], baseline, wordPaint)
+                canvas.nativeCanvas.drawText(WORD, left, baseline, wordPaint)
             }
         }
 
         wordPaint.style = Paint.Style.FILL
         drawIntoCanvas { canvas ->
             val native = canvas.nativeCanvas
-            for (i in 0 until 6) {
+            for (i in WORD.indices) {
                 val p = state.wordReveal[i]
                 if (p <= 0f) continue
                 val alpha = easeOut(p)
                 val dy = 18f * (1f - alpha)
-                wordPaint.color = if (i == 5) 0xFFBBD5FF.toInt() else 0xFFFFFFFF.toInt()
+                wordPaint.color =
+                    if (i == WORD_ACCENT_INDEX) 0xFFBBD5FF.toInt() else 0xFFFFFFFF.toInt()
                 wordPaint.alpha = (alpha * 255f).roundToInt().coerceIn(0, 255)
-                if (i < 5) {
-                    native.drawText(WORD_CHARS, i, 1, left + letterX[i], baseline + dy, wordPaint)
-                } else {
-                    native.drawText("3", left + letterX[5], baseline + dy, wordPaint)
-                }
+                native.drawText(WORD, i, i + 1, left + letterX[i], baseline + dy, wordPaint)
             }
         }
         wordPaint.alpha = 255
 
         val underline = state.underline
         if (underline > 0.001f) {
-            val half = 76f * easeOut(underline)
+            val half = width * 0.2f * easeOut(underline)
             val y = WORD_TOP + WORD_BOX_HEIGHT + 20f
             drawLine(
                 Color(0x8C78AAFF),

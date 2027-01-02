@@ -73,12 +73,13 @@
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode|density"
             android:windowSoftInputMode="adjustResize">
-            <!-- cloudstreamrepo://<repo url> opens the "add repository" box -->
+            <!-- cloudstreamrepo://<repo url> or pluginstreamrepo://<repo url> opens the "add repository" box -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="cloudstreamrepo" />
+                <data android:scheme="pluginstreamrepo" />
             </intent-filter>
 
             <!-- https://cs.repo?<repo url> does the same, like original CloudStream -->

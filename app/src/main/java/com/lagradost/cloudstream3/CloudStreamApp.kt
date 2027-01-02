@@ -5,10 +5,12 @@ import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.res.Resources
 import android.net.Uri
 import com.betapix.pluginstream.BuildConfig
 import com.betapix.pluginstream.crash.CrashRecorder
 import com.betapix.pluginstream.data.AppPrefs
+import com.betapix.pluginstream.util.BrandResources
 import com.lagradost.api.setContext
 import com.lagradost.cloudstream3.network.initClient
 import com.lagradost.cloudstream3.utils.AppDebug
@@ -43,6 +45,9 @@ class CloudStreamApp : Application() {
         super.attachBaseContext(base)
         context = base
     }
+
+    /** Every string the app context hands out is rebranded to PluginStream. */
+    override fun getResources(): Resources = BrandResources.of(super.getResources())
 
     companion object {
         /** Use to get Activity from Context. */

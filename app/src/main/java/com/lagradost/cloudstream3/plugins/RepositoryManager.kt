@@ -1,6 +1,7 @@
 package com.lagradost.cloudstream3.plugins
 
 import android.content.Context
+import com.betapix.pluginstream.util.pluginstreamBranded
 import com.lagradost.cloudstream3.USER_AGENT
 import com.lagradost.cloudstream3.amap
 import com.lagradost.cloudstream3.app
@@ -128,7 +129,7 @@ object RepositoryManager {
      */
     suspend fun parseRepoUrl(url: String): String? {
         val fixedUrl = url.trim()
-        val schemeRegex = "^(cloudstreamrepo://)|(https://cs\\.repo/\\??)".toRegex()
+        val schemeRegex = "^((cloudstream|pluginstream)repo://)|(https://cs\\.repo/\\??)".toRegex()
         return when {
             isSecureUrl(fixedUrl) -> fixedUrl
             fixedUrl.startsWith("http://", ignoreCase = true) -> null
@@ -159,8 +160,8 @@ object RepositoryManager {
             val json = JSONObject(httpGetString(url))
             val lists = json.optJSONArray("pluginLists") ?: JSONArray()
             Repository(
-                name = json.str("name") ?: return null,
-                description = json.str("description"),
+                name = json.str("name")?.pluginstreamBranded() ?: return null,
+                description = json.str("description")?.pluginstreamBranded(),
                 iconUrl = json.str("iconUrl"),
                 manifestVersion = json.optInt("manifestVersion", 1),
                 pluginLists = (0 until lists.length()).mapNotNull { i -> lists.optString(i).takeIf { it.isNotBlank() } },
@@ -181,10 +182,11 @@ object RepositoryManager {
                     url = obj.str("url") ?: return@mapNotNull null,
                     status = obj.optInt("status", 1),
                     version = obj.optInt("version", 1),
-                    name = obj.str("name") ?: obj.str("internalName") ?: return@mapNotNull null,
+                    name = (obj.str("name") ?: obj.str("internalName"))?.pluginstreamBranded()
+                        ?: return@mapNotNull null,
                     internalName = obj.str("internalName") ?: obj.str("name") ?: return@mapNotNull null,
-                    authors = obj.strList("authors") ?: emptyList(),
-                    description = obj.str("description"),
+                    authors = (obj.strList("authors") ?: emptyList()).map { it.pluginstreamBranded() },
+                    description = obj.str("description")?.pluginstreamBranded(),
                     language = obj.str("language"),
                     tvTypes = obj.strList("tvTypes"),
                     iconUrl = obj.str("iconUrl"),
