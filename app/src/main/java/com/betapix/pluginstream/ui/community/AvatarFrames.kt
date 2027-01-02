@@ -1,4 +1,4 @@
-package com.kodastream.app.ui.community
+package com.betapix.pluginstream.ui.community
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.kodastream.app.R
+import com.betapix.pluginstream.R
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
