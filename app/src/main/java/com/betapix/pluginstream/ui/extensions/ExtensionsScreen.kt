@@ -1,5 +1,12 @@
 package com.betapix.pluginstream.ui.extensions
 
+import com.betapix.pluginstream.data.AppPrefs
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.Switch
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -285,6 +292,7 @@ class ExtensionsViewModel(application: Application) : AndroidViewModel(applicati
 @Composable
 fun ExtensionsScreen(
     contentPadding: PaddingValues,
+    onBack: (() -> Unit)? = null,
     viewModel: ExtensionsViewModel = viewModel(),
 ) {
     val repositories by viewModel.repositories.collectAsState()
@@ -302,6 +310,7 @@ fun ExtensionsScreen(
     var showLog by rememberSaveable { mutableStateOf(false) }
     var dialogText by rememberSaveable { mutableStateOf("") }
     var adding by remember { mutableStateOf(false) }
+    var autoUpdate by remember { mutableStateOf(AppPrefs.autoUpdate(context)) }
 
     // Same as original CloudStream: a copied repo address is filled in for you.
     val openAddDialog = {
@@ -322,17 +331,29 @@ fun ExtensionsScreen(
         AppEvents.pendingRepoUrl.value = null
     }
 
+    // Pushed from Settings the bar is hidden, so the screen owns the system insets.
+    val insets = if (onBack != null) {
+        Modifier.statusBarsPadding().navigationBarsPadding()
+    } else {
+        Modifier
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .then(insets)
             .padding(top = contentPadding.calculateTopPadding()),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 8.dp, top = 8.dp),
+                .padding(start = if (onBack != null) 4.dp else 16.dp, end = 8.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (onBack != null) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
+                }
+            }
             Text(
                 text = stringResource(R.string.nav_extensions),
                 style = MaterialTheme.typography.headlineSmall,
@@ -357,6 +378,28 @@ fun ExtensionsScreen(
             IconButton(onClick = openAddDialog) {
                 Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.add_repository))
             }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = autoUpdate,
+                    role = Role.Switch,
+                    onValueChange = { value ->
+                        AppPrefs.setAutoUpdate(context, value)
+                        autoUpdate = value
+                    },
+                )
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.settings_auto_update),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(checked = autoUpdate, onCheckedChange = null)
         }
 
         PrimaryTabRow(selectedTabIndex = tab) {

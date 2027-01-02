@@ -111,10 +111,8 @@ internal fun NuvioNavBar(
     val currentIsRtl by rememberUpdatedState(isRtl)
     val density = LocalDensity.current
     val scale = iconSize.value / 28f
-    val labelHeight = 16.dp * scale
-    // Icons-only style: labels are never drawn, so the bar keeps the collapsed
-    // geometry and never reserves room for a label.
-    val trackHeight = expandedHeight.coerceAtLeast(iconSize + labelHeight + 8.dp) - labelHeight
+    // Icons only: the height slider still applies, and an enlarged icon still fits.
+    val trackHeight = (expandedHeight - 8.dp).coerceAtLeast(iconSize + 16.dp)
     val horizontalPadding = 58.dp
 
     LaunchedEffect(visualSelectedIndex, items.size) {
