@@ -58,6 +58,7 @@ import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -65,7 +66,6 @@ import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -132,6 +132,8 @@ import com.betapix.pluginstream.manga.reader.MangaReaderActivity
 import com.betapix.pluginstream.manga.extension.MangaSourceManager
 import com.betapix.pluginstream.manga.store.MangaStoreRepository
 import com.betapix.pluginstream.ui.components.AnimatedBackground
+import com.betapix.pluginstream.ui.components.SectionTab
+import com.betapix.pluginstream.ui.components.SectionTabs
 import com.betapix.pluginstream.ui.components.softSpring
 import com.betapix.pluginstream.ui.community.CommunityScreen
 import androidx.compose.material.icons.outlined.Forum
@@ -834,21 +836,19 @@ private fun MangaLibraryHub(navController: NavHostController, contentPadding: Pa
     // The switch takes the top inset; the screens below keep the bottom one.
     val inner = PaddingValues(bottom = contentPadding.calculateBottomPadding())
     Column(Modifier.fillMaxSize().padding(top = contentPadding.calculateTopPadding())) {
-        Row(
+        SectionTabs(
+            tabs = listOf(
+                SectionTab(
+                    stringResource(R.string.nav_library),
+                    Icons.Outlined.VideoLibrary,
+                    Icons.Rounded.VideoLibrary,
+                ),
+                SectionTab(stringResource(R.string.nav_history), Icons.Rounded.History, Icons.Rounded.History),
+            ),
+            selectedIndex = if (history) 1 else 0,
+            onSelect = { history = it == 1 },
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            FilterChip(
-                selected = !history,
-                onClick = { history = false },
-                label = { Text(stringResource(R.string.nav_library)) },
-            )
-            FilterChip(
-                selected = history,
-                onClick = { history = true },
-                label = { Text(stringResource(R.string.nav_history)) },
-            )
-        }
+        )
         Box(Modifier.weight(1f)) {
             if (history) {
                 MangaHistoryScreen(

@@ -1211,4 +1211,5 @@
     <string name="games_show_saved">عرض الألعاب المحفوظة</string>
     <string name="sources_pin_hint">اضغط مطولاً على إضافة لتثبيتها في الأعلى</string>
     <string name="sources_pinned">مثبتة</string>
+    <string name="library_tab_watchlist">للمشاهدة</string>
 </resources>

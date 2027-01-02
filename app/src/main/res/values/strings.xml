@@ -1308,4 +1308,5 @@
     <string name="games_show_saved">Show saved games</string>
     <string name="sources_pin_hint">Long press an extension to pin it to the top</string>
     <string name="sources_pinned">Pinned</string>
+    <string name="library_tab_watchlist">Watchlist</string>
 </resources>
