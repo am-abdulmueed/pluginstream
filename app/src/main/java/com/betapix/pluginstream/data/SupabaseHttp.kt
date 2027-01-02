@@ -1,6 +1,6 @@
-package com.betapix.pluginstream.data
+package com.kodastream.app.data
 
-import com.betapix.pluginstream.BuildConfig
+import com.kodastream.app.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -34,6 +34,28 @@ internal object SupabaseHttp {
     class Reply(val code: Int, val json: JSONObject, val raw: String = "") {
         val ok: Boolean get() = code in 200..299
     }
+
+    /** A file for Storage, replacing the one already at [path]. */
+    suspend fun upload(path: String, bytes: ByteArray, type: String, bearer: String): Reply =
+        withContext(Dispatchers.IO) {
+            if (!configured) return@withContext Reply(0, JSONObject())
+            val request = Request.Builder()
+                .url(BuildConfig.SUPABASE_URL.trimEnd('/') + path)
+                .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+                .header("Authorization", "Bearer $bearer")
+                .header("x-upsert", "true")
+                .post(bytes.toRequestBody(type.toMediaType()))
+                .build()
+            try {
+                client.newCall(request).execute().use { response ->
+                    val text = response.body?.string().orEmpty()
+                    val json = runCatching { JSONObject(text) }.getOrElse { JSONObject() }
+                    Reply(response.code, json, text)
+                }
+            } catch (_: IOException) {
+                Reply(0, JSONObject())
+            }
+        }
 
     suspend fun send(
         method: String,
