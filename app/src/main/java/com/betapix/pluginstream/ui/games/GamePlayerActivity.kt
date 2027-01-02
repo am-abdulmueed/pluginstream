@@ -43,16 +43,17 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.airbnb.lottie.LottieAnimationView
 import com.airbnb.lottie.LottieDrawable
 import com.betapix.pluginstream.R
+import com.google.android.material.card.MaterialCardView
 
 /**
  * Plays one bundled game in a webview, the port of the main app's game player.
  *
  * The catalog that feeds it ships inside the APK, but a game's own page is
  * online, so this screen is the one place the games feature needs the network.
- * The top bar is programmatic like the manga webview's: a back button, the
- * title, refresh and a fullscreen toggle, all drawn from the active theme so
- * light and dark both read correctly. When the page cannot load because there
- * is no connection, the bundled `no_internet.json` Lottie plays over it.
+ * The top bar is a floating, theme-adaptive pill (a rounded MaterialCardView)
+ * holding a back button, the title, refresh and a fullscreen toggle, so light
+ * and dark both read correctly. When the page cannot load because there is no
+ * connection, the bundled `no_internet.json` Lottie plays over it.
  */
 class GamePlayerActivity : AppCompatActivity() {
 
@@ -103,6 +104,10 @@ class GamePlayerActivity : AppCompatActivity() {
             ?: background
         val contentColor = resolveColor(com.google.android.material.R.attr.colorOnSurface)
             ?: contrasting(barColor)
+        val iconColor = resolveColor(com.google.android.material.R.attr.colorOnSurfaceVariant)
+            ?: contentColor
+        val progressColor = resolveColor(com.google.android.material.R.attr.colorPrimary)
+            ?: contentColor
 
         val web = WebView(this).also { webView = it }.apply {
             layoutParams = LinearLayout.LayoutParams(
@@ -121,48 +126,81 @@ class GamePlayerActivity : AppCompatActivity() {
             isIndeterminate = false
             max = 100
             visibility = View.GONE
+            progressTintList = ColorStateList.valueOf(progressColor)
+            progressBackgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
         }.also { progressBar = it }
 
         val titleView = TextView(this).apply {
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.END
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(contentColor)
             text = gameTitle.ifBlank { gameHost.orEmpty() }
         }.also { this.titleView = it }
 
-        val bar = LinearLayout(this).apply {
+        val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(barColor)
-            setPadding(dp(4), 0, dp(4), 0)
+            setPadding(dp(6), 0, dp(6), 0)
             addView(
-                iconButton(R.drawable.ic_baseline_arrow_back_24, R.string.back, contentColor) {
+                iconButton(R.drawable.ic_baseline_arrow_back_24, R.string.back, iconColor) {
                     onBackPressedDispatcher.onBackPressed()
                 },
-                LinearLayout.LayoutParams(dp(48), dp(48)),
+                LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.MATCH_PARENT),
             )
-            addView(titleView, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(
-                iconButton(R.drawable.ic_baseline_replay_24, R.string.manga_refresh, contentColor) {
+                titleView,
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    .apply { marginStart = dp(4) },
+            )
+            addView(
+                iconButton(R.drawable.ic_baseline_replay_24, R.string.manga_refresh, iconColor) {
                     webView?.reload()
                 },
-                LinearLayout.LayoutParams(dp(48), dp(48)),
+                LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.MATCH_PARENT),
             )
             addView(
-                iconButton(R.drawable.baseline_fullscreen_24, R.string.games_fullscreen, contentColor) {
+                iconButton(R.drawable.baseline_fullscreen_24, R.string.games_fullscreen, iconColor) {
                     setFullscreen(!fullscreen)
                 }.also { fullscreenButton = it },
-                LinearLayout.LayoutParams(dp(48), dp(48)),
+                LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.MATCH_PARENT),
+            )
+        }
+
+        // A floating tonal pill rather than a flat strip: rounded, elevated and
+        // drawn from the theme, so it reads the same in light and dark.
+        val bar = MaterialCardView(this).apply {
+            radius = dp(20).toFloat()
+            setCardBackgroundColor(barColor)
+            cardElevation = dp(6).toFloat()
+            strokeWidth = 0
+            addView(
+                row,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                ),
             )
         }.also { topBar = it }
 
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)))
+            addView(
+                bar,
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)).apply {
+                    leftMargin = dp(8)
+                    rightMargin = dp(8)
+                    topMargin = dp(8)
+                },
+            )
             addView(
                 progress,
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3)),
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3)).apply {
+                    leftMargin = dp(12)
+                    rightMargin = dp(12)
+                    topMargin = dp(2)
+                },
             )
             addView(web)
         }
