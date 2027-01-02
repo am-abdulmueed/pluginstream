@@ -1,6 +1,7 @@
 package com.lagradost.cloudstream3.network
 
 import android.content.Context
+import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.USER_AGENT
 import com.lagradost.nicehttp.Requests
 import com.lagradost.nicehttp.ignoreAllSSLErrors
@@ -36,6 +37,9 @@ fun buildDefaultClient(context: Context, ignoreSSL: Boolean = false): OkHttpClie
         Security.insertProviderAt(Conscrypt.newProvider(), 1)
     } catch (_: Throwable) {
     }
+    val settingsManager = PreferenceManager.getDefaultSharedPreferences(context)
+    // Default to Cloudflare DoH (2) when unset so ISP-blocked providers resolve on Home.
+    val dns = settingsManager.getInt("dns_pref", 2)
     return OkHttpClient.Builder()
         .followRedirects(true)
         .followSslRedirects(true)
@@ -52,6 +56,20 @@ fun buildDefaultClient(context: Context, ignoreSSL: Boolean = false): OkHttpClie
                 maxSize = 50L * 1024L * 1024L // 50 MiB
             )
         )
+        .apply {
+            try {
+                when (dns) {
+                    1 -> addGoogleDns()
+                    2 -> addCloudFlareDns()
+                    4 -> addAdGuardDns()
+                    5 -> addDNSWatchDns()
+                    6 -> addQuad9Dns()
+                    7 -> addDnsSbDns()
+                    8 -> addCanadianShieldDns()
+                }
+            } catch (_: Throwable) {
+            }
+        }
         // Needs to be build as otherwise the other builders will change this object
         .build()
 }

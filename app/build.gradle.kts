@@ -157,6 +157,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.11.0") // used by many extensions
     implementation("me.xdrop:fuzzywuzzy:1.4.0") // used by many extensions
     implementation(libs.ax.okhttp)
+    implementation("com.squareup.okhttp3:okhttp-dnsoverhttps:4.12.0")
     implementation(libs.ax.coroutines.android)
     implementation(libs.kotlinx.collections.immutable) // original player immutable state
     implementation(libs.palette.ktx) // source profile colored labels

@@ -150,9 +150,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
      * revision that does not change the selection never cancels a running load.
      */
     fun setSource(name: String?) {
-        if (name == _selected.value) return
-        _selected.value = name
         if (name == null) {
+            if (_selected.value == null) return
+            _selected.value = null
             loadJob?.cancel()
             _rows.value = emptyList()
             _loading.value = false
@@ -161,6 +161,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         }
         val api = Engine.provider(name) ?: return
         if (!api.hasMainPage) return
+        if (name == _selected.value && (_rows.value.isNotEmpty() || _loading.value)) return
+        _selected.value = name
         load(api)
     }
 
